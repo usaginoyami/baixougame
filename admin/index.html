@@ -17,17 +17,17 @@
   <article class="page admin">
     <div class="dbody">
       <h1>Adicionar jogos em massa</h1>
-      <p class="note">Página privada: não tem link no site e não aparece no Google. Sem o seu token, ela não consegue enviar nada.</p>
+      <p class="note">Página administrativa sem autenticação própria: o endereço não é uma proteção de acesso. O envio exige um token GitHub válido, limitado ao repositório baixougame e à permissão Actions: Read and write. Não compartilhe o token.</p>
 
       <div id="token-box">
         <h3>Token do GitHub</h3>
         <div id="token-saved" hidden>
-          <span class="ok">Token salvo neste navegador.</span>
+          <span class="ok">Token salvo nesta aba.</span>
           <button id="forget" class="linkbtn" type="button">Esquecer token</button>
         </div>
         <div id="token-form">
           <input id="token" class="field" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Token do GitHub">
-          <button id="save" class="linkbtn" type="button">Salvar neste navegador</button>
+          <button id="save" class="linkbtn" type="button">Salvar nesta aba</button>
           <details>
             <summary>Como criar o token</summary>
             <ol>
@@ -36,7 +36,7 @@
               <li>Em <b>Permissions → Repository permissions</b>, coloque <b>Actions: Read and write</b> (nada além disso).</li>
               <li>Defina uma validade (por exemplo, 90 dias), gere e cole aqui.</li>
             </ol>
-            <p>O token fica só no seu navegador e só é enviado ao GitHub. Não use em computador compartilhado.</p>
+            <p>O token fica somente na sessão desta aba e é enviado à API do GitHub. Feche a aba para encerrar a sessão. Não use em computador compartilhado.</p>
           </details>
         </div>
       </div>
