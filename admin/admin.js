@@ -6,9 +6,9 @@ const $ = id => document.getElementById(id);
 
 function store(op, value) {
   try {
-    if (op === 'get') return localStorage.getItem(KEY) || '';
-    if (op === 'set') localStorage.setItem(KEY, value);
-    if (op === 'del') localStorage.removeItem(KEY);
+    if (op === 'get') return sessionStorage.getItem(KEY) || '';
+    if (op === 'set') sessionStorage.setItem(KEY, value);
+    if (op === 'del') sessionStorage.removeItem(KEY);
   } catch (err) { /* sem armazenamento: o token vale só para esta aba */ }
   return '';
 }
