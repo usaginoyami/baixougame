@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:36:19+00:00",
+ "updated": "2026-11-28T23:57:31+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -633,6 +633,28 @@
    "slug": "archeage-chronicles"
   },
   {
+   "appid": 4009490,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 63.99
+     }
+    }
+   ],
+   "name": "Arctic Drive",
+   "stores": {
+    "steam": {
+     "price": 63.99,
+     "regular": 63.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/4009490/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4009490/aed480407ed537b798a2dfa23ec840b4507a2b64/header.jpg",
+   "slug": "arctic-drive"
+  },
+  {
    "appid": 2399830,
    "history": [
     {
@@ -929,6 +951,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/805550/header.jpg",
    "slug": "assetto-corsa-competizione"
+  },
+  {
+   "appid": 3123410,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 199.5
+     }
+    }
+   ],
+   "name": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+   "stores": {
+    "steam": {
+     "price": 199.5,
+     "regular": 399.0,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/3123410/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3123410/header.jpg",
+   "slug": "atelier-yumia-the-alchemist-of-memories-the-envisioned-land"
   },
   {
    "appid": 668580,
@@ -1352,14 +1396,20 @@
      "p": {
       "steam": 5.23
      }
+    },
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 17.46
+     }
     }
    ],
    "name": "Black Desert",
    "stores": {
     "steam": {
-     "price": 5.23,
+     "price": 17.46,
      "regular": 17.46,
-     "cut": 70,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/582660/"
     }
    },
@@ -1532,14 +1582,20 @@
      "p": {
       "steam": 29.99
      }
+    },
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 18.59
+     }
     }
    ],
    "name": "Brick by Brick: Tidy Up the Small Town!",
    "stores": {
     "steam": {
-     "price": 29.99,
+     "price": 18.59,
      "regular": 29.99,
-     "cut": 0,
+     "cut": 38,
      "url": "https://store.steampowered.com/app/5228920/"
     }
    },
@@ -4997,6 +5053,28 @@
    "slug": "gears-of-war-e-day"
   },
   {
+   "appid": 940230,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 109.9
+     }
+    }
+   ],
+   "name": "Geoplanetical",
+   "stores": {
+    "steam": {
+     "price": 109.9,
+     "regular": 109.9,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/940230/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/940230/cd3828ba0e43c85eeccb5c1705112278bb32dcf6/header.jpg",
+   "slug": "geoplanetical"
+  },
+  {
    "appid": 2215430,
    "history": [
     {
@@ -6235,6 +6313,28 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648350/header.jpg"
   },
   {
+   "appid": 2958130,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 171.6
+     }
+    }
+   ],
+   "name": "Jurassic World Evolution 3",
+   "stores": {
+    "steam": {
+     "price": 171.6,
+     "regular": 286.0,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/2958130/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2958130/df39f8c59232633e8e01ab63313b095402bdd0d5/header.jpg",
+   "slug": "jurassic-world-evolution-3"
+  },
+  {
    "appid": 6880,
    "history": [
     {
@@ -6992,14 +7092,20 @@
      "p": {
       "steam": 10.79
      }
+    },
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 53.99
+     }
     }
    ],
    "name": "Magicka 2",
    "stores": {
     "steam": {
-     "price": 10.79,
+     "price": 53.99,
      "regular": 53.99,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/238370/"
     }
    },
@@ -8241,6 +8347,94 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/481510/header.jpg"
   },
   {
+   "appid": 3287520,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 99.6
+     }
+    }
+   ],
+   "name": "NINJA GAIDEN 2 Black",
+   "stores": {
+    "steam": {
+     "price": 99.6,
+     "regular": 249.0,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/3287520/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3287520/header.jpg",
+   "slug": "ninja-gaiden-2-black"
+  },
+  {
+   "appid": 1325200,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 99.6
+     }
+    }
+   ],
+   "name": "Nioh 2 – The Complete Edition",
+   "stores": {
+    "steam": {
+     "price": 99.6,
+     "regular": 249.0,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/1325200/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1325200/header.jpg",
+   "slug": "nioh-2-the-complete-edition"
+  },
+  {
+   "appid": 3681010,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 174.5
+     }
+    }
+   ],
+   "name": "Nioh 3",
+   "stores": {
+    "steam": {
+     "price": 174.5,
+     "regular": 349.0,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/3681010/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681010/a21264e9fd476dcb2901c2432b598107d024c5a8/header.jpg",
+   "slug": "nioh-3"
+  },
+  {
+   "appid": 485510,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 37.35
+     }
+    }
+   ],
+   "name": "Nioh: Complete Edition",
+   "stores": {
+    "steam": {
+     "price": 37.35,
+     "regular": 249.0,
+     "cut": 85,
+     "url": "https://store.steampowered.com/app/485510/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/485510/header.jpg",
+   "slug": "nioh-complete-edition"
+  },
+  {
    "appid": 1488490,
    "history": [
     {
@@ -9426,6 +9620,14 @@
    "slug": "project-zomboid"
   },
   {
+   "appid": 4150720,
+   "history": [],
+   "name": "PUKEY GODDESS SHOT TRICK",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg",
+   "slug": "pukey-goddess-shot-trick"
+  },
+  {
    "appid": 5455340,
    "history": [
     {
@@ -10022,6 +10224,28 @@
    "slug": "rims-racing"
   },
   {
+   "appid": 1340990,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 124.5
+     }
+    }
+   ],
+   "name": "Rise of the Ronin",
+   "stores": {
+    "steam": {
+     "price": 124.5,
+     "regular": 249.0,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1340990/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1340990/header.jpg",
+   "slug": "rise-of-the-ronin"
+  },
+  {
    "appid": 391220,
    "history": [
     {
@@ -10505,14 +10729,20 @@
      "p": {
       "steam": 18.99
      }
+    },
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 75.99
+     }
     }
    ],
    "name": "Sifu",
    "stores": {
     "steam": {
-     "price": 18.99,
+     "price": 75.99,
      "regular": 75.99,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2138710/"
     }
    },
@@ -12323,14 +12553,20 @@
      "p": {
       "steam": 88.99
      }
+    },
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 8.89
+     }
     }
    ],
    "name": "Trine 4: The Nightmare Prince",
    "stores": {
     "steam": {
-     "price": 88.99,
+     "price": 8.89,
      "regular": 88.99,
-     "cut": 0,
+     "cut": 90,
      "url": "https://store.steampowered.com/app/690640/"
     }
    },
@@ -12828,12 +13064,78 @@
    "slug": "white-day-a-labyrinth-named-school"
   },
   {
+   "appid": 1938010,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 29.9
+     }
+    }
+   ],
+   "name": "WILD HEARTS™",
+   "stores": {
+    "steam": {
+     "price": 29.9,
+     "regular": 299.0,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/1938010/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938010/header.jpg",
+   "slug": "wild-heartstm"
+  },
+  {
    "appid": 5189950,
    "history": [],
    "name": "Winx Club - Moonlight Quest",
    "stores": {},
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189950/a88e7eae1eaf0b47c56b4e0ede9b2a24f618ec1d/header.jpg",
    "slug": "winx-club-moonlight-quest"
+  },
+  {
+   "appid": 4507990,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 349.0
+     }
+    }
+   ],
+   "name": "Wo Long 2: Wings of Ember",
+   "stores": {
+    "steam": {
+     "price": 349.0,
+     "regular": 349.0,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/4507990/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4507990/7e7746ce07e19dc3a0e7f9b08546b9ffb9cbefd0/header.jpg",
+   "slug": "wo-long-2-wings-of-ember"
+  },
+  {
+   "appid": 1448440,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 79.6
+     }
+    }
+   ],
+   "name": "Wo Long: Fallen Dynasty",
+   "stores": {
+    "steam": {
+     "price": 79.6,
+     "regular": 199.0,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/1448440/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1448440/header.jpg",
+   "slug": "wo-long-fallen-dynasty"
   },
   {
    "appid": 281940,
