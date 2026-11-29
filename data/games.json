@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:14:03+00:00",
+ "updated": "2026-11-29T00:16:49+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -1467,6 +1467,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg",
    "slug": "black-myth-wukong"
+  },
+  {
+   "appid": 1209970,
+   "history": [],
+   "name": "Blind Descent",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1209970/2a78b2ad9dbc443e4d8df15e49be792e64a01287/header.jpg",
+   "slug": "blind-descent"
   },
   {
    "appid": 2406770,
@@ -6905,6 +6913,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg",
    "slug": "left-4-dead-2"
+  },
+  {
+   "appid": 3747730,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 22.49
+     }
+    }
+   ],
+   "name": "Legacy of Kain: Defiance Remastered",
+   "stores": {
+    "steam": {
+     "price": 22.49,
+     "regular": 74.99,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/3747730/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3747730/f0b68c0f6aa4adba527cf5635cf08d58464f9dcc/header.jpg",
+   "slug": "legacy-of-kain-defiance-remastered"
   },
   {
    "appid": 2215200,
