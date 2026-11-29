@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:57:31+00:00",
+ "updated": "2026-11-29T00:01:33+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -385,6 +385,28 @@
    },
    "slug": "alpha-protocoltm",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/34010/header.jpg"
+  },
+  {
+   "appid": 3224600,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 52.19
+     }
+    }
+   ],
+   "name": "Am I Nima",
+   "stores": {
+    "steam": {
+     "price": 52.19,
+     "regular": 57.99,
+     "cut": 10,
+     "url": "https://store.steampowered.com/app/3224600/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3224600/ec4c212665296bd88ee2cb506455d6b1ceeb2c30/header.jpg",
+   "slug": "am-i-nima"
   },
   {
    "appid": 270880,
@@ -2503,6 +2525,28 @@
    "slug": "crimson-desert-enhanced"
   },
   {
+   "appid": 4317690,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 47.41
+     }
+    }
+   ],
+   "name": "Crimson Moon",
+   "stores": {
+    "steam": {
+     "price": 47.41,
+     "regular": 72.95,
+     "cut": 35,
+     "url": "https://store.steampowered.com/app/4317690/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4317690/43f965890a8f4e64917f20befc50a077036cc015/header.jpg",
+   "slug": "crimson-moon"
+  },
+  {
    "appid": 1608070,
    "history": [
     {
@@ -3169,6 +3213,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg",
    "slug": "death-stranding-directors-cut"
+  },
+  {
+   "appid": 2871520,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 35.24
+     }
+    }
+   ],
+   "name": "Deep Dish Dungeon",
+   "stores": {
+    "steam": {
+     "price": 35.24,
+     "regular": 46.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/2871520/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2871520/d419781a38a9acf0603986aa86f02d9fd342cfab/header.jpg",
+   "slug": "deep-dish-dungeon"
   },
   {
    "appid": 1222140,
@@ -5753,6 +5819,14 @@
    "slug": "hands-over"
   },
   {
+   "appid": 3161310,
+   "history": [],
+   "name": "Hela: of Mice & Magic",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/868b1938e4540924707c8db978d494322757e28d/header.jpg",
+   "slug": "hela-of-mice-magic"
+  },
+  {
    "appid": 553850,
    "history": [
     {
@@ -5779,6 +5853,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/de5955080cc5e2fa13d0e7b35668ac4e048f7a7e/header_brazilian.jpg",
    "slug": "helldiverstm-2"
+  },
+  {
+   "appid": 2495100,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 73.72
+     }
+    }
+   ],
+   "name": "Hello Kitty Island Adventure",
+   "stores": {
+    "steam": {
+     "price": 73.72,
+     "regular": 147.45,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/2495100/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2495100/33b3efa148506359eb8d6e973f59a38cb95cc794/header.jpg",
+   "slug": "hello-kitty-island-adventure"
   },
   {
    "appid": 1659040,
@@ -5903,6 +5999,28 @@
    },
    "slug": "hollow-knight",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg"
+  },
+  {
+   "appid": 5165390,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 21.99
+     }
+    }
+   ],
+   "name": "HOOD",
+   "stores": {
+    "steam": {
+     "price": 21.99,
+     "regular": 27.49,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/5165390/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5165390/791314f1b6f027b35f649b453ce93cf249e93bd5/header.jpg",
+   "slug": "hood"
   },
   {
    "appid": 3727090,
@@ -9986,6 +10104,28 @@
    "slug": "remothered-red-nuns-legacy"
   },
   {
+   "appid": 4253570,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 23.99
+     }
+    }
+   ],
+   "name": "Reshine",
+   "stores": {
+    "steam": {
+     "price": 23.99,
+     "regular": 29.99,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/4253570/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4253570/646bb149524f3e9fbe8e294fccf88c6d91247ac2/header_alt_assets_1.jpg",
+   "slug": "reshine"
+  },
+  {
    "appid": 883710,
    "history": [
     {
@@ -10692,6 +10832,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/750920/86f9744a410121ff869cc19f63aa9e3dfcf54b8d/header_alt_assets_0.jpg",
    "slug": "shadow-of-the-tomb-raider-definitive-edition"
+  },
+  {
+   "appid": 4704000,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 26.79
+     }
+    }
+   ],
+   "name": "Shark Mart",
+   "stores": {
+    "steam": {
+     "price": 26.79,
+     "regular": 33.49,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/4704000/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4704000/df451cd0eb747cd5cefe6e84c9ad1b98d1ef02ac/header.jpg",
+   "slug": "shark-mart"
   },
   {
    "appid": 1875830,
