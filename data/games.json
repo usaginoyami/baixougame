@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:05:33+00:00",
+ "updated": "2026-11-29T00:14:03+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -329,6 +329,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2887580/191801a8de4db48075ef195473a922391cb4c6de/header.jpg",
    "slug": "active-matter"
+  },
+  {
+   "appid": 4504970,
+   "history": [],
+   "name": "AetherCycle",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4504970/19f9d20d529582ed0fd4a02fff8d879e609754ce/header.jpg",
+   "slug": "aethercycle"
   },
   {
    "appid": 19680,
@@ -5907,6 +5915,28 @@
    "slug": "hello-kitty-island-adventure"
   },
   {
+   "appid": 4303940,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 7.59
+     }
+    }
+   ],
+   "name": "Hipermercado de Seme - The game: O jogo",
+   "stores": {
+    "steam": {
+     "price": 7.59,
+     "regular": 9.99,
+     "cut": 24,
+     "url": "https://store.steampowered.com/app/4303940/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4303940/0012fb863e53d9b82e194fe48c14b773c20aba9d/header.jpg",
+   "slug": "hipermercado-de-seme-the-game-o-jogo"
+  },
+  {
    "appid": 1659040,
    "history": [
     {
@@ -6101,6 +6131,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1271700/header.jpg",
    "slug": "hot-wheels-unleashedtm"
+  },
+  {
+   "appid": 5458210,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 21.49
+     }
+    }
+   ],
+   "name": "How They Built the Pyramids",
+   "stores": {
+    "steam": {
+     "price": 21.49,
+     "regular": 21.49,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/5458210/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5458210/e8525d1cf30149534fbc6b2ee780a2dddc2f328b/header.jpg",
+   "slug": "how-they-built-the-pyramids"
   },
   {
    "appid": 3673060,
@@ -9954,6 +10006,28 @@
    "slug": "rage-2"
   },
   {
+   "appid": 3347910,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 21.49
+     }
+    }
+   ],
+   "name": "Rat Game",
+   "stores": {
+    "steam": {
+     "price": 21.49,
+     "regular": 21.49,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/3347910/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3347910/29f97d17f9bf4292e6a27e4d7da1089f16e32e69/header.jpg",
+   "slug": "rat-game"
+  },
+  {
    "appid": 4084710,
    "history": [
     {
@@ -10592,6 +10666,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1206610/header.jpg",
    "slug": "rubber-bandits"
+  },
+  {
+   "appid": 1845250,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 55.99
+     }
+    }
+   ],
+   "name": "Rubinite",
+   "stores": {
+    "steam": {
+     "price": 55.99,
+     "regular": 69.99,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/1845250/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1845250/header.jpg",
+   "slug": "rubinite"
   },
   {
    "appid": 1374490,
