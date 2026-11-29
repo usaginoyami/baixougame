@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:01:33+00:00",
+ "updated": "2026-11-29T00:05:33+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -2041,6 +2041,28 @@
    },
    "slug": "car-mechanic-simulator-2021",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1190000/header.jpg"
+  },
+  {
+   "appid": 4776500,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 24.74
+     }
+    }
+   ],
+   "name": "Carry On Together",
+   "stores": {
+    "steam": {
+     "price": 24.74,
+     "regular": 27.49,
+     "cut": 10,
+     "url": "https://store.steampowered.com/app/4776500/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4776500/dd821e9b25b83d4ec004b75c8933191b725578f8/header.jpg",
+   "slug": "carry-on-together"
   },
   {
    "appid": 4231820,
@@ -4415,6 +4437,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22380/header.jpg",
    "slug": "fallout-new-vegas"
+  },
+  {
+   "appid": 5072600,
+   "history": [],
+   "name": "Family Time",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5072600/4584069ef5af5221d75a0e82de25155ea32a61d7/header.jpg",
+   "slug": "family-time"
   },
   {
    "appid": 220240,
@@ -6853,6 +6883,28 @@
    "slug": "lego-batmantm-legacy-of-the-dark-knight"
   },
   {
+   "appid": 2950340,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 19.99
+     }
+    }
+   ],
+   "name": "LEGO® Harry Potter™ Collection",
+   "stores": {
+    "steam": {
+     "price": 19.99,
+     "regular": 199.99,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/2950340/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2950340/header.jpg",
+   "slug": "lego-harry-pottertm-collection"
+  },
+  {
    "appid": 285160,
    "history": [
     {
@@ -8059,6 +8111,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2584270/bfb38c9ef1c00bad92fa3992de1a737ef2e67923/header_alt_assets_4.jpg",
    "slug": "mortal-shell-ii"
+  },
+  {
+   "appid": 3914860,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 44.99
+     }
+    }
+   ],
+   "name": "Moss: The Forgotten Relic ",
+   "stores": {
+    "steam": {
+     "price": 44.99,
+     "regular": 59.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/3914860/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3914860/0559b495ccbdcca5ff81fdd0b3e06db05c3c3a8e/header.jpg",
+   "slug": "moss-the-forgotten-relic"
   },
   {
    "appid": 3188660,
@@ -11696,6 +11770,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg",
    "slug": "subnautica-2"
+  },
+  {
+   "appid": 2124120,
+   "history": [
+    {
+     "d": "2026-11-28",
+     "p": {
+      "steam": 69.59
+     }
+    }
+   ],
+   "name": "SULFUR",
+   "stores": {
+    "steam": {
+     "price": 69.59,
+     "regular": 86.99,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/2124120/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/9f9f872ff1f88cb41fc9ca0eb7212d50fa2a1e49/header_alt_assets_10.jpg",
+   "slug": "sulfur"
   },
   {
    "appid": 322500,
