@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T22:40:13+00:00",
+ "updated": "2026-12-02T06:58:48+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -18,14 +18,20 @@
      "p": {
       "steam": 124.95
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": " Horizon Forbidden West™ Edição Completa",
    "stores": {
     "steam": {
-     "price": 124.95,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2420110/"
     }
    },
@@ -996,14 +1002,20 @@
      "p": {
       "steam": 199.5
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 349.0
+     }
     }
    ],
    "name": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
    "stores": {
     "steam": {
-     "price": 199.5,
-     "regular": 399.0,
-     "cut": 50,
+     "price": 349.0,
+     "regular": 349.0,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3123410/"
     }
    },
@@ -1756,14 +1768,20 @@
      "p": {
       "steam": 6.99
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 27.99
+     }
     }
    ],
    "name": "Brutal Legend",
    "stores": {
     "steam": {
-     "price": 6.99,
+     "price": 27.99,
      "regular": 27.99,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/225260/"
     }
    },
@@ -1806,14 +1824,20 @@
      "p": {
       "steam": 8.69
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 28.99
+     }
     }
    ],
    "name": "Bullet Witch",
    "stores": {
     "steam": {
-     "price": 8.69,
+     "price": 28.99,
      "regular": 28.99,
-     "cut": 70,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/696180/"
     }
    },
@@ -1962,14 +1986,20 @@
      "p": {
       "steam": 254.15
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 299.0
+     }
     }
    ],
    "name": "Call of Duty®: Modern Warfare® 4",
    "stores": {
     "steam": {
-     "price": 254.15,
+     "price": 299.0,
      "regular": 299.0,
-     "cut": 15,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4435490/"
     }
    },
@@ -2606,14 +2636,20 @@
      "p": {
       "steam": 47.41
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 72.95
+     }
     }
    ],
    "name": "Crimson Moon",
    "stores": {
     "steam": {
-     "price": 47.41,
+     "price": 72.95,
      "regular": 72.95,
-     "cut": 35,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4317690/"
     }
    },
@@ -2740,14 +2776,20 @@
      "p": {
       "steam": 25.89
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 36.99
+     }
     }
    ],
    "name": "Cuphead",
    "stores": {
     "steam": {
-     "price": 25.89,
+     "price": 36.99,
      "regular": 36.99,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/268910/"
     }
    },
@@ -2980,14 +3022,20 @@
      "p": {
       "steam": 65.83
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.5
+     }
     }
    ],
    "name": "Days Gone",
    "stores": {
     "steam": {
-     "price": 65.83,
+     "price": 199.5,
      "regular": 199.5,
-     "cut": 67,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1259420/"
     }
    },
@@ -3246,14 +3294,20 @@
      "p": {
       "steam": 267.93
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 399.9
+     }
     }
    ],
    "name": "DEATH STRANDING 2: ON THE BEACH",
    "stores": {
     "steam": {
-     "price": 267.93,
+     "price": 399.9,
      "regular": 399.9,
-     "cut": 33,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3280350/"
     }
    },
@@ -4746,14 +4800,20 @@
      "p": {
       "steam": 39.8
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 59.99
+     }
     }
    ],
    "name": "FATAL FURY: City of the Wolves",
    "stores": {
     "steam": {
-     "price": 39.8,
-     "regular": 159.2,
-     "cut": 75,
+     "price": 59.99,
+     "regular": 59.99,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2492040/"
     }
    },
@@ -5314,14 +5374,20 @@
      "p": {
       "steam": 124.95
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "Ghost of Tsushima DIRECTOR'S CUT",
    "stores": {
     "steam": {
-     "price": 124.95,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2215430/"
     }
    },
@@ -5484,14 +5550,20 @@
      "p": {
       "steam": 79.96
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "God of War",
    "stores": {
     "steam": {
-     "price": 79.96,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1593500/"
     }
    },
@@ -5512,14 +5584,20 @@
      "p": {
       "steam": 167.43
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "God of War Ragnarök",
    "stores": {
     "steam": {
-     "price": 167.43,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 33,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2322010/"
     }
    },
@@ -5834,14 +5912,20 @@
      "p": {
       "steam": 18.49
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 73.99
+     }
     }
    ],
    "name": "Hades",
    "stores": {
     "steam": {
-     "price": 18.49,
+     "price": 73.99,
      "regular": 73.99,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1145360/"
     }
    },
@@ -5862,14 +5946,20 @@
      "p": {
       "steam": 62.29
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 88.99
+     }
     }
    ],
    "name": "Hades II",
    "stores": {
     "steam": {
-     "price": 62.29,
+     "price": 88.99,
      "regular": 88.99,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1145350/"
     }
    },
@@ -5992,9 +6082,23 @@
   },
   {
    "appid": 3161310,
-   "history": [],
+   "history": [
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 101.99
+     }
+    }
+   ],
    "name": "Hela: of Mice & Magic",
-   "stores": {},
+   "stores": {
+    "steam": {
+     "price": 101.99,
+     "regular": 119.99,
+     "cut": 15,
+     "url": "https://store.steampowered.com/app/3161310/"
+    }
+   },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/868b1938e4540924707c8db978d494322757e28d/header.jpg",
    "slug": "hela-of-mice-magic"
   },
@@ -6012,14 +6116,20 @@
      "p": {
       "steam": 149.62
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.5
+     }
     }
    ],
    "name": "HELLDIVERS™ 2",
    "stores": {
     "steam": {
-     "price": 149.62,
+     "price": 199.5,
      "regular": 199.5,
-     "cut": 25,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/553850/"
     }
    },
@@ -6090,14 +6200,20 @@
      "p": {
       "steam": 75.59
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 8.89
+     }
     }
    ],
    "name": "HITMAN World of Assassination",
    "stores": {
     "steam": {
-     "price": 75.59,
-     "regular": 188.99,
-     "cut": 60,
+     "price": 8.89,
+     "regular": 88.99,
+     "cut": 90,
      "url": "https://store.steampowered.com/app/1659040/"
     }
    },
@@ -7200,14 +7316,20 @@
      "p": {
       "steam": 124.95
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "Lies of P",
    "stores": {
     "steam": {
-     "price": 124.95,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1627720/"
     }
    },
@@ -7590,14 +7712,20 @@
      "p": {
       "steam": 237.93
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 339.9
+     }
     }
    ],
    "name": "MARVEL Tōkon: Fighting Souls",
    "stores": {
     "steam": {
-     "price": 237.93,
+     "price": 339.9,
      "regular": 339.9,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3787240/"
     }
    },
@@ -7640,14 +7768,20 @@
      "p": {
       "steam": 167.43
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "Marvel's Spider-Man 2",
    "stores": {
     "steam": {
-     "price": 167.43,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 33,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2651280/"
     }
    },
@@ -7662,14 +7796,20 @@
      "p": {
       "steam": 99.96
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "Marvel’s Spider-Man Remastered",
    "stores": {
     "steam": {
-     "price": 99.96,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1817070/"
     }
    },
@@ -7684,14 +7824,20 @@
      "p": {
       "steam": 79.96
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "Marvel’s Spider-Man: Miles Morales",
    "stores": {
     "steam": {
-     "price": 79.96,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1817190/"
     }
    },
@@ -8790,14 +8936,20 @@
      "p": {
       "steam": 99.6
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.0
+     }
     }
    ],
    "name": "NINJA GAIDEN 2 Black",
    "stores": {
     "steam": {
-     "price": 99.6,
+     "price": 249.0,
      "regular": 249.0,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3287520/"
     }
    },
@@ -8812,14 +8964,20 @@
      "p": {
       "steam": 99.6
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.0
+     }
     }
    ],
    "name": "Nioh 2 – The Complete Edition",
    "stores": {
     "steam": {
-     "price": 99.6,
+     "price": 249.0,
      "regular": 249.0,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1325200/"
     }
    },
@@ -8834,14 +8992,20 @@
      "p": {
       "steam": 174.5
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 349.0
+     }
     }
    ],
    "name": "Nioh 3",
    "stores": {
     "steam": {
-     "price": 174.5,
+     "price": 349.0,
      "regular": 349.0,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3681010/"
     }
    },
@@ -8856,14 +9020,20 @@
      "p": {
       "steam": 37.35
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.0
+     }
     }
    ],
    "name": "Nioh: Complete Edition",
    "stores": {
     "steam": {
-     "price": 37.35,
+     "price": 249.0,
      "regular": 249.0,
-     "cut": 85,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/485510/"
     }
    },
@@ -9401,14 +9571,20 @@
      "p": {
       "steam": 36.96
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 43.49
+     }
     }
    ],
    "name": "PC Store Together",
    "stores": {
     "steam": {
-     "price": 36.96,
+     "price": 43.49,
      "regular": 43.49,
-     "cut": 15,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4990940/"
     }
    },
@@ -10747,14 +10923,20 @@
      "p": {
       "steam": 124.5
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.0
+     }
     }
    ],
    "name": "Rise of the Ronin",
    "stores": {
     "steam": {
-     "price": 124.5,
+     "price": 249.0,
      "regular": 249.0,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1340990/"
     }
    },
@@ -10903,14 +11085,20 @@
      "p": {
       "steam": 55.99
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 69.99
+     }
     }
    ],
    "name": "Rubinite",
    "stores": {
     "steam": {
-     "price": 55.99,
+     "price": 69.99,
      "regular": 69.99,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1845250/"
     }
    },
@@ -12011,14 +12199,20 @@
      "p": {
       "steam": 167.43
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "Stellar Blade™",
    "stores": {
     "steam": {
-     "price": 167.43,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 33,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3489700/"
     }
    },
@@ -12645,14 +12839,20 @@
      "p": {
       "steam": 4.19
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 27.99
+     }
     }
    ],
    "name": "THE KING OF FIGHTERS '98 ULTIMATE MATCH FINAL EDITION",
    "stores": {
     "steam": {
-     "price": 4.19,
+     "price": 27.99,
      "regular": 27.99,
-     "cut": 85,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/222420/"
     }
    },
@@ -12701,14 +12901,20 @@
      "p": {
       "steam": 22.49
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 124.99
+     }
     }
    ],
    "name": "THE KING OF FIGHTERS XIV STEAM EDITION",
    "stores": {
     "steam": {
-     "price": 22.49,
-     "regular": 149.99,
-     "cut": 85,
+     "price": 124.99,
+     "regular": 124.99,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/571260/"
     }
    },
@@ -12737,14 +12943,20 @@
      "p": {
       "steam": 124.95
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 249.9
+     }
     }
    ],
    "name": "The Last of Us™ Parte I",
    "stores": {
     "steam": {
-     "price": 124.95,
+     "price": 249.9,
      "regular": 249.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1888930/"
     }
    },
@@ -12765,14 +12977,20 @@
      "p": {
       "steam": 133.93
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "The Last of Us™ Parte II Remastered",
    "stores": {
     "steam": {
-     "price": 133.93,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 33,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2531310/"
     }
    },
@@ -13331,14 +13549,20 @@
      "p": {
       "steam": 65.96
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "UNCHARTED™: Coleção Legado dos Ladrões",
    "stores": {
     "steam": {
-     "price": 65.96,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 67,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1659420/"
     }
    },
@@ -13773,14 +13997,20 @@
      "p": {
       "steam": 79.6
      }
+    },
+    {
+     "d": "2026-12-02",
+     "p": {
+      "steam": 199.0
+     }
     }
    ],
    "name": "Wo Long: Fallen Dynasty",
    "stores": {
     "steam": {
-     "price": 79.6,
+     "price": 199.0,
      "regular": 199.0,
-     "cut": 60,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1448440/"
     }
    },
