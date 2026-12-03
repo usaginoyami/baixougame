@@ -42,6 +42,10 @@
   .rc-search { display: flex; margin: 12px 0 0; }
   .rc-search input { flex: 1; min-width: 0; padding: 9px 12px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
   .rc-search input:focus { outline: none; border-color: var(--accent); }
+  .rc-filter-toggle { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: 500 13px var(--font-body); cursor: pointer; }
+  .rc-filter-toggle:hover, .rc-filter-toggle:focus-visible { border-color: var(--accent); }
+  .rc-filter-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rc-toolbar[hidden] { display: none; }
 </style>
 
 <header class="bar">
@@ -61,7 +65,7 @@
 
   <label class="rc-search"><input id="q" type="search" placeholder="Buscar jogo" aria-label="Buscar jogo" autocomplete="off"></label>
 
-  <section class="toolbar" aria-label="Filtros">
+  <button id="toggle-filtros" class="rc-filter-toggle" type="button" aria-expanded="false" aria-controls="painel-filtros">⚙ Filtrar</button>\n\n  <section id="painel-filtros" class="toolbar rc-toolbar" aria-label="Filtros" hidden>
     <div id="chips-plat" class="chips" role="group" aria-label="Plataforma de origem"></div>
     <div id="chips-dest" class="chips" role="group" aria-label="Portado para"></div>
     <div id="chips-extra" class="chips" role="group" aria-label="Filtros extras"></div>
@@ -268,6 +272,15 @@
         h('ul', { class: 'grid' }, doGrupo.map(linha))));
     }
   }
+
+  const toggleFiltros = document.getElementById('toggle-filtros');
+  const painelFiltros = document.getElementById('painel-filtros');
+  toggleFiltros.addEventListener('click', () => {
+    const aberto = toggleFiltros.getAttribute('aria-expanded') === 'true';
+    toggleFiltros.setAttribute('aria-expanded', String(!aberto));
+    painelFiltros.hidden = aberto;
+    toggleFiltros.textContent = aberto ? '⚙ Filtrar' : '✕ Fechar filtros';
+  });
 
   document.getElementById('q').addEventListener('input', e => { state.q = norm(e.target.value.trim()); render(); });
   document.getElementById('sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
