@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:10:10+00:00",
+ "updated": "2026-12-04T18:02:57+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -188,14 +188,20 @@
      "p": {
       "steam": 59.97
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 179.9
+     }
     }
    ],
    "name": "A Plague Tale: Requiem",
    "stores": {
     "steam": {
-     "price": 59.97,
-     "regular": 239.9,
-     "cut": 75,
+     "price": 179.9,
+     "regular": 179.9,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1182900/"
     }
    },
@@ -338,9 +344,23 @@
   },
   {
    "appid": 4504970,
-   "history": [],
+   "history": [
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 38.79
+     }
+    }
+   ],
    "name": "AetherCycle",
-   "stores": {},
+   "stores": {
+    "steam": {
+     "price": 38.79,
+     "regular": 48.49,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/4504970/"
+    }
+   },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4504970/19f9d20d529582ed0fd4a02fff8d879e609754ce/header.jpg",
    "slug": "aethercycle"
   },
@@ -802,14 +822,20 @@
      "p": {
       "steam": 104.99
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 149.99
+     }
     }
    ],
    "name": "Arma Reforger",
    "stores": {
     "steam": {
-     "price": 104.99,
+     "price": 149.99,
      "regular": 149.99,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1874880/"
     }
    },
@@ -1078,14 +1104,20 @@
      "p": {
       "steam": 39.98
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "Atomic Heart",
    "stores": {
     "steam": {
-     "price": 39.98,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/668580/"
     }
    },
@@ -2254,14 +2286,20 @@
      "p": {
       "steam": 24.74
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 27.49
+     }
     }
    ],
    "name": "Carry On Together",
    "stores": {
     "steam": {
-     "price": 24.74,
+     "price": 27.49,
      "regular": 27.49,
-     "cut": 10,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4776500/"
     }
    },
@@ -6036,14 +6074,20 @@
      "p": {
       "steam": 18.99
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 9.49
+     }
     }
    ],
    "name": "GONE Fishing",
    "stores": {
     "steam": {
-     "price": 18.99,
+     "price": 9.49,
      "regular": 18.99,
-     "cut": 0,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/3645890/"
     }
    },
@@ -8154,14 +8198,20 @@
      "p": {
       "steam": 11.32
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 75.49
+     }
     }
    ],
    "name": "Maneater",
    "stores": {
     "steam": {
-     "price": 11.32,
+     "price": 75.49,
      "regular": 75.49,
-     "cut": 85,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/629820/"
     }
    },
@@ -11673,14 +11723,20 @@
      "p": {
       "steam": 39.99
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 49.99
+     }
     }
    ],
    "name": "Rock Band Simulator",
    "stores": {
     "steam": {
-     "price": 39.99,
+     "price": 49.99,
      "regular": 49.99,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4697880/"
     }
    },
@@ -12405,14 +12461,20 @@
      "p": {
       "steam": 12.99
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 129.9
+     }
     }
    ],
    "name": "Sniper Ghost Warrior Contracts 2",
    "stores": {
     "steam": {
-     "price": 12.99,
+     "price": 129.9,
      "regular": 129.9,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1338770/"
     }
    },
@@ -14537,14 +14599,20 @@
      "p": {
       "steam": 49.97
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 199.9
+     }
     }
    ],
    "name": "Warhammer 40,000: Space Marine 2",
    "stores": {
     "steam": {
-     "price": 49.97,
+     "price": 199.9,
      "regular": 199.9,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2183900/"
     }
    },
@@ -15207,14 +15275,20 @@
      "p": {
       "steam": 29.99
      }
+    },
+    {
+     "d": "2026-12-04",
+     "p": {
+      "steam": 25.49
+     }
     }
    ],
    "name": "You Are Empty: Absolute Edition",
    "stores": {
     "steam": {
-     "price": 29.99,
+     "price": 25.49,
      "regular": 29.99,
-     "cut": 0,
+     "cut": 15,
      "url": "https://store.steampowered.com/app/4760480/"
     }
    },
