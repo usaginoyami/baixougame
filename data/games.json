@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:02:57+00:00",
+ "updated": "2026-12-05T18:04:15+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -598,14 +598,20 @@
      "p": {
       "steam": 8.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 14.99
+     }
     }
    ],
    "name": "Among Us",
    "stores": {
     "steam": {
-     "price": 8.99,
+     "price": 14.99,
      "regular": 14.99,
-     "cut": 40,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/945360/"
     }
    },
@@ -2692,14 +2698,20 @@
      "p": {
       "steam": 207.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 229.99
+     }
     }
    ],
    "name": "CONTROL Resonant",
    "stores": {
     "steam": {
-     "price": 207.99,
-     "regular": 259.99,
-     "cut": 20,
+     "price": 229.99,
+     "regular": 229.99,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3669870/"
     }
    },
@@ -2922,14 +2934,20 @@
      "p": {
       "steam": 79.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 6.99
+     }
     }
    ],
    "name": "Crown Wars: The Black Prince",
    "stores": {
     "steam": {
-     "price": 79.99,
-     "regular": 79.99,
-     "cut": 0,
+     "price": 6.99,
+     "regular": 139.99,
+     "cut": 95,
      "url": "https://store.steampowered.com/app/1658920/"
     }
    },
@@ -5566,14 +5584,20 @@
      "p": {
       "steam": 47.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 59.99
+     }
     }
    ],
    "name": "Forever Ago",
    "stores": {
     "steam": {
-     "price": 47.99,
+     "price": 59.99,
      "regular": 59.99,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1215940/"
     }
    },
@@ -6608,14 +6632,20 @@
      "p": {
       "steam": 7.59
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 9.99
+     }
     }
    ],
    "name": "Hipermercado de Seme - The game: O jogo",
    "stores": {
     "steam": {
-     "price": 7.59,
+     "price": 9.99,
      "regular": 9.99,
-     "cut": 24,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4303940/"
     }
    },
@@ -9892,14 +9922,20 @@
      "p": {
       "steam": 33.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 67.99
+     }
     }
    ],
    "name": "Outer Wilds",
    "stores": {
     "steam": {
-     "price": 33.99,
+     "price": 67.99,
      "regular": 67.99,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/753640/"
     }
    },
@@ -12993,14 +13029,20 @@
      "p": {
       "steam": 44.99
      }
+    },
+    {
+     "d": "2026-12-05",
+     "p": {
+      "steam": 89.99
+     }
     }
    ],
    "name": "Stray",
    "stores": {
     "steam": {
-     "price": 44.99,
+     "price": 89.99,
      "regular": 89.99,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1332010/"
     }
    },
