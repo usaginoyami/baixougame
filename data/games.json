@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:23:54+00:00",
+ "updated": "2026-12-06T22:34:24+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -5759,6 +5759,28 @@
    "slug": "forza-horizon-6"
   },
   {
+   "appid": 4004820,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 119.99
+     }
+    }
+   ],
+   "name": "FreeStyle Football 2",
+   "stores": {
+    "steam": {
+     "price": 119.99,
+     "regular": 119.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/4004820/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/0e131f5e9ca2918c342e8c8679341fee49b1b75e/header.jpg",
+   "slug": "freestyle-football-2"
+  },
+  {
    "appid": 323190,
    "history": [
     {
@@ -7147,6 +7169,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1766060/7fdc4417caf1f03cd228514380efa7fe0b75839e/header_alt_assets_12.jpg",
    "slug": "humanitz"
+  },
+  {
+   "appid": 1752080,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 98.95
+     }
+    }
+   ],
+   "name": "HUNGER",
+   "stores": {
+    "steam": {
+     "price": 98.95,
+     "regular": 109.95,
+     "cut": 10,
+     "url": "https://store.steampowered.com/app/1752080/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/header.jpg",
+   "slug": "hunger"
   },
   {
    "appid": 2482760,
@@ -14298,6 +14342,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/704850/header.jpg",
    "slug": "thief-simulator"
+  },
+  {
+   "appid": 4200960,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 99.99
+     }
+    }
+   ],
+   "name": "Thief: The Dark Project Remastered",
+   "stores": {
+    "steam": {
+     "price": 99.99,
+     "regular": 99.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/4200960/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4200960/20321014a4a5a0b71c8c70648eb37eef249466b1/header.jpg",
+   "slug": "thief-the-dark-project-remastered"
   },
   {
    "appid": 282070,
