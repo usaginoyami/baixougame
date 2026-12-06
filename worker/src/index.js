@@ -164,7 +164,7 @@ function validateCatalog(input) {
       const value = cleanString(raw[field], max, field);
       if (field === "link" && value && !safeHttps(value)) throw new Error("Links de jogos devem usar HTTPS sem credenciais.");
       if (field === "homepage" && value && !safeHttps(value)) throw new Error("Homepage deve usar HTTPS.");
-      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.jpg$/.test(value)) && !safeHttps(value)) {
+      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(value)) && !safeHttps(value)) {
         throw new Error("Caminho ou URL de capa inválido.");
       }
       if (value) game[field] = value;
