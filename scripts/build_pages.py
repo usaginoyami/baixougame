@@ -10,6 +10,7 @@ update_prices.py. Só usa a biblioteca padrão do Python.
 """
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -26,6 +27,20 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
            "%3Cpath d='M9 21l5-5 4 3 6-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
 
 esc = html.escape
+SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\\Z")
+
+
+def validate_slugs(games):
+    """Impede caminhos fora de jogos/ e colisões entre páginas geradas."""
+    seen = set()
+    for index, game in enumerate(games, 1):
+        slug = game.get("slug")
+        if not isinstance(slug, str) or not SLUG_RE.fullmatch(slug):
+            raise ValueError(f"Slug inválido no jogo #{index}: {slug!r}")
+        if slug in seen:
+            raise ValueError(f"Slug duplicado no catálogo: {slug!r}")
+        seen.add(slug)
+
 
 
 def money(n):
@@ -253,6 +268,12 @@ def main():
         print("Dados de exemplo ou sem slug; nenhuma página gerada.")
         return 0
     data["games"] = games
+    try:
+        validate_slugs(games)
+    except ValueError as exc:
+        print(f"Catálogo inválido: {exc}", file=sys.stderr)
+        return 1
+
     site = load_site()
     today = data["updated"][:10]
     # a data exibida segue o horário de Brasília
