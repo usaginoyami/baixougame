@@ -19,8 +19,9 @@ Este Worker substitui o token pessoal do GitHub usado anteriormente no navegador
 4. Crie também uma aplicação Access para proteger `baixougame.com.br/admin/recomp/*`, com a mesma política de acesso.
 5. Na aplicação Access do publicador, copie a **Application Audience (AUD) Tag**. Configure `ACCESS_AUD` com esse valor.
 6. Configure `ACCESS_TEAM_DOMAIN` com o domínio do seu time Access, sem `https://` (ex.: `meutime.cloudflareaccess.com`).
-7. Confirme que a instalação do GitHub App está limitada ao repositório `UsagiGameLauncher` e que as permissões são Contents: Read and write; Pull requests: Read and write; Metadata: Read-only.
-8. Adicione a chave privada do GitHub App como secret do Worker, nunca como arquivo do repositório:
+7. Depois de configurar o Access, abra `https://publisher.baixougame.com.br/` no navegador e conclua o login uma vez. Como o publicador fica em um subdomínio separado, essa etapa cria a sessão Access que o painel usará na chamada de publicação.
+8. Confirme que a instalação do GitHub App está limitada ao repositório `UsagiGameLauncher` e que as permissões são Contents: Read and write; Pull requests: Read and write; Metadata: Read-only.
+9. Adicione a chave privada do GitHub App como secret do Worker, nunca como arquivo do repositório:
 
 ```sh
 npx wrangler secret put GITHUB_PRIVATE_KEY
@@ -28,7 +29,7 @@ npx wrangler secret put GITHUB_PRIVATE_KEY
 
 Cole o conteúdo completo do arquivo PEM apenas no prompt seguro do Wrangler/Cloudflare.
 
-9. Configure as variáveis de `wrangler.toml` e publique:
+10. Configure as variáveis de `wrangler.toml` e publique:
 
 ```sh
 cd worker
