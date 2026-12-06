@@ -197,6 +197,34 @@ async function githubRequest(token, path, method = "GET", body) {
   }
   return data;
 }
+async function diagnoseGitHubAppJwt(jwt, installationId) {
+  const checks = [
+    ["Autenticação do GitHub App", "/app"],
+    ["Instalação do GitHub App", "/app/installations/" + encodeURIComponent(installationId)]
+  ];
+  const results = [];
+  for (const [label, path] of checks) {
+    try {
+      const response = await fetch(API + path, {
+        headers: {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + jwt,
+          "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "BaixouGame-Publisher"
+        }
+      });
+      const raw = await response.text();
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch {}
+      const detail = typeof data.message === "string" ? data.message : "";
+      results.push(label + ": HTTP " + response.status +
+        (detail ? " (" + detail.replace(/[\\u0000-\\u001F\\u007F]/g, " ").slice(0, 160) + ")" : ""));
+    } catch {
+      results.push(label + ": falha de conexão");
+    }
+  }
+  return results.join("; ");
+}
 async function installationToken(env) {
   const now = Math.floor(Date.now() / 1000);
   const jwt = await signJwt({ iat: now - 60, exp: now + 540, iss: env.GITHUB_APP_ID }, env.GITHUB_PRIVATE_KEY);
@@ -215,7 +243,11 @@ async function installationToken(env) {
     try { failure = responseText ? JSON.parse(responseText) : {}; } catch {}
     const rawDetail = typeof failure.message === "string" ? failure.message : responseText;
     const detail = String(rawDetail || "Resposta sem detalhe do GitHub.").replace(/[\\u0000-\\u001F\\u007F]/g, " ").trim().slice(0, 240);
-    throw new Error("GitHub App token request failed (HTTP " + result.status + "): " + (detail || "Resposta sem detalhe do GitHub."));
+    const requestId = result.headers.get("X-GitHub-Request-Id") || "indisponível";
+    const diagnosis = await diagnoseGitHubAppJwt(jwt, env.GITHUB_INSTALLATION_ID);
+    throw new Error("GitHub App token request failed (HTTP " + result.status + "): " +
+      (detail || "Resposta sem detalhe do GitHub.") + " | Request ID: " + requestId +
+      " | Diagnóstico: " + diagnosis);
   }
   return (await result.json()).token;
 }
