@@ -221,6 +221,7 @@ async function githubRequest(token, path, method = "GET", body) {
       "Accept": "application/vnd.github+json",
       "Authorization": "Bearer " + token,
       "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "BaixouGame-Publisher",
       ...(body ? { "Content-Type": "application/json" } : {})
     },
     body: body ? JSON.stringify(body) : undefined
