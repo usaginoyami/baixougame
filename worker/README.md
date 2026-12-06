@@ -47,3 +47,12 @@ Se usar o dashboard, crie as mesmas variáveis e o secret na seção Settings > 
 - Verifique que a branch `main` do repositório destino não é alterada pelo Worker.
 
 O painel aponta para `https://publisher.baixougame.com.br`. Ele não funcionará para publicar até o Worker e as aplicações Access estarem configurados. O painel continuará podendo carregar o catálogo público.
+
+
+## Diagnóstico de erro JWT do GitHub App
+
+Se o painel retornar `A JSON web token could not be decoded`, o Worker agora mostra, sem revelar a chave privada nem o JWT, o formato PEM, o tamanho da chave RSA, a validação local da assinatura, o valor `iss` e o fingerprint SHA-256 da chave pública derivada.
+
+Compare o fingerprint informado pelo Worker com o fingerprint exibido em **GitHub > Settings > Developer settings > GitHub Apps > BaixouGame Publisher > Credentials > Key pairs**. Eles precisam ser idênticos. Se forem diferentes, gere uma nova chave privada dentro do próprio aplicativo **BaixouGame Publisher** e atualize somente o secret `GITHUB_PRIVATE_KEY` do Worker com o PEM completo. Mantenha a chave antiga ativa até confirmar que a nova funciona; nunca envie o PEM, o JWT ou outros secrets em mensagens e nunca os adicione ao repositório.
+
+A verificação local confirma que a assinatura corresponde à chave privada carregada, mas somente a comparação do fingerprint confirma que essa chave é uma das chaves públicas cadastradas no GitHub para o aplicativo.
