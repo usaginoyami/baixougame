@@ -119,6 +119,41 @@ async function getAccessKeys(teamDomain) {
   accessKeysExpires = Date.now() + 5 * 60 * 1000;
   return accessKeysCache;
 }
+async function readLimitedBody(request, maxBytes) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try { await reader.cancel(); } catch {}
+        const error = new Error("Envio excede o limite de 8 MB.");
+        error.status = 413;
+        throw error;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    try { reader.releaseLock(); } catch {}
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    const error = new Error("O corpo da requisição não contém UTF-8 válido.");
+    error.status = 400;
+    throw error;
+  }
+}
 async function verifyAccess(request, env) {
   const token = request.headers.get("Cf-Access-Jwt-Assertion") || cookieValue(request, "CF_Authorization");
   if (!token) throw new Error("Acesso negado. Entre pelo Cloudflare Access.");
@@ -281,14 +316,23 @@ async function installationToken(env) {
   if (!/^\d+$/.test(appId)) throw new Error("GITHUB_APP_ID deve conter o ID numérico do GitHub App.");
   const signed = await signJwt({ iat: now - 60, exp: now + 540, iss: appId }, env.GITHUB_PRIVATE_KEY);
   const jwt = signed.token;
+  const repositoryId = String(env.GITHUB_REPOSITORY_ID || "").trim();
+  if (!/^\\d+$/.test(repositoryId)) {
+    throw new Error("GITHUB_REPOSITORY_ID deve conter o ID numérico do repositório de destino.");
+  }
   const result = await fetch(API + "/app/installations/" + env.GITHUB_INSTALLATION_ID + "/access_tokens", {
     method: "POST",
     headers: {
       "Accept": "application/vnd.github+json",
       "Authorization": "Bearer " + jwt,
       "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "BaixouGame-Publisher"
-    }
+      "User-Agent": "BaixouGame-Publisher",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      repository_ids: [Number(repositoryId)],
+      permissions: { contents: "write", pull_requests: "write" }
+    })
   });
   if (!result.ok) {
     const responseText = await result.text();
@@ -405,10 +449,12 @@ export default {
       return json({ error: error.message || "Acesso negado pelo Cloudflare Access." }, 401, allowedOrigin);
     }
     try {
-      const length = Number(request.headers.get("Content-Length") || 0);
-      if (length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
-      const raw = await request.text();
-      if (raw.length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
+      const contentLength = request.headers.get("Content-Length");
+      if (contentLength !== null) {
+        if (!/^\\d+$/.test(contentLength)) return json({ error: "Cabeçalho Content-Length inválido." }, 400, allowedOrigin);
+        if (Number(contentLength) > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
+      }
+      const raw = await readLimitedBody(request, 8 * 1024 * 1024);
       const payload = JSON.parse(raw);
       if (!Array.isArray(payload.changes)) return json({ error: "A lista de alterações está ausente." }, 400, allowedOrigin);
       const covers = payload.covers && typeof payload.covers === "object" && !Array.isArray(payload.covers) ? payload.covers : {};
@@ -416,7 +462,8 @@ export default {
       const result = await createCatalogPullRequest(env, payload.changes, covers);
       return json({ ok: true, ...result }, 201, allowedOrigin);
     } catch (error) {
-      return json({ error: error.message || "Falha ao criar PR." }, 400, allowedOrigin);
+      return json({ error: error.message || "Falha ao criar PR." }, error.status || 400, allowedOrigin);
     }
   }
 };
+\nexport { readLimitedBody };\n
