@@ -31,9 +31,10 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
   return n;
 };
+let sessionToken = "";
 const store = {
-  get: (k, d = "") => { try { return sessionStorage.getItem(k) ?? d; } catch { return d; } },
-  set: (k, v) => { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch { /* modo privado */ } },
+  get: (k, d = "") => k === "token" ? sessionToken : d,
+  set: (k, v) => { if (k === "token") sessionToken = v || ""; },
 };
 
 const S = { games: [], sha: "", dirty: new Map(), newCovers: new Map(), gone: new Set(), loaded: false };
@@ -308,10 +309,10 @@ function openAdd() {
 function openSettings() {
   const t = el("input", { type: "password", value: token(), placeholder: "github_pat_…", autocapitalize: "none", autocomplete: "off" });
   showSheet(el("div", { class: "top" }, el("button", { class: "ghost", onclick: closeSheet }, "✕"), el("h2", {}, "Configurações"),
-    el("button", { class: "primary", onclick: () => { store.set("token", t.value.trim()); closeSheet(); toast(token() ? "Token salvo nesta sessão do navegador." : "Token removido."); load(); } }, "Salvar")),
-    field("Token do GitHub", t, "Fine-grained, só para o repositório " + REPO + ", com Contents: leitura e escrita. Fica salvo apenas nesta sessão/aba do navegador e será descartado ao encerrar a sessão."),
+    el("button", { class: "primary", onclick: () => { store.set("token", t.value.trim()); closeSheet(); toast(token() ? "Token ativo somente nesta página." : "Token removido."); load(); } }, "Salvar")),
+    field("Token do GitHub", t, "Fine-grained, só para o repositório " + REPO + ", com Contents: leitura e escrita. Fica apenas na memória desta página e será descartado ao recarregar ou fechar a página."),
     el("p", { class: "warn" }, "Sem token você só consulta o catálogo. Não use um token com mais permissões que isso, e não instale o app em aparelho que não é seu."),
-    el("button", { class: "danger", onclick: () => { store.set("token", ""); t.value = ""; toast("Token removido."); } }, "Apagar token desta sessão"));
+    el("button", { class: "danger", onclick: () => { store.set("token", ""); t.value = ""; toast("Token removido."); } }, "Apagar token desta página"));
 }
 
 // ------------------------------------------------------------------ início
