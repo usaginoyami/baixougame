@@ -22,8 +22,9 @@ test("rejects a streamed body that exceeds the limit without Content-Length", as
   const stream = new ReadableStream({
     start(controller) {
       controller.enqueue(new TextEncoder().encode("1234"));
+    },
+    pull(controller) {
       controller.enqueue(new TextEncoder().encode("5678"));
-      controller.close();
     },
     cancel() { cancelled = true; }
   });
@@ -31,6 +32,7 @@ test("rejects a streamed body that exceeds the limit without Content-Length", as
     method: "POST", body: stream, duplex: "half"
   });
   await assert.rejects(readLimitedBody(request, 6), error => error.status === 413);
+  assert.equal(cancelled, true);
 });
 
 test("returns an empty string when the request has no body", async () => {
