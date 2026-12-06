@@ -87,7 +87,7 @@ async function verifyAccess(request, env) {
   const parts = token.split(".");
   if (parts.length !== 3) throw new Error("Sessão do Cloudflare Access inválida.");
   const header = decodeJsonPart(parts[0]);
-  if (header.alg !== "RS256" || header.typ !== "JWT") throw new Error("Formato de token do Cloudflare Access inválido.");
+  if (header.alg !== "RS256" || (header.typ != null && header.typ !== "JWT") || typeof header.kid !== "string" || !header.kid) throw new Error("Formato de token do Cloudflare Access inválido.");
   const claims = decodeJsonPart(parts[1]);
   const team = env.ACCESS_TEAM_DOMAIN.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const issuer = "https://" + team;
