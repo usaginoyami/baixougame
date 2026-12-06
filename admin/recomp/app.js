@@ -3,6 +3,7 @@
 const REPO = "usaginoyami/UsagiGameLauncher", BRANCH = "main", DIR = "catalog";
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${DIR}/`;
 const API = "https://api.github.com";
+const PUBLISHER_API = "https://publisher.baixougame.com.br";
 const PLATFORMS = ["N64","Xbox 360","Xbox One","Xbox","PS4","PS3","PS2","PS1","PSP","GameCube","Wii","Switch","Dreamcast","SNES","NES","Game Boy","GBA","DS","Outros"];
 const TARGETS = ["Windows","Linux","macOS","Android","Switch","Portátil ARM64","Navegador"];
 // "Portado para" aceita várias plataformas: no catálogo vira texto "Windows, Switch"; vazio = só Windows.
@@ -31,14 +32,7 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(c));
   return n;
 };
-let sessionToken = "";
-const store = {
-  get: (k, d = "") => k === "token" ? sessionToken : d,
-  set: (k, v) => { if (k === "token") sessionToken = v || ""; },
-};
-
 const S = { games: [], sha: "", dirty: new Map(), newCovers: new Map(), gone: new Set(), loaded: false };
-const token = () => store.get("token").trim();
 const keyOf = g => g.repo.toLowerCase();
 const coverFile = key => "covers/" + key.replace(/[^a-z0-9._-]/g, "_").slice(0, 70) + ".jpg";
 const isExt = g => g.repo.toLowerCase().startsWith("ext/");
@@ -50,11 +44,10 @@ function toast(msg, ms = 3500) {
 
 // ------------------------------------------------------------------ GitHub
 async function gh(path, opts = {}) {
-  const headers = { Accept: "application/vnd.github+json", ...(opts.headers || {}) };
-  if (token()) headers.Authorization = `Bearer ${token()}`;
-  const r = await fetch(API + path, { ...opts, headers });
-  if (r.status === 401 || r.status === 403) throw new Error("O GitHub recusou: confira o token e a permissão de escrita em Contents.");
-  if (r.status === 404 && opts.allow404) return null;
+  const { allow404, ...init } = opts;
+  const headers = { Accept: "application/vnd.github+json", ...(init.headers || {}) };
+  const r = await fetch(API + path, { ...init, headers });
+  if (r.status === 404 && allow404) return null;
   if (!r.ok) throw new Error(`GitHub respondeu ${r.status}.`);
   return r.status === 204 ? null : r.json();
 }
@@ -62,13 +55,7 @@ const b64utf8 = s => { const b = new TextEncoder().encode(s); let bin = ""; b.fo
 const fromB64utf8 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
 
 async function fetchCatalog() {
-  if (token()) {
-    const f = await gh(`/repos/${REPO}/contents/${DIR}/catalog.json?ref=${BRANCH}`, { allow404: true });
-    if (!f) return { games: [], sha: "" };
-    const doc = JSON.parse(f.content ? fromB64utf8(f.content) : await (await fetch(f.download_url)).text());
-    return { games: doc.games || [], sha: f.sha };
-  }
-  const r = await fetch(RAW + "catalog.json?t=" + Date.now());
+  const r = await fetch(RAW + "catalog.json?t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error("Não consegui ler o catálogo publicado.");
   return { games: (await r.json()).games || [], sha: "" };
 }
@@ -84,35 +71,32 @@ async function load() {
 }
 
 async function publish() {
-  if (!token()) { toast("Cole seu token do GitHub nas configurações (⚙)."); openSettings(); return; }
-  const btn = $("#btnPublish"); btn.disabled = true; btn.textContent = "Publicando…";
+  if (!S.dirty.size) { toast("Não há alterações para enviar."); return; }
+  const btn = $("#btnPublish"); btn.disabled = true; btn.textContent = "Criando PR…";
   try {
-    // junta as suas edições com o que estiver publicado agora (o desktop pode ter publicado enquanto isso)
-    const latest = await fetchCatalog();
-    const byKey = new Map(latest.games.map(g => [keyOf(g), g]));
-    for (const [k, op] of S.dirty) {
-      if (op === "delete") byKey.delete(k);
-      else { const g = S.games.find(x => keyOf(x) === k); if (g) byKey.set(k, g); }
-    }
-    const games = [...byKey.values()].sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt", { sensitivity: "base" }));
-    const doc = { schema: 1, updated: new Date().toISOString().slice(0, 19) + "+00:00", games };
-    const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);
-    const head = await gh(`/repos/${REPO}/git/commits/${ref.object.sha}`);
-    const tree = [];
-    const blob = async (content, encoding) => (await gh(`/repos/${REPO}/git/blobs`, { method: "POST", body: JSON.stringify({ content, encoding }) })).sha;
-    tree.push({ path: `${DIR}/catalog.json`, mode: "100644", type: "blob", sha: await blob(b64utf8(JSON.stringify(doc, null, 2)), "base64") });
+    const covers = {};
     for (const [key, dataUrl] of S.newCovers) {
       if (S.gone.has(key)) continue;
-      tree.push({ path: `${DIR}/${coverFile(key)}`, mode: "100644", type: "blob", sha: await blob(dataUrl.split(",")[1], "base64") });
+      const comma = dataUrl.indexOf(",");
+      if (comma < 0) throw new Error("Uma das capas está em formato inválido.");
+      covers[key] = dataUrl.slice(comma + 1);
     }
-    const n = S.dirty.size;
-    const newTree = await gh(`/repos/${REPO}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: head.tree.sha, tree }) });
-    const commit = await gh(`/repos/${REPO}/git/commits`, { method: "POST", body: JSON.stringify({ message: `Catálogo (celular): ${n} alteração(ões)`, tree: newTree.sha, parents: [ref.object.sha] }) });
-    await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: commit.sha }) });
-    toast("Publicado! O app do PC e o cliente pegam na próxima atualização.", 5000);
-    await load();
-  } catch (e) { toast(e.message, 7000); }
-  btn.disabled = false; btn.textContent = "Publicar";
+    const response = await fetch(PUBLISHER_API + "/publish", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ schema: 1, games: S.games, covers })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `O publicador respondeu ${response.status}.`);
+    S.dirty.clear(); S.gone.clear();
+    render();
+    toast(`PR #${result.number} criada. Revise antes de mesclar: ${result.url}`, 10000);
+  } catch (e) {
+    toast(e.message || "Não foi possível criar a Pull Request.", 7000);
+  } finally {
+    btn.disabled = false; btn.textContent = "Criar Pull Request";
+  }
 }
 
 // ------------------------------------------------------------------ lista
@@ -326,12 +310,12 @@ function openAdd() {
 
 // ------------------------------------------------------------------ configurações
 function openSettings() {
-  const t = el("input", { type: "password", value: token(), placeholder: "github_pat_…", autocapitalize: "none", autocomplete: "off" });
-  showSheet(el("div", { class: "top" }, el("button", { class: "ghost", onclick: closeSheet }, "✕"), el("h2", {}, "Configurações"),
-    el("button", { class: "primary", onclick: () => { store.set("token", t.value.trim()); closeSheet(); toast(token() ? "Token ativo somente nesta página." : "Token removido."); load(); } }, "Salvar")),
-    field("Token do GitHub", t, "Fine-grained, só para o repositório " + REPO + ", com Contents: leitura e escrita. Fica apenas na memória desta página e será descartado ao recarregar ou fechar a página."),
-    el("p", { class: "warn" }, "Sem token você só consulta o catálogo. Não use um token com mais permissões que isso, e não instale o app em aparelho que não é seu."),
-    el("button", { class: "danger", onclick: () => { store.set("token", ""); t.value = ""; toast("Token removido."); } }, "Apagar token desta página"));
+  showSheet(
+    el("div", { class: "top" }, el("button", { class: "ghost", onclick: closeSheet }, "✕"), el("h2", {}, "Publicação protegida")),
+    el("p", { class: "hint" }, "O painel não usa mais token pessoal do GitHub no navegador."),
+    el("p", {}, "Entre pelo Cloudflare Access para editar e criar uma Pull Request. O publicador usa o GitHub App no servidor e nunca grava diretamente na branch main."),
+    el("p", { class: "warn" }, "Se a publicação não estiver disponível, o Worker e o Cloudflare Access ainda precisam ser configurados.")
+  );
 }
 
 // ------------------------------------------------------------------ início
@@ -345,6 +329,5 @@ $("#btnSync").addEventListener("click", () => {
   load();
 });
 window.addEventListener("beforeunload", e => { if (S.dirty.size) { e.preventDefault(); e.returnValue = ""; } });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 load();
-if (!token()) setTimeout(() => toast("Modo leitura. Abra ⚙ e cole o token para editar e publicar.", 6000), 800);
+setTimeout(() => toast("Entre pelo Cloudflare Access para editar e criar uma Pull Request.", 6000), 800);
