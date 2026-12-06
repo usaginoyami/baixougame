@@ -175,15 +175,34 @@ function closeSheet() { $("#sheet").hidden = true; $("#sheet").replaceChildren()
 function showSheet(...kids) { const s = $("#sheet"); s.replaceChildren(...kids); s.hidden = false; s.scrollTop = 0; document.body.style.overflow = "hidden"; }
 
 function resizeToJpeg(file, max = 640) {
+  const allowed = new Set(["image/jpeg", "image/png", "image/webp"]);
+  const maxBytes = 10 * 1024 * 1024;
+  const maxDimension = 12000;
+  const maxPixels = 40_000_000;
+  if (!file || !allowed.has(file.type)) {
+    return Promise.reject(new Error("Use uma imagem JPG, PNG ou WebP."));
+  }
+  if (file.size > maxBytes) {
+    return Promise.reject(new Error("A imagem deve ter no máximo 10 MB."));
+  }
   return new Promise((resolve, reject) => {
     const img = new Image(), url = URL.createObjectURL(file);
+    const cleanup = () => URL.revokeObjectURL(url);
     img.onload = () => {
+      if (!img.width || !img.height || img.width > maxDimension || img.height > maxDimension ||
+          img.width * img.height > maxPixels) {
+        cleanup();
+        reject(new Error("A imagem tem dimensões grandes demais."));
+        return;
+      }
       const r = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg", 0.85));
+      const ctx = c.getContext("2d");
+      if (!ctx) { cleanup(); reject(new Error("Não consegui processar essa imagem.")); return; }
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      cleanup(); resolve(c.toDataURL("image/jpeg", 0.85));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Não consegui abrir essa imagem.")); };
+    img.onerror = () => { cleanup(); reject(new Error("Não consegui abrir essa imagem.")); };
     img.src = url;
   });
 }
