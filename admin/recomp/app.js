@@ -84,12 +84,12 @@ async function publish() {
     const response = await fetch(PUBLISHER_API + "/publish", {
       method: "POST",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ schema: 1, games: S.games, covers })
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || `O publicador respondeu ${response.status}.`);
-    S.dirty.clear(); S.gone.clear();
+    S.dirty.clear(); S.gone.clear(); S.newCovers.clear();
     render();
     toast(`PR #${result.number} criada. Revise antes de mesclar: ${result.url}`, 10000);
   } catch (e) {
