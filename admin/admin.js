@@ -1,18 +1,14 @@
 const REPO = 'usaginoyami/baixougame';
 const WORKFLOW = 'add-game.yml';
 const MAX = 150;
-const KEY = 'baixougame-token';
 const $ = id => document.getElementById(id);
 
+let token = '';
 function store(op, value) {
-  try {
-    if (op === 'get') return sessionStorage.getItem(KEY) || '';
-    if (op === 'set') sessionStorage.setItem(KEY, value);
-    if (op === 'del') sessionStorage.removeItem(KEY);
-  } catch (err) { /* sem armazenamento: o token vale só para esta aba */ }
-  return '';
+  if (op === 'set') token = value;
+  if (op === 'del') token = '';
+  return token;
 }
-let token = store('get');
 
 function parseNames() {
   const seen = new Set(), out = [];
