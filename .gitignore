@@ -1,0 +1,9 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Local Cloudflare and environment secrets
+.dev.vars
+.dev.vars.*
+.env
+.env.*

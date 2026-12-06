@@ -4,10 +4,11 @@ compatibility_date = "2026-12-06"
 workers_dev = true
 
 [vars]
-ACCESS_TEAM_DOMAIN = "SEU_TIME.cloudflareaccess.com"
-ACCESS_AUD = "PREENCHER_COM_AUDIENCE_TAG_DO_ACCESS"
 GITHUB_APP_ID = "6080022"
 GITHUB_INSTALLATION_ID = "189557362"
 GITHUB_REPOSITORY_ID = "1431322442"
 TARGET_REPOSITORY = "usaginoyami/UsagiGameLauncher"
 ALLOWED_ORIGIN = "https://baixougame.com.br"
+
+[secrets]
+required = ["ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "GITHUB_PRIVATE_KEY"]
