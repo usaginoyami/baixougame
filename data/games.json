@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:41:24+00:00",
+ "updated": "2026-12-06T22:52:08+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -9375,6 +9375,28 @@
    "slug": "mirrors-edgetm-catalyst"
   },
   {
+   "appid": 4194840,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 29.98
+     }
+    }
+   ],
+   "name": "Mombo Combo Legacy",
+   "stores": {
+    "steam": {
+     "price": 29.98,
+     "regular": 42.84,
+     "cut": 30,
+     "url": "https://store.steampowered.com/app/4194840/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4194840/05ca91596e77d9db9325b8371ab0f776ee83c408/header.jpg",
+   "slug": "mombo-combo-legacy"
+  },
+  {
    "appid": 2246340,
    "history": [
     {
@@ -11046,6 +11068,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/e289442aa6b3756109bc65b427556ea538efb849/header.jpg",
    "slug": "potato-please"
+  },
+  {
+   "appid": 2968420,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 56.17
+     }
+    }
+   ],
+   "name": "PowerWash Simulator 2",
+   "stores": {
+    "steam": {
+     "price": 56.17,
+     "regular": 74.9,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/2968420/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2968420/91fea40a711c5a74cce1bb1a9e05c48a379f6aa0/header.jpg",
+   "slug": "powerwash-simulator-2"
   },
   {
    "appid": 3357650,
