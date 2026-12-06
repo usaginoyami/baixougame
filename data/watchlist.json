@@ -527,5 +527,9 @@
   {"appid": 12130, "name": "Manhunt"},
   {"appid": 12220, "name": "Grand Theft Auto: Episodes from Liberty City"},
   {"appid": 12200, "name": "Bully: Scholarship Edition"},
-  {"appid": 12150, "name": "Max Payne 2: The Fall of Max Payne"}
+  {"appid": 12150, "name": "Max Payne 2: The Fall of Max Payne"},
+  {"appid": 686810, "name": "Hell Let Loose"},
+  {"appid": 3079210, "name": "Hell Let Loose: Vietnam"},
+  {"appid": 107410, "name": "Arma 3"},
+  {"appid": 1938090, "name": "Call of Duty®"}
 ]
