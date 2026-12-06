@@ -317,7 +317,7 @@ async function installationToken(env) {
   const signed = await signJwt({ iat: now - 60, exp: now + 540, iss: appId }, env.GITHUB_PRIVATE_KEY);
   const jwt = signed.token;
   const repositoryId = String(env.GITHUB_REPOSITORY_ID || "").trim();
-  if (!/^\\d+$/.test(repositoryId)) {
+  if (!/^\d+$/.test(repositoryId)) {
     throw new Error("GITHUB_REPOSITORY_ID deve conter o ID numérico do repositório de destino.");
   }
   const result = await fetch(API + "/app/installations/" + env.GITHUB_INSTALLATION_ID + "/access_tokens", {
@@ -451,7 +451,7 @@ export default {
     try {
       const contentLength = request.headers.get("Content-Length");
       if (contentLength !== null) {
-        if (!/^\\d+$/.test(contentLength)) return json({ error: "Cabeçalho Content-Length inválido." }, 400, allowedOrigin);
+        if (!/^\d+$/.test(contentLength)) return json({ error: "Cabeçalho Content-Length inválido." }, 400, allowedOrigin);
         if (Number(contentLength) > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
       }
       const raw = await readLimitedBody(request, 8 * 1024 * 1024);
@@ -466,4 +466,5 @@ export default {
     }
   }
 };
-\nexport { readLimitedBody };\n
+
+export { readLimitedBody };
