@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:34:24+00:00",
+ "updated": "2026-12-06T22:37:09+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -341,6 +341,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2887580/191801a8de4db48075ef195473a922391cb4c6de/header.jpg",
    "slug": "active-matter"
+  },
+  {
+   "appid": 2710920,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 79.99
+     }
+    }
+   ],
+   "name": "Aeterna Lucis",
+   "stores": {
+    "steam": {
+     "price": 79.99,
+     "regular": 79.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/2710920/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2710920/3ae36b3a33ff9071e57b1af4ed224c8caacadba8/header.jpg",
+   "slug": "aeterna-lucis"
   },
   {
    "appid": 4504970,
@@ -3365,6 +3387,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221100/header.jpg",
    "slug": "dayz"
+  },
+  {
+   "appid": 3404260,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 60.0
+     }
+    }
+   ],
+   "name": "Dead as Disco",
+   "stores": {
+    "steam": {
+     "price": 60.0,
+     "regular": 75.01,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/3404260/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3404260/ae0f4b71735adf4f2494ecb7914fcbafee215277/header.jpg",
+   "slug": "dead-as-disco"
   },
   {
    "appid": 381210,
@@ -13518,6 +13562,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124120/9f9f872ff1f88cb41fc9ca0eb7212d50fa2a1e49/header_alt_assets_10.jpg",
    "slug": "sulfur"
+  },
+  {
+   "appid": 3756010,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 91.92
+     }
+    }
+   ],
+   "name": "SUPER BOMBERMAN COLLECTION",
+   "stores": {
+    "steam": {
+     "price": 91.92,
+     "regular": 114.9,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/3756010/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3756010/cdb5d4d45a27797897f6052d55bc7316ea9a3e4c/header.jpg",
+   "slug": "super-bomberman-collection"
   },
   {
    "appid": 322500,
