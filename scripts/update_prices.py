@@ -98,10 +98,24 @@ def fetch_cover(appid):
     if not isinstance(url, str):
         return None
     url = url.split("?")[0]
-    host = urllib.parse.urlparse(url).hostname or ""
-    if url.startswith("https://") and host.endswith(COVER_HOSTS):
+    if is_allowed_cover_url(url):
         return url
     return None
+
+
+def is_allowed_cover_url(url):
+    """Aceita apenas HTTPS nos domínios oficiais de imagens da Steam."""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except ValueError:
+        return False
+    if parsed.scheme != "https" or not host or parsed.username or parsed.password:
+        return False
+    if port not in (None, 443):
+        return False
+    return any(host == domain or host.endswith("." + domain) for domain in COVER_HOSTS)
 
 
 def featured_deals():
