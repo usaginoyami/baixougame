@@ -85,7 +85,7 @@ async function publish() {
       repo, operation,
       game: operation === "delete" ? null : (S.games.find(g => keyOf(g) === repo) || null)
     }));
-    const response = await fetch(PUBLISHER_API + "/publish",
+    const response = await fetch(PUBLISHER_API + "/publish", {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
