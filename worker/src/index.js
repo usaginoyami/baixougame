@@ -47,22 +47,60 @@ function concatBytes(...parts) {
   return out;
 }
 function privateKeyDer(pem) {
-  const clean = pem.replace(/-----BEGIN [^-]+-----|-----END [^-]+-----|\s/g, "");
-  const bin = atob(clean);
-  const raw = Uint8Array.from(bin, c => c.charCodeAt(0));
-  if (pem.includes("BEGIN PRIVATE KEY")) return raw;
-  if (!pem.includes("BEGIN RSA PRIVATE KEY")) throw new Error("Formato da chave privada inválido.");
+  if (typeof pem !== "string" || !pem.trim()) throw new Error("Chave privada do GitHub App ausente.");
+  const normalized = pem.replace(/^\uFEFF/, "").trim()
+    .replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\r/g, "\n")
+    .replace(/\r\n?/g, "\n")
+    .replace(/^(['"])([\s\S]*)\1$/, "$2").trim();
+  const match = normalized.match(/-----BEGIN (PRIVATE KEY|RSA PRIVATE KEY)-----([\s\S]+?)-----END \1-----/);
+  if (!match) throw new Error("PEM inválido: esperado PRIVATE KEY (PKCS#8) ou RSA PRIVATE KEY (PKCS#1).");
+  const clean = match[2].replace(/\s/g, "");
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(clean) || clean.length % 4 === 1) {
+    throw new Error("Conteúdo Base64 da chave privada inválido.");
+  }
+  let raw;
+  try {
+    const bin = atob(clean);
+    raw = Uint8Array.from(bin, c => c.charCodeAt(0));
+  } catch {
+    throw new Error("Não foi possível decodificar o conteúdo PEM da chave privada.");
+  }
+  if (!raw.length) throw new Error("Chave privada PEM vazia.");
+  if (match[1] === "PRIVATE KEY") return { der: raw, format: "PKCS#8" };
   const algorithm = Uint8Array.from([0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00]);
-  return der(0x30, concatBytes(Uint8Array.of(0x02,0x01,0x00), algorithm, der(0x04, raw)));
+  return {
+    der: der(0x30, concatBytes(Uint8Array.of(0x02,0x01,0x00), algorithm, der(0x04, raw))),
+    format: "PKCS#1"
+  };
 }
 async function signJwt(claims, pem) {
-  const key = await crypto.subtle.importKey("pkcs8", privateKeyDer(pem),
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const parsed = privateKeyDer(pem);
+  const key = await crypto.subtle.importKey("pkcs8", parsed.der,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, true, ["sign"]);
+  const privateJwk = await crypto.subtle.exportKey("jwk", key);
+  const publicKey = await crypto.subtle.importKey("jwk", {
+    kty: "RSA", n: privateJwk.n, e: privateJwk.e,
+    alg: "RS256", ext: true, key_ops: ["verify"]
+  }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, true, ["verify"]);
+
   const header = b64url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
   const payload = b64url(encoder.encode(JSON.stringify(claims)));
   const input = encoder.encode(header + "." + payload);
   const signature = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, input));
-  return header + "." + payload + "." + b64url(signature);
+  const signatureValid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, input);
+  if (!signatureValid) throw new Error("A assinatura RS256 do GitHub App falhou na validação local.");
+
+  const spki = await crypto.subtle.exportKey("spki", publicKey);
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", spki));
+  let digestBinary = "";
+  for (const byte of digest) digestBinary += String.fromCharCode(byte);
+  const fingerprint = "SHA256:" + btoa(digestBinary);
+  const keyBits = decodeB64url(privateJwk.n).length * 8;
+
+  return {
+    token: header + "." + payload + "." + b64url(signature),
+    diagnostics: { pemFormat: parsed.format, keyBits, fingerprint, signatureValid }
+  };
 }
 function cookieValue(request, name) {
   const cookies = request.headers.get("Cookie") || "";
@@ -227,7 +265,10 @@ async function diagnoseGitHubAppJwt(jwt, installationId) {
 }
 async function installationToken(env) {
   const now = Math.floor(Date.now() / 1000);
-  const jwt = await signJwt({ iat: now - 60, exp: now + 540, iss: env.GITHUB_APP_ID }, env.GITHUB_PRIVATE_KEY);
+  const appId = String(env.GITHUB_APP_ID || "").trim();
+  if (!/^\d+$/.test(appId)) throw new Error("GITHUB_APP_ID deve conter o ID numérico do GitHub App.");
+  const signed = await signJwt({ iat: now - 60, exp: now + 540, iss: appId }, env.GITHUB_PRIVATE_KEY);
+  const jwt = signed.token;
   const result = await fetch(API + "/app/installations/" + env.GITHUB_INSTALLATION_ID + "/access_tokens", {
     method: "POST",
     headers: {
@@ -245,9 +286,15 @@ async function installationToken(env) {
     const detail = String(rawDetail || "Resposta sem detalhe do GitHub.").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, 240);
     const requestId = result.headers.get("X-GitHub-Request-Id") || "indisponível";
     const diagnosis = await diagnoseGitHubAppJwt(jwt, env.GITHUB_INSTALLATION_ID);
+    const local = "PEM=" + signed.diagnostics.pemFormat +
+      "; RSA=" + signed.diagnostics.keyBits + " bits" +
+      "; assinatura local=" + (signed.diagnostics.signatureValid ? "válida" : "inválida") +
+      "; iss=" + appId +
+      "; fingerprint pública=" + signed.diagnostics.fingerprint;
     throw new Error("GitHub App token request failed (HTTP " + result.status + "): " +
       (detail || "Resposta sem detalhe do GitHub.") + " | Request ID: " + requestId +
-      " | Diagnóstico: " + diagnosis);
+      " | Diagnóstico: " + diagnosis + " | JWT local: " + local +
+      ". Compare o fingerprint com o exibido nas configurações do GitHub App.");
   }
   return (await result.json()).token;
 }
