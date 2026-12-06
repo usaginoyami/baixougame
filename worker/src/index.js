@@ -219,11 +219,41 @@ function decodeCover(value) {
   }
   return value;
 }
-async function createCatalogPullRequest(env, catalog, covers) {
+function decodeGitHubUtf8(content) {
+  const binary = atob(String(content || "").replace(/\\s/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(binary, c => c.charCodeAt(0)));
+}
+function mergeCatalogChanges(latest, changes) {
+  if (!latest || latest.schema !== 1 || !Array.isArray(latest.games) ||
+      !Array.isArray(changes) || changes.length > 5000) {
+    throw new Error("Alterações do catálogo inválidas.");
+  }
+  const byRepo = new Map(latest.games.map(game => [String(game.repo).toLowerCase(), game]));
+  for (const change of changes) {
+    if (!change || typeof change !== "object") throw new Error("Alteração inválida.");
+    const repo = cleanString(change.repo, 180, "repo", false);
+    if (!validRepo(repo)) throw new Error("Identificador inválido na alteração.");
+    const key = repo.toLowerCase();
+    if (change.operation === "delete") {
+      byRepo.delete(key);
+    } else if (change.operation === "upsert" && change.game && typeof change.game === "object" &&
+               String(change.game.repo || "").toLowerCase() === key) {
+      byRepo.set(key, change.game);
+    } else {
+      throw new Error("Operação de catálogo inválida.");
+    }
+  }
+  const games = [...byRepo.values()].sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt", { sensitivity: "base" }));
+  return validateCatalog({ schema: 1, games });
+}
+async function createCatalogPullRequest(env, changes, covers) {
   const token = await installationToken(env);
   const repo = env.TARGET_REPOSITORY;
   const ref = await githubRequest(token, "/repos/" + repo + "/git/ref/heads/main");
   const baseSha = ref.object.sha;
+  const latestFile = await githubRequest(token, "/repos/" + repo + "/contents/catalog/catalog.json?ref=" + baseSha);
+  const latestCatalog = JSON.parse(decodeGitHubUtf8(latestFile.content));
+  const catalog = mergeCatalogChanges(latestCatalog, changes);
   const head = await githubRequest(token, "/repos/" + repo + "/git/commits/" + baseSha);
   const branch = "catalog-update-" + Date.now() + "-" + crypto.randomUUID().slice(0, 8);
   const entries = [];
@@ -276,10 +306,10 @@ export default {
       const raw = await request.text();
       if (raw.length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
       const payload = JSON.parse(raw);
-      const catalog = validateCatalog({ schema: payload.schema ?? 1, games: payload.games });
+      if (!Array.isArray(payload.changes)) return json({ error: "A lista de alterações está ausente." }, 400, allowedOrigin);
       const covers = payload.covers && typeof payload.covers === "object" && !Array.isArray(payload.covers) ? payload.covers : {};
       if (Object.keys(covers).length > 50) return json({ error: "Muitas capas em um único envio." }, 413, allowedOrigin);
-      const result = await createCatalogPullRequest(env, catalog, covers);
+      const result = await createCatalogPullRequest(env, payload.changes, covers);
       return json({ ok: true, ...result }, 201, allowedOrigin);
     } catch (error) {
       return json({ error: error.message || "Falha ao criar PR." }, 400, allowedOrigin);
