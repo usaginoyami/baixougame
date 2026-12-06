@@ -202,12 +202,20 @@ async function installationToken(env) {
   const jwt = await signJwt({ iat: now - 60, exp: now + 540, iss: env.GITHUB_APP_ID }, env.GITHUB_PRIVATE_KEY);
   const result = await fetch(API + "/app/installations/" + env.GITHUB_INSTALLATION_ID + "/access_tokens", {
     method: "POST",
-    headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + jwt, "X-GitHub-Api-Version": "2022-11-28" }
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + jwt,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "BaixouGame-Publisher"
+    }
   });
   if (!result.ok) {
-    const failure = await result.json().catch(() => ({}));
-    const detail = typeof failure.message === "string" ? failure.message.slice(0, 240) : "Resposta sem detalhe do GitHub.";
-    throw new Error("GitHub App token request failed (HTTP " + result.status + "): " + detail);
+    const responseText = await result.text();
+    let failure = {};
+    try { failure = responseText ? JSON.parse(responseText) : {}; } catch {}
+    const rawDetail = typeof failure.message === "string" ? failure.message : responseText;
+    const detail = String(rawDetail || "Resposta sem detalhe do GitHub.").replace(/[\\u0000-\\u001F\\u007F]/g, " ").trim().slice(0, 240);
+    throw new Error("GitHub App token request failed (HTTP " + result.status + "): " + (detail || "Resposta sem detalhe do GitHub."));
   }
   return (await result.json()).token;
 }
