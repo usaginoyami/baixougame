@@ -1,0 +1,48 @@
+# Publicador seguro do catálogo Recomp
+
+Este Worker substitui o token pessoal do GitHub usado anteriormente no navegador.
+
+## Arquitetura
+
+- O painel continua lendo o catálogo público do repositório.
+- O Worker só aceita POST de `https://baixougame.com.br`.
+- O Worker valida a assinatura, emissor, audiência e validade do JWT emitido pelo Cloudflare Access.
+- O GitHub App gera tokens temporários no servidor.
+- Cada publicação cria uma branch e uma Pull Request em `usaginoyami/UsagiGameLauncher`; nunca atualiza `main` diretamente.
+- O Worker valida campos do catálogo, identificadores duplicados, links HTTPS e capas JPEG (tipo, tamanho e dimensões).
+
+## Configuração no Cloudflare
+
+1. Crie um Worker chamado `baixougame-catalog-publisher` e publique o conteúdo de `src/index.js`.
+2. Configure o domínio personalizado `publisher.baixougame.com.br` para esse Worker.
+3. Crie uma aplicação Cloudflare Access para `publisher.baixougame.com.br/*` e permita somente seu e-mail.
+4. Crie também uma aplicação Access para proteger `baixougame.com.br/admin/recomp/*`, com a mesma política de acesso.
+5. Na aplicação Access do publicador, copie a **Application Audience (AUD) Tag**. Configure `ACCESS_AUD` com esse valor.
+6. Configure `ACCESS_TEAM_DOMAIN` com o domínio do seu time Access, sem `https://` (ex.: `meutime.cloudflareaccess.com`).
+7. Confirme que a instalação do GitHub App está limitada ao repositório `UsagiGameLauncher` e que as permissões são Contents: Read and write; Pull requests: Read and write; Metadata: Read-only.
+8. Adicione a chave privada do GitHub App como secret do Worker, nunca como arquivo do repositório:
+
+```sh
+npx wrangler secret put GITHUB_PRIVATE_KEY
+```
+
+Cole o conteúdo completo do arquivo PEM apenas no prompt seguro do Wrangler/Cloudflare.
+
+9. Configure as variáveis de `wrangler.toml` e publique:
+
+```sh
+cd worker
+npx wrangler deploy
+```
+
+Se usar o dashboard, crie as mesmas variáveis e o secret na seção Settings > Variables and Secrets.
+
+## Teste seguro
+
+- Sem sessão Access, `POST /publish` deve responder 401.
+- Origem diferente de `https://baixougame.com.br` deve responder 403.
+- Um catálogo inválido deve ser rejeitado.
+- Uma publicação válida deve criar uma branch `catalog-update-*` e uma PR em `UsagiGameLauncher`.
+- Verifique que a branch `main` do repositório destino não é alterada pelo Worker.
+
+O painel aponta para `https://publisher.baixougame.com.br`. Ele não funcionará para publicar até o Worker e as aplicações Access estarem configurados. O painel continuará podendo carregar o catálogo público.
