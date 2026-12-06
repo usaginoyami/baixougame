@@ -13,7 +13,7 @@ Este Worker substitui o token pessoal do GitHub usado anteriormente no navegador
 
 ## Configuração no Cloudflare
 
-1. Crie um Worker chamado `baixougame-catalog-publisher` e publique o conteúdo de `src/index.js`.
+1. Crie um Worker chamado `baixougame-publisher` e publique o conteúdo de `src/index.js`.
 2. Configure o domínio personalizado `publisher.baixougame.com.br` para esse Worker.
 3. Crie uma aplicação Cloudflare Access para `publisher.baixougame.com.br/*` e permita somente seu e-mail.
 4. Crie também uma aplicação Access para proteger `baixougame.com.br/admin/recomp/*`, com a mesma política de acesso.
