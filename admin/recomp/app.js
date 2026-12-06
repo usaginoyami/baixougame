@@ -81,11 +81,15 @@ async function publish() {
       if (comma < 0) throw new Error("Uma das capas está em formato inválido.");
       covers[key] = dataUrl.slice(comma + 1);
     }
-    const response = await fetch(PUBLISHER_API + "/publish", {
+    const changes = [...S.dirty.entries()].map(([repo, operation]) => ({
+      repo, operation,
+      game: operation === "delete" ? null : (S.games.find(g => keyOf(g) === repo) || null)
+    }));
+    const response = await fetch(PUBLISHER_API + "/publish",
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: JSON.stringify({ schema: 1, games: S.games, covers })
+      body: JSON.stringify({ changes, covers })
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || `O publicador respondeu ${response.status}.`);
