@@ -87,6 +87,7 @@ async function verifyAccess(request, env) {
   const parts = token.split(".");
   if (parts.length !== 3) throw new Error("Sessão do Cloudflare Access inválida.");
   const header = decodeJsonPart(parts[0]);
+  if (header.alg !== "RS256" || header.typ !== "JWT") throw new Error("Formato de token do Cloudflare Access inválido.");
   const claims = decodeJsonPart(parts[1]);
   const team = env.ACCESS_TEAM_DOMAIN.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const issuer = "https://" + team;
@@ -220,7 +221,7 @@ function decodeCover(value) {
   return value;
 }
 function decodeGitHubUtf8(content) {
-  const binary = atob(String(content || "").replace(/\\s/g, ""));
+  const binary = atob(String(content || "").replace(/\s/g, ""));
   return new TextDecoder().decode(Uint8Array.from(binary, c => c.charCodeAt(0)));
 }
 function mergeCatalogChanges(latest, changes) {
