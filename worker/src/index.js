@@ -1,0 +1,287 @@
+const encoder = new TextEncoder();
+const API = "https://api.github.com";
+const REPO_PATH = "catalog/catalog.json";
+let accessKeysCache = null;
+let accessKeysExpires = 0;
+
+function json(data, status, origin) {
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  if (origin) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Access-Control-Allow-Credentials"] = "true";
+    headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type";
+    headers["Vary"] = "Origin";
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+}
+function b64url(bytes) {
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+function decodeB64url(value) {
+  const s = value.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(s + "=".repeat((4 - s.length % 4) % 4));
+  return Uint8Array.from(bin, c => c.charCodeAt(0));
+}
+function decodeJsonPart(value) {
+  return JSON.parse(new TextDecoder().decode(decodeB64url(value)));
+}
+function derLength(n) {
+  if (n < 128) return Uint8Array.of(n);
+  const bytes = [];
+  while (n > 0) { bytes.unshift(n & 255); n >>>= 8; }
+  return Uint8Array.from([0x80 | bytes.length, ...bytes]);
+}
+function der(tag, value) {
+  const len = derLength(value.length);
+  const out = new Uint8Array(1 + len.length + value.length);
+  out[0] = tag; out.set(len, 1); out.set(value, 1 + len.length);
+  return out;
+}
+function concatBytes(...parts) {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let offset = 0;
+  for (const p of parts) { out.set(p, offset); offset += p.length; }
+  return out;
+}
+function privateKeyDer(pem) {
+  const clean = pem.replace(/-----BEGIN [^-]+-----|-----END [^-]+-----|\s/g, "");
+  const bin = atob(clean);
+  const raw = Uint8Array.from(bin, c => c.charCodeAt(0));
+  if (pem.includes("BEGIN PRIVATE KEY")) return raw;
+  if (!pem.includes("BEGIN RSA PRIVATE KEY")) throw new Error("Formato da chave privada inválido.");
+  const algorithm = Uint8Array.from([0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00]);
+  return der(0x30, concatBytes(Uint8Array.of(0x02,0x01,0x00), algorithm, der(0x04, raw)));
+}
+async function signJwt(claims, pem) {
+  const key = await crypto.subtle.importKey("pkcs8", privateKeyDer(pem),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const header = b64url(encoder.encode(JSON.stringify({ alg: "RS256", typ: "JWT" })));
+  const payload = b64url(encoder.encode(JSON.stringify(claims)));
+  const input = encoder.encode(header + "." + payload);
+  const signature = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, input));
+  return header + "." + payload + "." + b64url(signature);
+}
+function cookieValue(request, name) {
+  const cookies = request.headers.get("Cookie") || "";
+  for (const part of cookies.split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return "";
+}
+async function getAccessKeys(teamDomain) {
+  if (accessKeysCache && Date.now() < accessKeysExpires) return accessKeysCache;
+  const response = await fetch("https://" + teamDomain + "/cdn-cgi/access/certs", { cf: { cacheTtl: 300 } });
+  if (!response.ok) throw new Error("Não foi possível consultar as chaves do Cloudflare Access.");
+  const data = await response.json();
+  accessKeysCache = data.keys || [];
+  accessKeysExpires = Date.now() + 5 * 60 * 1000;
+  return accessKeysCache;
+}
+async function verifyAccess(request, env) {
+  const token = request.headers.get("Cf-Access-Jwt-Assertion") || cookieValue(request, "CF_Authorization");
+  if (!token) throw new Error("Acesso negado. Entre pelo Cloudflare Access.");
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("Sessão do Cloudflare Access inválida.");
+  const header = decodeJsonPart(parts[0]);
+  const claims = decodeJsonPart(parts[1]);
+  const team = env.ACCESS_TEAM_DOMAIN.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const issuer = "https://" + team;
+  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.iss !== issuer || !aud.includes(env.ACCESS_AUD) ||
+      !Number.isFinite(claims.exp) || claims.exp <= now ||
+      (claims.nbf && claims.nbf > now + 60)) throw new Error("Sessão do Cloudflare Access expirada ou inválida.");
+  const jwk = (await getAccessKeys(team)).find(k => k.kid === header.kid);
+  if (!jwk) throw new Error("Chave de assinatura do Cloudflare Access não encontrada.");
+  const key = await crypto.subtle.importKey("jwk", jwk,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key,
+    decodeB64url(parts[2]), encoder.encode(parts[0] + "." + parts[1]));
+  if (!valid) throw new Error("Assinatura do Cloudflare Access inválida.");
+  return claims;
+}
+function cleanString(value, max, field, optional = true) {
+  if (value == null && optional) return "";
+  if (typeof value !== "string" || value.length > max || /[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(value)) {
+    throw new Error("Campo inválido no catálogo: " + field + ".");
+  }
+  return value.trim();
+}
+function safeHttps(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && !u.username && !u.password && (!u.port || u.port === "443");
+  } catch { return false; }
+}
+function validRepo(repo) {
+  return /^ext\/[a-z0-9][a-z0-9-]{0,55}$/.test(repo) ||
+    /^gl:[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+){1,7}$/.test(repo) ||
+    /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo);
+}
+function coverPath(repo) {
+  return "covers/" + repo.toLowerCase().replace(/[^a-z0-9._-]/g, "_").slice(0, 70) + ".jpg";
+}
+function jpegDimensions(bytes) {
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error("A capa enviada não é JPEG.");
+  let i = 2;
+  while (i + 9 < bytes.length) {
+    if (bytes[i] !== 0xff) { i++; continue; }
+    const marker = bytes[i + 1]; i += 2;
+    if (marker === 0xd9 || marker === 0xda) break;
+    const len = (bytes[i] << 8) | bytes[i + 1];
+    if (len < 2 || i + len > bytes.length) break;
+    if ([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)) {
+      return { height: (bytes[i + 3] << 8) | bytes[i + 4], width: (bytes[i + 5] << 8) | bytes[i + 6] };
+    }
+    i += len;
+  }
+  throw new Error("Não foi possível validar as dimensões da capa JPEG.");
+}
+function validateCatalog(input) {
+  if (!input || input.schema !== 1 || !Array.isArray(input.games) || input.games.length > 5000) {
+    throw new Error("Estrutura do catálogo inválida.");
+  }
+  const seen = new Set();
+  const fields = {
+    name: 80, platform: 60, target: 120, description: 600, notes: 400,
+    asset_hint: 500, homepage: 500, cover_title: 200, link: 1000, cover: 500, added_at: 40
+  };
+  const games = input.games.map((raw) => {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Jogo inválido no catálogo.");
+    const repo = cleanString(raw.repo, 180, "repo", false);
+    const name = cleanString(raw.name, 80, "name", false);
+    if (!validRepo(repo) || !name) throw new Error("Identificador ou nome de jogo inválido.");
+    const key = repo.toLowerCase();
+    if (seen.has(key)) throw new Error("O catálogo contém identificadores duplicados.");
+    seen.add(key);
+    const game = { repo, name };
+    for (const [field, max] of Object.entries(fields)) {
+      if (field === "cover" && raw[field] == null) continue;
+      const value = cleanString(raw[field], max, field);
+      if (field === "link" && value && !safeHttps(value)) throw new Error("Links de jogos devem usar HTTPS sem credenciais.");
+      if (field === "homepage" && value && !safeHttps(value)) throw new Error("Homepage deve usar HTTPS.");
+      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.jpg$/.test(value)) && !safeHttps(value)) {
+        throw new Error("Caminho ou URL de capa inválido.");
+      }
+      if (value) game[field] = value;
+    }
+    if (raw.adult != null && typeof raw.adult !== "boolean") throw new Error("Campo adult inválido.");
+    game.adult = raw.adult === true;
+    return game;
+  });
+  return { schema: 1, updated: new Date().toISOString().replace(/\.\d{3}Z$/, "+00:00"), games };
+}
+async function githubRequest(token, path, method = "GET", body) {
+  const response = await fetch(API + path, {
+    method,
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(body ? { "Content-Type": "application/json" } : {})
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const text = await response.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch {}
+  if (!response.ok) {
+    const error = new Error("GitHub API recusou a operação (" + response.status + ").");
+    error.status = response.status;
+    throw error;
+  }
+  return data;
+}
+async function installationToken(env) {
+  const now = Math.floor(Date.now() / 1000);
+  const jwt = await signJwt({ iat: now - 60, exp: now + 540, iss: env.GITHUB_APP_ID }, env.GITHUB_PRIVATE_KEY);
+  const result = await fetch(API + "/app/installations/" + env.GITHUB_INSTALLATION_ID + "/access_tokens", {
+    method: "POST",
+    headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + jwt, "X-GitHub-Api-Version": "2022-11-28" }
+  });
+  if (!result.ok) throw new Error("Não foi possível gerar o token temporário do GitHub App.");
+  return (await result.json()).token;
+}
+function decodeCover(value) {
+  if (typeof value !== "string" || value.length > 1400000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) {
+    throw new Error("Arquivo de capa inválido ou muito grande.");
+  }
+  const binary = atob(value);
+  if (binary.length > 1024 * 1024) throw new Error("Cada capa deve ter no máximo 1 MB.");
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  const size = jpegDimensions(bytes);
+  if (!size.width || !size.height || size.width > 640 || size.height > 640 || size.width * size.height > 409600) {
+    throw new Error("A capa excede as dimensões permitidas (640 × 640).");
+  }
+  return value;
+}
+async function createCatalogPullRequest(env, catalog, covers) {
+  const token = await installationToken(env);
+  const repo = env.TARGET_REPOSITORY;
+  const ref = await githubRequest(token, "/repos/" + repo + "/git/ref/heads/main");
+  const baseSha = ref.object.sha;
+  const head = await githubRequest(token, "/repos/" + repo + "/git/commits/" + baseSha);
+  const branch = "catalog-update-" + Date.now() + "-" + crypto.randomUUID().slice(0, 8);
+  await githubRequest(token, "/repos/" + repo + "/git/refs", "POST", { ref: "refs/heads/" + branch, sha: baseSha });
+
+  const entries = [];
+  const catalogBlob = await githubRequest(token, "/repos/" + repo + "/git/blobs", "POST", {
+    content: JSON.stringify(catalog, null, 2), encoding: "utf-8"
+  });
+  entries.push({ path: REPO_PATH, mode: "100644", type: "blob", sha: catalogBlob.sha });
+
+  let totalCoverBytes = 0;
+  for (const [gameRepo, encoded] of Object.entries(covers)) {
+    const game = catalog.games.find(g => g.repo.toLowerCase() === gameRepo.toLowerCase());
+    if (!game || game.cover !== coverPath(game.repo)) throw new Error("Capa sem jogo correspondente ou caminho divergente.");
+    const safeBase64 = decodeCover(encoded);
+    totalCoverBytes += Math.floor(safeBase64.length * 3 / 4);
+    if (totalCoverBytes > 6 * 1024 * 1024) throw new Error("O total das capas excede 6 MB.");
+    const blob = await githubRequest(token, "/repos/" + repo + "/git/blobs", "POST", { content: safeBase64, encoding: "base64" });
+    entries.push({ path: "catalog/" + coverPath(game.repo), mode: "100644", type: "blob", sha: blob.sha });
+  }
+  const tree = await githubRequest(token, "/repos/" + repo + "/git/trees", "POST", { base_tree: head.tree.sha, tree: entries });
+  const commit = await githubRequest(token, "/repos/" + repo + "/git/commits", "POST", {
+    message: "Atualiza catálogo Recomp pelo painel BaixouGame",
+    tree: tree.sha, parents: [baseSha]
+  });
+  await githubRequest(token, "/repos/" + repo + "/git/refs/heads/" + branch, "PATCH", { sha: commit.sha, force: false });
+  const pr = await githubRequest(token, "/repos/" + repo + "/pulls", "POST", {
+    title: "Atualização do catálogo Recomp",
+    head: branch,
+    base: "main",
+    body: "PR criada pelo painel administrativo do BaixouGame.\n\n- Catálogo validado no servidor.\n- Capas verificadas por formato, tamanho e dimensões.\n- Nenhuma alteração foi aplicada diretamente à main.\n\nRevise os dados antes de mesclar."
+  });
+  return { number: pr.number, url: pr.html_url, branch };
+}
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    const allowedOrigin = env.ALLOWED_ORIGIN;
+    if (origin !== allowedOrigin) return json({ error: "Origem não autorizada." }, 403);
+    if (request.method === "OPTIONS") return json({}, 204, allowedOrigin);
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/publish") {
+      return json({ error: "Rota não encontrada." }, 404, allowedOrigin);
+    }
+    try {
+      await verifyAccess(request, env);
+      const length = Number(request.headers.get("Content-Length") || 0);
+      if (length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
+      const raw = await request.text();
+      if (raw.length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
+      const payload = JSON.parse(raw);
+      const catalog = validateCatalog({ schema: payload.schema ?? 1, games: payload.games });
+      const covers = payload.covers && typeof payload.covers === "object" && !Array.isArray(payload.covers) ? payload.covers : {};
+      if (Object.keys(covers).length > 50) return json({ error: "Muitas capas em um único envio." }, 413, allowedOrigin);
+      const result = await createCatalogPullRequest(env, catalog, covers);
+      return json({ ok: true, ...result }, 201, allowedOrigin);
+    } catch (error) {
+      const status = error.message?.startsWith("Acesso negado") || error.message?.includes("Cloudflare Access") ? 401 : 400;
+      return json({ error: status === 401 ? error.message : (error.message || "Falha ao criar PR.") }, status, allowedOrigin);
+    }
+  }
+};
