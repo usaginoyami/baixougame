@@ -204,7 +204,11 @@ async function installationToken(env) {
     method: "POST",
     headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + jwt, "X-GitHub-Api-Version": "2022-11-28" }
   });
-  if (!result.ok) throw new Error("Não foi possível gerar o token temporário do GitHub App.");
+  if (!result.ok) {
+    const failure = await result.json().catch(() => ({}));
+    const detail = typeof failure.message === "string" ? failure.message.slice(0, 240) : "Resposta sem detalhe do GitHub.";
+    throw new Error("GitHub App token request failed (HTTP " + result.status + "): " + detail);
+  }
   return (await result.json()).token;
 }
 function decodeCover(value) {
