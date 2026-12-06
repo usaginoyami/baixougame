@@ -218,7 +218,7 @@ async function diagnoseGitHubAppJwt(jwt, installationId) {
       try { data = raw ? JSON.parse(raw) : {}; } catch {}
       const detail = typeof data.message === "string" ? data.message : "";
       results.push(label + ": HTTP " + response.status +
-        (detail ? " (" + detail.replace(/[\\u0000-\\u001F\\u007F]/g, " ").slice(0, 160) + ")" : ""));
+        (detail ? " (" + detail.replace(/[\x00-\x1F\x7F]/g, " ").slice(0, 160) + ")" : ""));
     } catch {
       results.push(label + ": falha de conexão");
     }
@@ -242,7 +242,7 @@ async function installationToken(env) {
     let failure = {};
     try { failure = responseText ? JSON.parse(responseText) : {}; } catch {}
     const rawDetail = typeof failure.message === "string" ? failure.message : responseText;
-    const detail = String(rawDetail || "Resposta sem detalhe do GitHub.").replace(/[\\u0000-\\u001F\\u007F]/g, " ").trim().slice(0, 240);
+    const detail = String(rawDetail || "Resposta sem detalhe do GitHub.").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, 240);
     const requestId = result.headers.get("X-GitHub-Request-Id") || "indisponível";
     const diagnosis = await diagnoseGitHubAppJwt(jwt, env.GITHUB_INSTALLATION_ID);
     throw new Error("GitHub App token request failed (HTTP " + result.status + "): " +
