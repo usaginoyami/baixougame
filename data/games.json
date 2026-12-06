@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:56:28+00:00",
+ "updated": "2026-12-06T22:20:51+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -1944,14 +1944,20 @@
      "p": {
       "steam": 9.99
      }
+    },
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 4.99
+     }
     }
    ],
    "name": "Buckshot Roulette",
    "stores": {
     "steam": {
-     "price": 9.99,
+     "price": 4.99,
      "regular": 9.99,
-     "cut": 0,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/2835570/"
     }
    },
@@ -2019,6 +2025,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/501590/header.jpg",
    "slug": "bulletstorm-full-clip-edition"
+  },
+  {
+   "appid": 12200,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 13.99
+     }
+    }
+   ],
+   "name": "Bully: Scholarship Edition",
+   "stores": {
+    "steam": {
+     "price": 13.99,
+     "regular": 39.99,
+     "cut": 65,
+     "url": "https://store.steampowered.com/app/12200/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12200/header.jpg",
+   "slug": "bully-scholarship-edition"
   },
   {
    "appid": 1238080,
@@ -6119,6 +6147,50 @@
    "slug": "gone-fishing"
   },
   {
+   "appid": 1546970,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 299.9
+     }
+    }
+   ],
+   "name": "Grand Theft Auto III – The Definitive Edition",
+   "stores": {
+    "steam": {
+     "price": 299.9,
+     "regular": 299.9,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/1546970/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546970/header.jpg",
+   "slug": "grand-theft-auto-iii-the-definitive-edition"
+  },
+  {
+   "appid": 12210,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 79.0
+     }
+    }
+   ],
+   "name": "Grand Theft Auto IV: The Complete Edition",
+   "stores": {
+    "steam": {
+     "price": 79.0,
+     "regular": 79.0,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/12210/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg",
+   "slug": "grand-theft-auto-iv-the-complete-edition"
+  },
+  {
    "appid": 3240220,
    "history": [
     {
@@ -6159,6 +6231,14 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg"
   },
   {
+   "appid": 12220,
+   "history": [],
+   "name": "Grand Theft Auto: Episodes from Liberty City",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12220/header.jpg",
+   "slug": "grand-theft-auto-episodes-from-liberty-city"
+  },
+  {
    "appid": 1547000,
    "history": [
     {
@@ -6185,6 +6265,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1547000/header.jpg",
    "slug": "grand-theft-auto-san-andreas-the-definitive-edition"
+  },
+  {
+   "appid": 1546990,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 299.9
+     }
+    }
+   ],
+   "name": "Grand Theft Auto: Vice City – The Definitive Edition",
+   "stores": {
+    "steam": {
+     "price": 299.9,
+     "regular": 299.9,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/1546990/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1546990/header.jpg",
+   "slug": "grand-theft-auto-vice-city-the-definitive-edition"
   },
   {
    "appid": 1307710,
@@ -6796,14 +6898,20 @@
      "p": {
       "steam": 21.99
      }
+    },
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 27.49
+     }
     }
    ],
    "name": "HOOD",
    "stores": {
     "steam": {
-     "price": 21.99,
+     "price": 27.49,
      "regular": 27.49,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/5165390/"
     }
    },
@@ -7581,6 +7689,50 @@
    "slug": "knockem-out"
   },
   {
+   "appid": 110800,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 29.85
+     }
+    }
+   ],
+   "name": "L.A. Noire",
+   "stores": {
+    "steam": {
+     "price": 29.85,
+     "regular": 99.5,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/110800/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/110800/header.jpg",
+   "slug": "l-a-noire"
+  },
+  {
+   "appid": 722230,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 34.5
+     }
+    }
+   ],
+   "name": "L.A. Noire: The VR Case Files",
+   "stores": {
+    "steam": {
+     "price": 34.5,
+     "regular": 69.0,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/722230/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/722230/header.jpg",
+   "slug": "l-a-noire-the-vr-case-files"
+  },
+  {
    "appid": 903950,
    "history": [
     {
@@ -8255,6 +8407,28 @@
    "slug": "maneater"
   },
   {
+   "appid": 12130,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 5.24
+     }
+    }
+   ],
+   "name": "Manhunt",
+   "stores": {
+    "steam": {
+     "price": 5.24,
+     "regular": 14.99,
+     "cut": 65,
+     "url": "https://store.steampowered.com/app/12130/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12130/header.jpg",
+   "slug": "manhunt"
+  },
+  {
    "appid": 3787240,
    "history": [
     {
@@ -8461,6 +8635,50 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1238000/8c7ff2de01854469c5202e522d8f8c00ab6ad052/header.jpg",
    "slug": "mass-effecttm-andromeda-edicao-deluxe"
+  },
+  {
+   "appid": 12150,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 3.74
+     }
+    }
+   ],
+   "name": "Max Payne 2: The Fall of Max Payne",
+   "stores": {
+    "steam": {
+     "price": 3.74,
+     "regular": 14.99,
+     "cut": 75,
+     "url": "https://store.steampowered.com/app/12150/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12150/header.jpg",
+   "slug": "max-payne-2-the-fall-of-max-payne"
+  },
+  {
+   "appid": 204100,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 29.85
+     }
+    }
+   ],
+   "name": "Max Payne 3",
+   "stores": {
+    "steam": {
+     "price": 29.85,
+     "regular": 99.5,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/204100/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204100/header.jpg",
+   "slug": "max-payne-3"
   },
   {
    "appid": 2492670,
@@ -11021,14 +11239,20 @@
      "p": {
       "steam": 63.99
      }
+    },
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 51.19
+     }
     }
    ],
    "name": "Queen's Domain",
    "stores": {
     "steam": {
-     "price": 63.99,
+     "price": 51.19,
      "regular": 63.99,
-     "cut": 0,
+     "cut": 20,
      "url": "https://store.steampowered.com/app/1799840/"
     }
    },
@@ -11230,6 +11454,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2129530/4cdda917a0155258a2e7909d7869f35d8f980f96/header.jpg",
    "slug": "reanimal"
+  },
+  {
+   "appid": 1404210,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 111.99
+     }
+    }
+   ],
+   "name": "Red Dead Online",
+   "stores": {
+    "steam": {
+     "price": 111.99,
+     "regular": 111.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/1404210/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1404210/header.jpg",
+   "slug": "red-dead-online"
   },
   {
    "appid": 2668510,
