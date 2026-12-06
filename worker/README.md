@@ -17,26 +17,30 @@ Este Worker substitui o token pessoal do GitHub usado anteriormente no navegador
 2. Configure o domínio personalizado `publisher.baixougame.com.br` para esse Worker.
 3. Crie uma aplicação Cloudflare Access para `publisher.baixougame.com.br/*` e permita somente seu e-mail.
 4. Crie também uma aplicação Access para proteger `baixougame.com.br/admin/recomp/*`, com a mesma política de acesso.
-5. Na aplicação Access do publicador, copie a **Application Audience (AUD) Tag**. Configure `ACCESS_AUD` com esse valor.
-6. Configure `ACCESS_TEAM_DOMAIN` com o domínio do seu time Access, sem `https://` (ex.: `meutime.cloudflareaccess.com`).
-7. Depois de configurar o Access, abra `https://publisher.baixougame.com.br/` no navegador e conclua o login uma vez. Como o publicador fica em um subdomínio separado, essa etapa cria a sessão Access que o painel usará na chamada de publicação.
-8. Confirme que a instalação do GitHub App está limitada ao repositório `UsagiGameLauncher` e que as permissões são Contents: Read and write; Pull requests: Read and write; Metadata: Read-only.
-9. Adicione a chave privada do GitHub App como secret do Worker, nunca como arquivo do repositório:
+5. Na aplicação Access do publicador, copie a **Application Audience (AUD) Tag**.
+6. Configure os três valores abaixo como **Secrets**, não como variáveis de texto:
+   - `ACCESS_AUD`: a Application Audience Tag do Access.
+   - `ACCESS_TEAM_DOMAIN`: domínio do seu time Access, sem `https://` (ex.: `meutime.cloudflareaccess.com`).
+   - `GITHUB_PRIVATE_KEY`: chave privada PEM do GitHub App.
+7. Para cada secret, execute o comando abaixo e cole o valor somente no prompt seguro do Wrangler:
 
 ```sh
+npx wrangler secret put ACCESS_AUD
+npx wrangler secret put ACCESS_TEAM_DOMAIN
 npx wrangler secret put GITHUB_PRIVATE_KEY
 ```
 
-Cole o conteúdo completo do arquivo PEM apenas no prompt seguro do Wrangler/Cloudflare.
-
-10. Configure as variáveis de `wrangler.toml` e publique:
+8. Depois de configurar o Access, abra `https://publisher.baixougame.com.br/` no navegador e conclua o login uma vez. Como o publicador fica em um subdomínio separado, essa etapa cria a sessão Access que o painel usará na chamada de publicação.
+9. Confirme que a instalação do GitHub App está limitada ao repositório `UsagiGameLauncher` e que as permissões são Contents: Read and write; Pull requests: Read and write; Metadata: Read-only.
+10. Confira os valores não secretos em `wrangler.toml`. O `GITHUB_REPOSITORY_ID` deve corresponder ao ID numérico do repositório de destino. Não coloque `ACCESS_AUD`, `ACCESS_TEAM_DOMAIN` ou a chave privada em `[vars]`.
+11. Publique:
 
 ```sh
 cd worker
 npx wrangler deploy
 ```
 
-Se usar o dashboard, crie as mesmas variáveis e o secret na seção Settings > Variables and Secrets.
+Se usar o dashboard, configure as mesmas variáveis não secretas em Settings > Variables and Secrets e mantenha os três valores acima como Secrets. O arquivo `wrangler.toml` declara esses nomes em `secrets.required`, para que o Wrangler valide sua presença antes do deploy.
 
 ## Teste seguro
 
@@ -47,7 +51,6 @@ Se usar o dashboard, crie as mesmas variáveis e o secret na seção Settings > 
 - Verifique que a branch `main` do repositório destino não é alterada pelo Worker.
 
 O painel aponta para `https://publisher.baixougame.com.br`. Ele não funcionará para publicar até o Worker e as aplicações Access estarem configurados. O painel continuará podendo carregar o catálogo público.
-
 
 ## Diagnóstico de erro JWT do GitHub App
 
