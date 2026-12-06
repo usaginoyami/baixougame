@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:37:09+00:00",
+ "updated": "2026-12-06T22:41:24+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -1173,6 +1173,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/header.jpg",
    "slug": "atomic-heart"
+  },
+  {
+   "appid": 2916700,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 349.0
+     }
+    }
+   ],
+   "name": "Attack on Titan 3 / A.O.T. 3",
+   "stores": {
+    "steam": {
+     "price": 349.0,
+     "regular": 349.0,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/2916700/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/4f8050e28af7bfa290b187dda2ecf776db7b6c85/header.jpg",
+   "slug": "attack-on-titan-3-a-o-t-3"
   },
   {
    "appid": 1066890,
@@ -4259,6 +4281,28 @@
    "slug": "dragon-ball-sparking-zero"
   },
   {
+   "appid": 3681610,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 279.9
+     }
+    }
+   ],
+   "name": "DRAGON QUEST MONSTERS: The Withered World",
+   "stores": {
+    "steam": {
+     "price": 279.9,
+     "regular": 279.9,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/3681610/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/54837fa7088e8e51dcb4852f017cd14e3e68e6c3/header.jpg",
+   "slug": "dragon-quest-monsters-the-withered-world"
+  },
+  {
    "appid": 2054970,
    "history": [
     {
@@ -4669,6 +4713,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2244210/25fb6350451b21ca824562c8d1eebe89091347cc/header.jpg",
    "slug": "echoes-of-aincrad"
+  },
+  {
+   "appid": 5005080,
+   "history": [],
+   "name": "Echoranch",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5005080/b79c39d50193025f915d348bcfda044a8ef3ce46/header.jpg",
+   "slug": "echoranch"
   },
   {
    "appid": 1238020,
@@ -6033,6 +6085,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1475810/header.jpg",
    "slug": "ghostwire-tokyo"
+  },
+  {
+   "appid": 2239670,
+   "history": [
+    {
+     "d": "2026-12-06",
+     "p": {
+      "steam": 79.99
+     }
+    }
+   ],
+   "name": "Glory To The Heroes™",
+   "stores": {
+    "steam": {
+     "price": 79.99,
+     "regular": 79.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/2239670/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239670/266fc9b3b1ebc2ce08950e716e3a160249444fd3/header_alt_assets_0.jpg",
+   "slug": "glory-to-the-heroestm"
   },
   {
    "appid": 265930,
