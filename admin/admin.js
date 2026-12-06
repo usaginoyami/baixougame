@@ -1,7 +1,6 @@
 const REPO = 'usaginoyami/baixougame';
 const WORKFLOW = 'add-game.yml';
 const MAX = 150;
-const KEY = 'baixougame-token';
 const $ = id => document.getElementById(id);
 
 let token = '';
