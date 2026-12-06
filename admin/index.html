@@ -22,12 +22,12 @@
       <div id="token-box">
         <h3>Token do GitHub</h3>
         <div id="token-saved" hidden>
-          <span class="ok">Token salvo nesta aba.</span>
+          <span class="ok">Token ativo nesta página (não é salvo no armazenamento).</span>
           <button id="forget" class="linkbtn" type="button">Esquecer token</button>
         </div>
         <div id="token-form">
           <input id="token" class="field" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="Token do GitHub">
-          <button id="save" class="linkbtn" type="button">Salvar nesta aba</button>
+          <button id="save" class="linkbtn" type="button">Usar nesta página</button>
           <details>
             <summary>Como criar o token</summary>
             <ol>
@@ -36,7 +36,7 @@
               <li>Em <b>Permissions → Repository permissions</b>, coloque <b>Actions: Read and write</b> (nada além disso).</li>
               <li>Defina uma validade (por exemplo, 90 dias), gere e cole aqui.</li>
             </ol>
-            <p>O token fica somente na sessão desta aba e é enviado à API do GitHub. Feche a aba para encerrar a sessão. Não use em computador compartilhado.</p>
+            <p>O token fica apenas na memória desta página e é enviado à API do GitHub. Ele será descartado ao recarregar ou fechar a página. Não use em computador compartilhado.</p>
           </details>
         </div>
       </div>
