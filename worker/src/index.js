@@ -13,7 +13,7 @@ function json(data, status, origin) {
     headers["Access-Control-Allow-Headers"] = "Content-Type";
     headers["Vary"] = "Origin";
   }
-  return new Response(JSON.stringify(data), { status, headers });
+  return new Response(status === 204 ? null : JSON.stringify(data), { status, headers });
 }
 function b64url(bytes) {
   let s = "";
@@ -226,8 +226,6 @@ async function createCatalogPullRequest(env, catalog, covers) {
   const baseSha = ref.object.sha;
   const head = await githubRequest(token, "/repos/" + repo + "/git/commits/" + baseSha);
   const branch = "catalog-update-" + Date.now() + "-" + crypto.randomUUID().slice(0, 8);
-  await githubRequest(token, "/repos/" + repo + "/git/refs", "POST", { ref: "refs/heads/" + branch, sha: baseSha });
-
   const entries = [];
   const catalogBlob = await githubRequest(token, "/repos/" + repo + "/git/blobs", "POST", {
     content: JSON.stringify(catalog, null, 2), encoding: "utf-8"
@@ -249,7 +247,7 @@ async function createCatalogPullRequest(env, catalog, covers) {
     message: "Atualiza catálogo Recomp pelo painel BaixouGame",
     tree: tree.sha, parents: [baseSha]
   });
-  await githubRequest(token, "/repos/" + repo + "/git/refs/heads/" + branch, "PATCH", { sha: commit.sha, force: false });
+  await githubRequest(token, "/repos/" + repo + "/git/refs", "POST", { ref: "refs/heads/" + branch, sha: commit.sha });
   const pr = await githubRequest(token, "/repos/" + repo + "/pulls", "POST", {
     title: "Atualização do catálogo Recomp",
     head: branch,
@@ -269,6 +267,10 @@ export default {
     }
     try {
       await verifyAccess(request, env);
+    } catch (error) {
+      return json({ error: error.message || "Acesso negado pelo Cloudflare Access." }, 401, allowedOrigin);
+    }
+    try {
       const length = Number(request.headers.get("Content-Length") || 0);
       if (length > 8 * 1024 * 1024) return json({ error: "Envio excede o limite de 8 MB." }, 413, allowedOrigin);
       const raw = await request.text();
@@ -280,8 +282,7 @@ export default {
       const result = await createCatalogPullRequest(env, catalog, covers);
       return json({ ok: true, ...result }, 201, allowedOrigin);
     } catch (error) {
-      const status = error.message?.startsWith("Acesso negado") || error.message?.includes("Cloudflare Access") ? 401 : 400;
-      return json({ error: status === 401 ? error.message : (error.message || "Falha ao criar PR.") }, status, allowedOrigin);
+      return json({ error: error.message || "Falha ao criar PR." }, 400, allowedOrigin);
     }
   }
 };
