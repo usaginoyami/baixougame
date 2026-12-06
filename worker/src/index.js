@@ -229,7 +229,7 @@ async function githubRequest(token, path, method = "GET", body) {
   let data = {};
   try { data = text ? JSON.parse(text) : {}; } catch {}
   if (!response.ok) {
-    const clean = (value) => String(value || "").replace(/[\\u0000-\\u001f\\u007f]/g, " ").replace(/\\s+/g, " ").trim().slice(0, 240);
+    const clean = (value) => String(value || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 240);
     const detail = clean(data.message);
     const apiErrors = Array.isArray(data.errors)
       ? data.errors.slice(0, 3).map((item) => clean(typeof item === "string" ? item : item && (item.message || item.code))).filter(Boolean)
