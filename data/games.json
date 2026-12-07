@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:52:08+00:00",
+ "updated": "2026-12-07T18:51:07+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -64,14 +64,20 @@
      "p": {
       "steam": 149.5
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 299.0
+     }
     }
    ],
    "name": "007 First Light",
    "stores": {
     "steam": {
-     "price": 149.5,
+     "price": 299.0,
      "regular": 299.0,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3768760/"
     }
    },
@@ -120,14 +126,20 @@
      "p": {
       "steam": 121.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 67.09
+     }
     }
    ],
    "name": "7 Days to Die",
    "stores": {
     "steam": {
-     "price": 121.99,
+     "price": 67.09,
      "regular": 121.99,
-     "cut": 0,
+     "cut": 45,
      "url": "https://store.steampowered.com/app/251570/"
     }
    },
@@ -250,14 +262,20 @@
      "p": {
       "steam": 79.95
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 39.97
+     }
     }
    ],
    "name": "A.I.L.A",
    "stores": {
     "steam": {
-     "price": 79.95,
+     "price": 39.97,
      "regular": 79.95,
-     "cut": 0,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/2695430/"
     }
    },
@@ -2212,14 +2230,20 @@
      "p": {
       "steam": 88.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 58.73
+     }
     }
    ],
    "name": "Cairn",
    "stores": {
     "steam": {
-     "price": 88.99,
+     "price": 58.73,
      "regular": 88.99,
-     "cut": 0,
+     "cut": 34,
      "url": "https://store.steampowered.com/app/1588550/"
     }
    },
@@ -2484,14 +2508,20 @@
      "p": {
       "steam": 14.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 59.99
+     }
     }
    ],
    "name": "Celeste",
    "stores": {
     "steam": {
-     "price": 14.99,
+     "price": 59.99,
      "regular": 59.99,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/504230/"
     }
    },
@@ -2760,13 +2790,19 @@
      "p": {
       "steam": 9.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 13.99
+     }
     }
    ],
    "name": "Contrast",
    "stores": {
     "steam": {
-     "price": 9.99,
-     "regular": 19.99,
+     "price": 13.99,
+     "regular": 27.99,
      "cut": 50,
      "url": "https://store.steampowered.com/app/224460/"
     }
@@ -2828,14 +2864,20 @@
      "p": {
       "steam": 55.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 79.99
+     }
     }
    ],
    "name": "Corsair Cove",
    "stores": {
     "steam": {
-     "price": 55.99,
+     "price": 79.99,
      "regular": 79.99,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1368140/"
     }
    },
@@ -3244,14 +3286,20 @@
      "p": {
       "steam": 77.45
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 154.9
+     }
     }
    ],
    "name": "DARK SOULS™ II: Scholar of the First Sin",
    "stores": {
     "steam": {
-     "price": 77.45,
+     "price": 154.9,
      "regular": 154.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/335300/"
     }
    },
@@ -3272,14 +3320,20 @@
      "p": {
       "steam": 114.95
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 229.9
+     }
     }
    ],
    "name": "DARK SOULS™ III",
    "stores": {
     "steam": {
-     "price": 114.95,
+     "price": 229.9,
      "regular": 229.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/374320/"
     }
    },
@@ -3300,14 +3354,20 @@
      "p": {
       "steam": 77.45
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 154.9
+     }
     }
    ],
    "name": "DARK SOULS™: REMASTERED",
    "stores": {
     "steam": {
-     "price": 77.45,
+     "price": 154.9,
      "regular": 154.9,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/570940/"
     }
    },
@@ -4942,14 +5002,20 @@
      "p": {
       "steam": 47.35
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 73.99
+     }
     }
    ],
    "name": "Esoteric Ebb",
    "stores": {
     "steam": {
-     "price": 47.35,
+     "price": 73.99,
      "regular": 73.99,
-     "cut": 36,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2057760/"
     }
    },
@@ -5240,14 +5306,20 @@
      "p": {
       "steam": 49.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 39.99
+     }
     }
    ],
    "name": "Far Far West",
    "stores": {
     "steam": {
-     "price": 49.99,
+     "price": 39.99,
      "regular": 49.99,
-     "cut": 0,
+     "cut": 20,
      "url": "https://store.steampowered.com/app/3124540/"
     }
    },
@@ -6386,14 +6458,20 @@
      "p": {
       "steam": 98.95
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 74.95
+     }
     }
    ],
    "name": "Grand Theft Auto V Enhanced",
    "stores": {
     "steam": {
-     "price": 98.95,
-     "regular": 224.9,
-     "cut": 56,
+     "price": 74.95,
+     "regular": 149.9,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/3240220/"
     }
    },
@@ -6932,14 +7010,20 @@
      "p": {
       "steam": 73.72
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 147.45
+     }
     }
    ],
    "name": "Hello Kitty Island Adventure",
    "stores": {
     "steam": {
-     "price": 73.72,
+     "price": 147.45,
      "regular": 147.45,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2495100/"
     }
    },
@@ -7068,14 +7152,20 @@
      "p": {
       "steam": 24.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 249.99
+     }
     }
    ],
    "name": "Hogwarts Legacy",
    "stores": {
     "steam": {
-     "price": 24.99,
+     "price": 249.99,
      "regular": 249.99,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/990080/"
     }
    },
@@ -7090,14 +7180,20 @@
      "p": {
       "steam": 46.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 23.49
+     }
     }
    ],
    "name": "Hollow Knight",
    "stores": {
     "steam": {
-     "price": 46.99,
+     "price": 23.49,
      "regular": 46.99,
-     "cut": 0,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/367520/"
     }
    },
@@ -7414,14 +7510,20 @@
      "p": {
       "steam": 96.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 64.98
+     }
     }
    ],
    "name": "Invincible VS",
    "stores": {
     "steam": {
-     "price": 96.99,
+     "price": 64.98,
      "regular": 96.99,
-     "cut": 0,
+     "cut": 33,
      "url": "https://store.steampowered.com/app/2353060/"
     }
    },
@@ -8136,14 +8238,20 @@
      "p": {
       "steam": 209.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 299.99
+     }
     }
    ],
    "name": "LEGO® Batman™: Legacy of the Dark Knight",
    "stores": {
     "steam": {
-     "price": 209.99,
+     "price": 299.99,
      "regular": 299.99,
-     "cut": 30,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2215200/"
     }
    },
@@ -8158,14 +8266,20 @@
      "p": {
       "steam": 19.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 199.99
+     }
     }
    ],
    "name": "LEGO® Harry Potter™ Collection",
    "stores": {
     "steam": {
-     "price": 19.99,
+     "price": 199.99,
      "regular": 199.99,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2950340/"
     }
    },
@@ -8186,14 +8300,20 @@
      "p": {
       "steam": 17.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 89.99
+     }
     }
    ],
    "name": "LEGO® The Hobbit™",
    "stores": {
     "steam": {
-     "price": 17.99,
+     "price": 89.99,
      "regular": 89.99,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/285160/"
     }
    },
@@ -8214,14 +8334,20 @@
      "p": {
       "steam": 17.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 89.99
+     }
     }
    ],
    "name": "LEGO® The Lord of the Rings™",
    "stores": {
     "steam": {
-     "price": 17.99,
+     "price": 89.99,
      "regular": 89.99,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/214510/"
     }
    },
@@ -8650,14 +8776,20 @@
      "p": {
       "steam": 5.24
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 14.99
+     }
     }
    ],
    "name": "Manhunt",
    "stores": {
     "steam": {
-     "price": 5.24,
+     "price": 14.99,
      "regular": 14.99,
-     "cut": 65,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/12130/"
     }
    },
@@ -8880,14 +9012,20 @@
      "p": {
       "steam": 3.74
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 14.99
+     }
     }
    ],
    "name": "Max Payne 2: The Fall of Max Payne",
    "stores": {
     "steam": {
-     "price": 3.74,
+     "price": 14.99,
      "regular": 14.99,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/12150/"
     }
    },
@@ -8902,14 +9040,20 @@
      "p": {
       "steam": 29.85
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 99.5
+     }
     }
    ],
    "name": "Max Payne 3",
    "stores": {
     "steam": {
-     "price": 29.85,
+     "price": 99.5,
      "regular": 99.5,
-     "cut": 70,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/204100/"
     }
    },
@@ -9254,14 +9398,20 @@
      "p": {
       "steam": 17.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 89.99
+     }
     }
    ],
    "name": "Middle-earth™: Shadow of Mordor™",
    "stores": {
     "steam": {
-     "price": 17.99,
+     "price": 89.99,
      "regular": 89.99,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/241930/"
     }
    },
@@ -9282,14 +9432,20 @@
      "p": {
       "steam": 22.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 229.99
+     }
     }
    ],
    "name": "Middle-earth™: Shadow of War™",
    "stores": {
     "steam": {
-     "price": 22.99,
+     "price": 229.99,
      "regular": 229.99,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/356190/"
     }
    },
@@ -9522,14 +9678,20 @@
      "p": {
       "steam": 29.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 199.99
+     }
     }
    ],
    "name": "Mortal Kombat 1",
    "stores": {
     "steam": {
-     "price": 29.99,
+     "price": 199.99,
      "regular": 199.99,
-     "cut": 85,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1971870/"
     }
    },
@@ -10242,14 +10404,20 @@
      "p": {
       "steam": 88.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 53.39
+     }
     }
    ],
    "name": "No More Room in Hell 2",
    "stores": {
     "steam": {
-     "price": 88.99,
+     "price": 53.39,
      "regular": 88.99,
-     "cut": 0,
+     "cut": 40,
      "url": "https://store.steampowered.com/app/292000/"
     }
    },
@@ -11355,14 +11523,20 @@
      "p": {
       "steam": 5.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 29.99
+     }
     }
    ],
    "name": "Prince of Persia®: The Sands of Time",
    "stores": {
     "steam": {
-     "price": 5.99,
+     "price": 29.99,
      "regular": 29.99,
-     "cut": 80,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/13600/"
     }
    },
@@ -11433,14 +11607,20 @@
      "p": {
       "steam": 83.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 50.39
+     }
     }
    ],
    "name": "Project Zomboid",
    "stores": {
     "steam": {
-     "price": 83.99,
+     "price": 50.39,
      "regular": 83.99,
-     "cut": 0,
+     "cut": 40,
      "url": "https://store.steampowered.com/app/108600/"
     }
    },
@@ -11743,14 +11923,20 @@
      "p": {
       "steam": 111.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 55.99
+     }
     }
    ],
    "name": "Red Dead Online",
    "stores": {
     "steam": {
-     "price": 111.99,
+     "price": 55.99,
      "regular": 111.99,
-     "cut": 0,
+     "cut": 50,
      "url": "https://store.steampowered.com/app/1404210/"
     }
    },
@@ -11777,14 +11963,20 @@
      "p": {
       "steam": 249.5
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 99.8
+     }
     }
    ],
    "name": "Red Dead Redemption",
    "stores": {
     "steam": {
-     "price": 249.5,
+     "price": 99.8,
      "regular": 249.5,
-     "cut": 0,
+     "cut": 60,
      "url": "https://store.steampowered.com/app/2668510/"
     }
    },
@@ -11811,14 +12003,20 @@
      "p": {
       "steam": 74.97
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 299.9
+     }
     }
    ],
    "name": "Red Dead Redemption 2",
    "stores": {
     "steam": {
-     "price": 74.97,
+     "price": 299.9,
      "regular": 299.9,
-     "cut": 75,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1174180/"
     }
    },
@@ -11839,14 +12037,20 @@
      "p": {
       "steam": 59.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 38.99
+     }
     }
    ],
    "name": "REKA",
    "stores": {
     "steam": {
-     "price": 59.99,
+     "price": 38.99,
      "regular": 59.99,
-     "cut": 0,
+     "cut": 35,
      "url": "https://store.steampowered.com/app/1737870/"
     }
    },
@@ -11867,14 +12071,20 @@
      "p": {
       "steam": 79.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 99.99
+     }
     }
    ],
    "name": "Remothered: Red Nun's Legacy",
    "stores": {
     "steam": {
-     "price": 79.99,
+     "price": 99.99,
      "regular": 99.99,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3335310/"
     }
    },
@@ -12157,14 +12367,20 @@
      "p": {
       "steam": 3.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 79.99
+     }
     }
    ],
    "name": "RiMS Racing",
    "stores": {
     "steam": {
-     "price": 3.99,
+     "price": 79.99,
      "regular": 79.99,
-     "cut": 95,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1346010/"
     }
    },
@@ -13069,14 +13285,20 @@
      "p": {
       "steam": 109.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 87.99
+     }
     }
    ],
    "name": "Solasta II",
    "stores": {
     "steam": {
-     "price": 109.99,
+     "price": 87.99,
      "regular": 109.99,
-     "cut": 0,
+     "cut": 20,
      "url": "https://store.steampowered.com/app/2975950/"
     }
    },
@@ -13295,14 +13517,20 @@
      "p": {
       "steam": 119.4
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 199.0
+     }
     }
    ],
    "name": "Split Fiction",
    "stores": {
     "steam": {
-     "price": 119.4,
+     "price": 199.0,
      "regular": 199.0,
-     "cut": 40,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2001120/"
     }
    },
@@ -13959,14 +14187,20 @@
      "p": {
       "steam": 242.8
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 303.5
+     }
     }
    ],
    "name": "The Blood of Dawnwalker",
    "stores": {
     "steam": {
-     "price": 242.8,
+     "price": 303.5,
      "regular": 303.5,
-     "cut": 20,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3751260/"
     }
    },
@@ -14379,14 +14613,20 @@
      "p": {
       "steam": 134.99
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 13.49
+     }
     }
    ],
    "name": "The Walking Dead: The Telltale Definitive Series",
    "stores": {
     "steam": {
-     "price": 134.99,
+     "price": 13.49,
      "regular": 134.99,
-     "cut": 0,
+     "cut": 90,
      "url": "https://store.steampowered.com/app/1449690/"
     }
    },
@@ -14865,14 +15105,20 @@
      "p": {
       "steam": 6.74
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 134.99
+     }
     }
    ],
    "name": "TT Isle Of Man: Ride on the Edge 3",
    "stores": {
     "steam": {
-     "price": 6.74,
+     "price": 134.99,
      "regular": 134.99,
-     "cut": 95,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1924170/"
     }
    },
@@ -15513,14 +15759,20 @@
      "p": {
       "steam": 2.06
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 20.69
+     }
     }
    ],
    "name": "WRC 4 FIA World Rally Championship",
    "stores": {
     "steam": {
-     "price": 2.06,
+     "price": 20.69,
      "regular": 20.69,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/256330/"
     }
    },
@@ -15535,14 +15787,20 @@
      "p": {
       "steam": 2.06
      }
+    },
+    {
+     "d": "2026-12-07",
+     "p": {
+      "steam": 20.69
+     }
     }
    ],
    "name": "WRC 5 FIA World Rally Championship",
    "stores": {
     "steam": {
-     "price": 2.06,
+     "price": 20.69,
      "regular": 20.69,
-     "cut": 90,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/354160/"
     }
    },

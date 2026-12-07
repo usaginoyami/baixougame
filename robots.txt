@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://usaginoyami.github.io/baixougame/sitemap.xml
+Sitemap: https://baixougame.com.br/sitemap.xml
