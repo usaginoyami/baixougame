@@ -8,6 +8,8 @@ Cada página tem título, descrição e prévia de link (Open Graph) próprios, 
 Google e para quando alguém compartilha o endereço. Roda depois de
 update_prices.py. Só usa a biblioteca padrão do Python.
 """
+import base64
+import hashlib
 import html
 import json
 import re
@@ -72,6 +74,19 @@ def analytics_tag(site):
         return ""
     attrs = "".join(f' {esc(k)}="{esc(str(v))}"' for k, v in (a.get("attrs") or {}).items())
     return f'<script defer src="{esc(src)}"{attrs}></script>'
+
+
+def csp_meta(ld_json):
+    """CSP estrita para páginas de jogo; permite apenas o JSON-LD inline por hash."""
+    digest = base64.b64encode(hashlib.sha256(ld_json.encode("utf-8")).digest()).decode("ascii")
+    policy = (
+        "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; "
+        f"script-src 'self' https://static.cloudflareinsights.com 'sha256-{digest}'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; "
+        "connect-src 'self' https://cloudflareinsights.com"
+    )
+    return f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
 
 
 def low_high(game):
@@ -207,6 +222,7 @@ def page_html(game, data, site, today):
     return f"""<!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
+{csp_meta(ld_json)}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
