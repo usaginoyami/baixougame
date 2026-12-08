@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 
 # Fila única com o workflow "Adicionar jogo", para não mexerem nos dados ao mesmo tempo.
 concurrency:
@@ -32,15 +34,31 @@ jobs:
         continue-on-error: true   # se falhar, os preços ainda são salvos
         run: python scripts/build_pages.py
 
-      - name: Salvar alterações
+      - name: Criar Pull Request com as alterações
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: automation/update-prices
         run: |
-          if [ -n "$(git status --porcelain data/ jogos/ sitemap.xml robots.txt)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/ jogos/ sitemap.xml robots.txt
-            git commit -m "Atualiza preços e jogos"
-            gh auth setup-git
-            git push
+          if [ -z "$(git status --porcelain data/ jogos/ sitemap.xml robots.txt)" ]; then
+            echo "Nenhuma alteração para publicar."
+            exit 0
           fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ jogos/ sitemap.xml robots.txt
+          git commit -m "Atualiza preços e jogos"
+          gh auth setup-git
+          git pull --rebase -q origin main
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+              --title "Atualização automática: preços e catálogo" \
+              --body "Alterações geradas pelo workflow Atualizar preços. Revise os dados e os checks antes do merge."
+          fi
+
+          # O GITHUB_TOKEN não dispara workflows pull_request. Disparamos os testes
+          # explicitamente contra o commit da branch para satisfazer o check obrigatório.
+          gh workflow run tests.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"

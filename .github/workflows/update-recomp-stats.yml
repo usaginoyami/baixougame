@@ -46,6 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,21 +58,36 @@ jobs:
           name: recomp-stats
           path: data
 
-      - name: Salvar alterações
+      - name: Criar Pull Request com as estatísticas
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: automation/update-recomp-stats
         run: |
           if [ "$GITHUB_REF_NAME" != "main" ]; then
             echo "Execução de teste na branch '$GITHUB_REF_NAME': artefato validado; gravação ignorada."
             exit 0
           fi
 
-          if [ -n "$(git status --porcelain data/recomp-stats.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/recomp-stats.json
-            git commit -m "Atualiza estatísticas do Recomp"
-            git pull --rebase -q origin main
-            gh auth setup-git
-            git push
+          if [ -z "$(git status --porcelain data/recomp-stats.json)" ]; then
+            echo "Nenhuma alteração nas estatísticas."
+            exit 0
           fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/recomp-stats.json
+          git commit -m "Atualiza estatísticas do Recomp"
+          gh auth setup-git
+          git pull --rebase -q origin main
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+              --title "Atualização automática: estatísticas do Recomp" \
+              --body "Alterações geradas pelo workflow Atualizar estrelas do Recomp. Revise os dados e os checks antes do merge."
+          fi
+
+          # O GITHUB_TOKEN não dispara workflows pull_request. Disparamos os testes
+          # explicitamente contra o commit da branch para satisfazer o check obrigatório.
+          gh workflow run tests.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
