@@ -83,7 +83,7 @@ def csp_meta(ld_json):
         "default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'self'; "
         f"script-src 'self' https://static.cloudflareinsights.com 'sha256-{digest}'; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; "
+        "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://shared.akamai.steamstatic.com https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com; "
         "connect-src 'self' https://cloudflareinsights.com"
     )
     return f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
