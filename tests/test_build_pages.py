@@ -19,8 +19,8 @@ class GeneratedPageCspTests(unittest.TestCase):
             page = (build_pages.ROOT / relative).read_text(encoding="utf-8")
             csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', page)
             self.assertIsNotNone(csp, relative)
-            self.assertIn(expected, csp.group(1), relative)
-            self.assertNotIn("img-src 'self' data: https:", csp.group(1), relative)
+            img_src = next(d for d in csp.group(1).split(";") if d.strip().startswith("img-src "))
+            self.assertEqual(img_src.split(), expected.split(), relative)
 
     def test_generated_game_page_has_strict_csp_and_json_ld_hash(self):
         game = {
@@ -48,7 +48,16 @@ class GeneratedPageCspTests(unittest.TestCase):
             "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com",
             policy,
         )
-        self.assertNotIn("img-src 'self' data: https:", policy)
+        img_src = next(d for d in policy.split(";") if d.strip().startswith("img-src "))
+        self.assertEqual(
+            img_src.split(),
+            [
+                "img-src", "'self'", "data:",
+                "https://shared.akamai.steamstatic.com",
+                "https://cdn.cloudflare.steamstatic.com",
+                "https://cdn.akamai.steamstatic.com",
+            ],
+        )
         self.assertIn(f"'sha256-{digest}'", policy)
         self.assertNotIn("'unsafe-inline'", policy.split("script-src ", 1)[1].split(";", 1)[0])
 
