@@ -104,7 +104,9 @@ def fetch_steam(appids):
     for appid in appids:
         entry = raw.get(str(appid))
         if entry is None:
-            continue
+            # Resposta parcial não pode ser confundida com jogo sem preço:
+            # main() poderia apagar o último preço válido desse appid.
+            raise ValueError(f"Resposta incompleta da Steam: appid {appid} ausente.")
         if not isinstance(entry, dict):
             raise ValueError(f"Entrada inválida da Steam para o appid {appid}.")
         if entry.get("success") is not True:
