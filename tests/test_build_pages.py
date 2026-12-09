@@ -10,6 +10,18 @@ import build_pages
 
 
 class GeneratedPageCspTests(unittest.TestCase):
+    def test_public_catalog_pages_restrict_image_sources(self):
+        expected = (
+            "img-src 'self' data: https://shared.akamai.steamstatic.com "
+            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com"
+        )
+        for relative in ("index.html", "lancamentos/index.html"):
+            page = (build_pages.ROOT / relative).read_text(encoding="utf-8")
+            csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', page)
+            self.assertIsNotNone(csp, relative)
+            self.assertIn(expected, csp.group(1), relative)
+            self.assertNotIn("img-src 'self' data: https:", csp.group(1), relative)
+
     def test_generated_game_page_has_strict_csp_and_json_ld_hash(self):
         game = {
             "appid": 1,
@@ -31,6 +43,12 @@ class GeneratedPageCspTests(unittest.TestCase):
         policy = csp.group(1)
         self.assertIn("default-src 'none'", policy)
         self.assertIn("object-src 'none'", policy)
+        self.assertIn(
+            "img-src 'self' data: https://shared.akamai.steamstatic.com "
+            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com",
+            policy,
+        )
+        self.assertNotIn("img-src 'self' data: https:", policy)
         self.assertIn(f"'sha256-{digest}'", policy)
         self.assertNotIn("'unsafe-inline'", policy.split("script-src ", 1)[1].split(";", 1)[0])
 
