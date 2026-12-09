@@ -81,6 +81,11 @@ class SteamPriceValidationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "appids inválida"):
                     update_prices.fetch_steam(appids)
 
+    def test_fetch_steam_rejects_response_missing_requested_appid(self):
+        with patch.object(update_prices, "fetch_json", return_value={}):
+            with self.assertRaisesRegex(ValueError, "appid 123 ausente"):
+                update_prices.fetch_steam([123])
+
 
 class FeaturedDealValidationTests(unittest.TestCase):
     def test_only_accepts_valid_discount_and_positive_appid(self):
