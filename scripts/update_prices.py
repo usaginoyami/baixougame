@@ -36,6 +36,7 @@ BATCH = 20      # jogos por requisição de preço
 PAUSE = 2.0     # segundos entre requisições, para não sobrecarregar a loja
 TZ = ZoneInfo("America/Sao_Paulo")
 USER_AGENT = "baixougame/1.0"
+MAX_JSON_BYTES = 8 * 1024 * 1024  # limite por resposta das APIs externas
 
 # Descoberta automática de jogos
 DISCOVER = os.environ.get("BAIXOUGAME_DISCOVER", "1") != "0"  # False desliga a descoberta
@@ -57,7 +58,10 @@ LINK_STORES = {"nuuvem": "Nuuvem", "gmg": "Green Man Gaming"}
 def fetch_json(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.load(resp)
+        body = resp.read(MAX_JSON_BYTES + 1)
+    if len(body) > MAX_JSON_BYTES:
+        raise ValueError(f"Resposta JSON excede o limite de {MAX_JSON_BYTES} bytes.")
+    return json.loads(body)
 
 
 def fetch_steam(appids):
