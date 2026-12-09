@@ -13,6 +13,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -23,19 +24,30 @@ OUT = ROOT / "data" / "recomp-stats.json"
 CATALOG_URL = os.environ.get(
     "RECOMP_CATALOG_URL",
     "https://raw.githubusercontent.com/usaginoyami/UsagiGameLauncher/main/catalog/catalog.json")
-REPO_RE = re.compile(r"^[\w.-]+/[\w.-]+$")
+REPO_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$")
+MAX_CATALOG_BYTES = 2 * 1024 * 1024
+MAX_API_BYTES = 1024 * 1024
+MAX_REPOS = 500  # catálogo atual: ~342 repositórios únicos
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 
 
+def read_json(url: str, headers: dict[str, str] | None = None, max_bytes: int = MAX_API_BYTES):
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "baixougame-recomp-stats"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        body = r.read(max_bytes + 1)
+    if len(body) > max_bytes:
+        raise ValueError(f"Resposta JSON excede o limite de {max_bytes} bytes.")
+    return json.loads(body)
+
+
 def get(url: str):
-    req = urllib.request.Request(url, headers={
+    headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "baixougame-recomp-stats",
-        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {})})
+        **({"Authorization": f"Bearer {TOKEN}"} if TOKEN else {})}
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+            return read_json(url, headers, MAX_API_BYTES)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -51,10 +63,12 @@ def get(url: str):
 
 
 def fetch(repo: str) -> dict | None:
-    info = get(f"https://api.github.com/repos/{repo}")
+    owner, name = repo.split("/", 1)
+    path = f"{urllib.parse.quote(owner, safe='')}/{urllib.parse.quote(name, safe='')}"
+    info = get(f"https://api.github.com/repos/{path}")
     if not info:
         return None
-    rel = get(f"https://api.github.com/repos/{repo}/releases/latest")
+    rel = get(f"https://api.github.com/repos/{path}/releases/latest")
     out = {"stars": info.get("stargazers_count", 0),
            "pushed": info.get("pushed_at") or "",
            "archived": bool(info.get("archived"))}
@@ -64,10 +78,28 @@ def fetch(repo: str) -> dict | None:
     return out
 
 
+def catalog_repositories(catalog: dict) -> list[str]:
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("games"), list):
+        raise ValueError("Catálogo externo inválido: campo 'games' ausente ou inválido.")
+    repos = set()
+    for game in catalog["games"]:
+        if not isinstance(game, dict):
+            continue
+        repo = game.get("repo")
+        if not isinstance(repo, str) or not REPO_RE.fullmatch(repo):
+            continue
+        owner, name = repo.split("/", 1)
+        if owner in (".", "..") or name in (".", ".."):
+            continue
+        repos.add(repo)
+    if len(repos) > MAX_REPOS:
+        raise ValueError(f"Catálogo excede o limite de {MAX_REPOS} repositórios únicos.")
+    return sorted(repos)
+
+
 def main() -> int:
-    with urllib.request.urlopen(urllib.request.Request(CATALOG_URL, headers={"User-Agent": "baixougame"}), timeout=30) as r:
-        catalog = json.load(r)
-    repos = sorted({g["repo"] for g in catalog.get("games", []) if REPO_RE.match(g.get("repo", ""))})
+    catalog = read_json(CATALOG_URL, {"User-Agent": "baixougame"}, MAX_CATALOG_BYTES)
+    repos = catalog_repositories(catalog)
     old = {}
     if OUT.exists():
         try:
