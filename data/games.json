@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:25:27+00:00",
+ "updated": "2026-12-09T16:02:55+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -806,14 +806,20 @@
      "p": {
       "steam": 220.0
      }
+    },
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 55.0
+     }
     }
    ],
    "name": "ARK: Survival Ascended",
    "stores": {
     "steam": {
-     "price": 220.0,
+     "price": 55.0,
      "regular": 220.0,
-     "cut": 0,
+     "cut": 75,
      "url": "https://store.steampowered.com/app/2399830/"
     }
    },
@@ -1131,6 +1137,28 @@
    "slug": "assetto-corsa-competizione"
   },
   {
+   "appid": 3058630,
+   "history": [
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 104.79
+     }
+    }
+   ],
+   "name": "Assetto Corsa EVO",
+   "stores": {
+    "steam": {
+     "price": 104.79,
+     "regular": 130.99,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/3058630/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3058630/69faf70b7cbaa0f576969a54d04e31dc238fa723/header_alt_assets_8.jpg",
+   "slug": "assetto-corsa-evo"
+  },
+  {
    "appid": 3123410,
    "history": [
     {
@@ -1191,6 +1219,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/header.jpg",
    "slug": "atomic-heart"
+  },
+  {
+   "appid": 3230430,
+   "history": [],
+   "name": "Atomic Heart: The CUBE",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230430/8961f8a4686719a4d568d36b0489ed2284876489/header.jpg",
+   "slug": "atomic-heart-the-cube"
   },
   {
    "appid": 2916700,
@@ -13902,6 +13938,28 @@
    "slug": "street-fightertm-6"
   },
   {
+   "appid": 3486530,
+   "history": [
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 207.9
+     }
+    }
+   ],
+   "name": "Stupid Never Dies",
+   "stores": {
+    "steam": {
+     "price": 207.9,
+     "regular": 207.9,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/3486530/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3486530/06dd6216ce7739d9d5be7479c748b93c027cfb7c/header.jpg",
+   "slug": "stupid-never-dies"
+  },
+  {
    "appid": 264710,
    "history": [
     {
@@ -14670,6 +14728,28 @@
    "slug": "the-last-of-ustm-parte-ii-remastered"
   },
   {
+   "appid": 2825860,
+   "history": [
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 138.6
+     }
+    }
+   ],
+   "name": "The Sinking City 2",
+   "stores": {
+    "steam": {
+     "price": 138.6,
+     "regular": 198.0,
+     "cut": 30,
+     "url": "https://store.steampowered.com/app/2825860/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2825860/05f1db0ecea4914621f13ebaa81710e505de2c6b/header.jpg",
+   "slug": "the-sinking-city-2"
+  },
+  {
    "appid": 1449690,
    "history": [
     {
@@ -15436,6 +15516,28 @@
    "slug": "void-breaker"
   },
   {
+   "appid": 2686630,
+   "history": [
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 53.39
+     }
+    }
+   ],
+   "name": "Voyagers of Nera",
+   "stores": {
+    "steam": {
+     "price": 53.39,
+     "regular": 88.99,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/2686630/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2686630/4b02eaeef8f05fc7943e20e3e4750bb8a04b608f/header_alt_assets_7.jpg",
+   "slug": "voyagers-of-nera"
+  },
+  {
    "appid": 1867240,
    "history": [
     {
@@ -15560,6 +15662,28 @@
    "stores": {},
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3714800/490d2a85ec645883df3a1f930c37f3b26e630a26/header.jpg",
    "slug": "warlock-dungeons-dragons"
+  },
+  {
+   "appid": 2543830,
+   "history": [
+    {
+     "d": "2026-12-09",
+     "p": {
+      "steam": 163.8
+     }
+    }
+   ],
+   "name": "Way of the Hunter 2",
+   "stores": {
+    "steam": {
+     "price": 163.8,
+     "regular": 163.8,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/2543830/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2543830/710a53f9f052dbcd449e31cebb082767139025a1/header.jpg",
+   "slug": "way-of-the-hunter-2"
   },
   {
    "appid": 3699590,
