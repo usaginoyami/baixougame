@@ -64,30 +64,57 @@ def fetch_json(url, timeout=30):
     return json.loads(body)
 
 
+def parse_price_overview(price_overview, appid):
+    """Valida o objeto de preço da Steam; valores monetários chegam em centavos."""
+    if not isinstance(price_overview, dict):
+        raise ValueError(f"Resposta de preço inválida para o appid {appid}.")
+    fields = ("final", "initial", "discount_percent")
+    values = [price_overview.get(key) for key in fields]
+    if any(not isinstance(value, int) or isinstance(value, bool) for value in values):
+        raise ValueError(f"Campos monetários inválidos para o appid {appid}.")
+    final, initial, cut = values
+    if final < 0 or initial < 0 or final > initial or not 0 <= cut <= 100:
+        raise ValueError(f"Valores de preço fora do intervalo para o appid {appid}.")
+    if initial == 0 and cut != 0:
+        raise ValueError(f"Desconto incompatível com preço inicial para o appid {appid}.")
+    return {
+        "price": final / 100,
+        "regular": initial / 100,
+        "cut": cut,
+        "url": f"https://store.steampowered.com/app/{appid}/",
+    }
+
+
 def fetch_steam(appids):
     """Devolve {appid: {price, regular, cut, url}} para os jogos que têm preço."""
+    if not isinstance(appids, (list, tuple)) or any(
+        not isinstance(a, int) or isinstance(a, bool) or a <= 0 for a in appids
+    ):
+        raise ValueError("Lista de appids inválida para consulta à Steam.")
     qs = urllib.parse.urlencode({
         "appids": ",".join(str(a) for a in appids),
         "cc": "br",
         "filters": "price_overview",
     })
     raw = fetch_json(f"https://store.steampowered.com/api/appdetails?{qs}")
+    if not isinstance(raw, dict):
+        raise ValueError("Resposta inválida da Steam: esperado um objeto JSON.")
 
     found = {}
     for appid in appids:
         entry = raw.get(str(appid))
-        if not entry or not entry.get("success"):
+        if entry is None:
+            continue
+        if not isinstance(entry, dict):
+            raise ValueError(f"Entrada inválida da Steam para o appid {appid}.")
+        if entry.get("success") is not True:
             continue
         data = entry.get("data")
-        if not isinstance(data, dict) or "price_overview" not in data:
+        if not isinstance(data, dict):
+            raise ValueError(f"Dados inválidos da Steam para o appid {appid}.")
+        if "price_overview" not in data:
             continue  # jogo gratuito ou sem preço na região
-        po = data["price_overview"]
-        found[appid] = {
-            "price": po["final"] / 100,
-            "regular": po["initial"] / 100,
-            "cut": po["discount_percent"],
-            "url": f"https://store.steampowered.com/app/{appid}/",
-        }
+        found[appid] = parse_price_overview(data["price_overview"], appid)
     return found
 
 
@@ -129,21 +156,30 @@ def featured_deals():
     etc.) e devolve do maior para o menor desconto.
     """
     raw = fetch_json("https://store.steampowered.com/api/featuredcategories?cc=br&l=portuguese")
+    if not isinstance(raw, dict):
+        raise ValueError("Resposta inválida da vitrine da Steam.")
     deals = {}
     for source, category in raw.items():
         if not isinstance(category, dict):
             continue
-        for item in category.get("items") or []:
-            if not isinstance(item, dict) or item.get("type") != 0 or not item.get("discounted"):
+        items = category.get("items") or []
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict) or item.get("type") != 0 or item.get("discounted") is not True:
                 continue
             if item.get("currency") not in (None, "BRL"):
                 continue
-            cut = item.get("discount_percent") or 0
+            cut = item.get("discount_percent")
             appid = item.get("id")
-            if cut < MIN_DISCOUNT or not isinstance(appid, int):
+            if (not isinstance(cut, int) or isinstance(cut, bool)
+                    or not 0 <= cut <= 100
+                    or not isinstance(appid, int) or isinstance(appid, bool) or appid <= 0):
+                continue
+            if cut < MIN_DISCOUNT:
                 continue
             if appid not in deals or cut > deals[appid]["cut"]:
-                deals[appid] = {"appid": appid, "name": item.get("name") or "", "cut": cut, "source": source}
+                deals[appid] = {"appid": appid, "name": item.get("name") if isinstance(item.get("name"), str) else "", "cut": cut, "source": source}
     return sorted(deals.values(), key=lambda d: -d["cut"])
 
 
