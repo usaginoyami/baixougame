@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:51:32+00:00",
+ "updated": "2026-12-11T17:18:07+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -321,6 +321,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904480/65f868078425ea29b87cb85075fcd1b3a8b71400/header.jpg",
    "slug": "absolum"
+  },
+  {
+   "appid": 5785190,
+   "history": [],
+   "name": "Ace Attorney: Next Chapter",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5785190/344d9b96c246016d5f6b73ad151829fb775561ab/header.jpg",
+   "slug": "ace-attorney-next-chapter"
   },
   {
    "appid": 2288340,
@@ -951,6 +959,14 @@
    "slug": "arma-reforger"
   },
   {
+   "appid": 4413800,
+   "history": [],
+   "name": "ARMORED CORE PRISONER'S VIGIL",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4413800/e35fa9639eae51b5a1ca87bf7773ff3dd07ab4d1/header.jpg",
+   "slug": "armored-core-prisoners-vigil"
+  },
+  {
    "appid": 3751950,
    "history": [
     {
@@ -1239,6 +1255,14 @@
    "slug": "atomic-heart"
   },
   {
+   "appid": 3230430,
+   "history": [],
+   "name": "Atomic Heart: The CUBE",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230430/9ab218547970734bb8d12c95ce1936ed76342596/header.jpg",
+   "slug": "atomic-heart-the-cube"
+  },
+  {
    "appid": 2916700,
    "history": [
     {
@@ -1351,6 +1375,14 @@
    "stores": {},
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2457220/header.jpg",
    "slug": "avowed"
+  },
+  {
+   "appid": 2411680,
+   "history": [],
+   "name": "Back 4 Blood 2",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2411680/6ba12a972d1cba6c548321d53b4ca29acec4180b/header.jpg",
+   "slug": "back-4-blood-2"
   },
   {
    "appid": 2379780,
@@ -1657,6 +1689,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/d068139fe039e26a6a9d9f57ac5d89785b984d33/header.jpg",
    "slug": "beast-of-reincarnation"
+  },
+  {
+   "appid": 3352490,
+   "history": [],
+   "name": "Besiege Together",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3352490/0280990bd914862f04aadc14913632ab4e1674a1/header.jpg",
+   "slug": "besiege-together"
   },
   {
    "appid": 2556990,
@@ -2285,6 +2325,14 @@
    "slug": "c-l-t"
   },
   {
+   "appid": 3204570,
+   "history": [],
+   "name": "C2135",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3204570/5e0e7d969b7cbbe2889d72c532e824edc3a6baf6/header.jpg",
+   "slug": "c2135"
+  },
+  {
    "appid": 1588550,
    "history": [
     {
@@ -2815,6 +2863,14 @@
    "slug": "clone-drone-in-the-danger-zone"
   },
   {
+   "appid": 3061930,
+   "history": [],
+   "name": "CLUTCH",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3061930/c1d668f5c568850683c01d5e5a7a19d0e1d8bbbb/header.jpg",
+   "slug": "clutch"
+  },
+  {
    "appid": 228200,
    "history": [
     {
@@ -3151,6 +3207,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2101960/d1dc7b5559d7ed576e5b094fe57fdb9c78a607cb/header_alt_assets_5.jpg",
    "slug": "cronos-the-new-dawn"
+  },
+  {
+   "appid": 4687500,
+   "history": [],
+   "name": "Crossfire",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4687500/34be6a0dca64984114ef8094a8cb33c9e5fea53f/header.jpg",
+   "slug": "crossfire"
   },
   {
    "appid": 1658920,
@@ -3503,6 +3567,14 @@
    "slug": "darwins-paradox"
   },
   {
+   "appid": 5322830,
+   "history": [],
+   "name": "Dawnfire",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5322830/b86b831cd29d545ec7fb4c593b5f2ce8a0792de4/header.jpg",
+   "slug": "dawnfire"
+  },
+  {
    "appid": 1259420,
    "history": [
     {
@@ -3671,6 +3743,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/header.jpg",
    "slug": "dead-island-2"
+  },
+  {
+   "appid": 4270810,
+   "history": [],
+   "name": "Dead Rising Wreckoning",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4270810/40b885e373163b0fa7fe84b31b10023774097509/header.jpg",
+   "slug": "dead-rising-wreckoning"
   },
   {
    "appid": 1693980,
@@ -5201,6 +5281,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg",
    "slug": "euro-truck-simulator-2"
+  },
+  {
+   "appid": 3230960,
+   "history": [],
+   "name": "EXODUS",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg",
+   "slug": "exodus"
   },
   {
    "appid": 4039200,
@@ -7587,6 +7675,14 @@
    "slug": "humanitz"
   },
   {
+   "appid": 2581850,
+   "history": [],
+   "name": "HUMANKIND™ 2",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2581850/0f791d00cda696baab2225f7b497408ad381f3ca/header.jpg",
+   "slug": "humankindtm-2"
+  },
+  {
    "appid": 1752080,
    "history": [
     {
@@ -7701,6 +7797,14 @@
    "slug": "indiana-jones-and-the-great-circle"
   },
   {
+   "appid": 4266320,
+   "history": [],
+   "name": "Injustice™ 3",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4266320/27ed8ef8e5dd1aca73fd737a9f7f3a73d7d6b5b1/header.jpg",
+   "slug": "injusticetm-3"
+  },
+  {
    "appid": 2353060,
    "history": [
     {
@@ -7797,6 +7901,14 @@
    "slug": "iron-nest-heavy-turret-simulator"
   },
   {
+   "appid": 4377440,
+   "history": [],
+   "name": "It Takes Another Two",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4377440/0cb3a8003d45231764f47e95fdc1450f4ca304f6/header.jpg",
+   "slug": "it-takes-another-two"
+  },
+  {
    "appid": 1426210,
    "history": [
     {
@@ -7857,6 +7969,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1153410/ac9c8b45e84c99bef6b6d26dd1fc82624faadd47/header.jpg",
    "slug": "jdm-japanese-drift-master"
+  },
+  {
+   "appid": 388860,
+   "history": [],
+   "name": "Judas",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/388860/93e7815cd551e5e796310ae2a8c6efd980b463dc/header.jpg",
+   "slug": "judas"
   },
   {
    "appid": 2058180,
@@ -8219,6 +8339,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/header.jpg",
    "slug": "kingdom-come-deliverance-ii"
+  },
+  {
+   "appid": 3216600,
+   "history": [],
+   "name": "KINGDOM HEARTS IV",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header.jpg",
+   "slug": "kingdom-hearts-iv"
   },
   {
    "appid": 2192900,
@@ -8913,6 +9041,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2058190/header.jpg",
    "slug": "lost-judgment"
+  },
+  {
+   "appid": 4924600,
+   "history": [],
+   "name": "LUFONA: Lior's Nocturne",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4924600/b819e082324cce3fb4000a93ce9f15e03b622947/header.jpg",
+   "slug": "lufona-liors-nocturne"
   },
   {
    "appid": 1941540,
@@ -10199,6 +10335,14 @@
    "slug": "mycopunk"
   },
   {
+   "appid": 2582960,
+   "history": [],
+   "name": "NAKWON: LAST PARADISE",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582960/bc08e9d47d7d2233680aa09e63eacf3b5384f2a5/header.jpg",
+   "slug": "nakwon-last-paradise"
+  },
+  {
    "appid": 1020790,
    "history": [
     {
@@ -10243,6 +10387,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1020790/header.jpg",
    "slug": "naruto-x-boruto-ultimate-ninja-storm-connections"
+  },
+  {
+   "appid": 2917940,
+   "history": [],
+   "name": "NAUTUS",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2917940/4e7b18e1168542960caf6b4786548788729913e0/header.jpg",
+   "slug": "nautus"
   },
   {
    "appid": 1222680,
@@ -10955,6 +11107,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/414700/header.jpg",
    "slug": "outlast-2"
+  },
+  {
+   "appid": 5027260,
+   "history": [],
+   "name": "Ovates of the Wheel",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5027260/14ac17f62799e5c54df0931b131152a1e02071ed/header.jpg",
+   "slug": "ovates-of-the-wheel"
   },
   {
    "appid": 2929250,
@@ -13984,6 +14144,14 @@
    "slug": "split-fiction"
   },
   {
+   "appid": 4245560,
+   "history": [],
+   "name": "Spyro™: A Realm Beyond",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4245560/d2cee0772014e74c490a964cb2f22c1012adf9a2/header.jpg",
+   "slug": "spyrotm-a-realm-beyond"
+  },
+  {
    "appid": 4045720,
    "history": [],
    "name": "Squadron 42",
@@ -14074,6 +14242,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4078430/97215eb609882139ce6a28419116be23fcf5ac86/header.jpg",
    "slug": "star-wars-galactic-racertm"
+  },
+  {
+   "appid": 2715540,
+   "history": [],
+   "name": "STAR WARS: Knights of the Old Republic Remake™",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2715540/fa411a23deec184b78aaed02276b5c480f1ec013/header.jpg",
+   "slug": "star-wars-knights-of-the-old-republic-remaketm"
   },
   {
    "appid": 1237980,
@@ -14496,6 +14672,22 @@
    "slug": "sebastien-loeb-rally-evo"
   },
   {
+   "appid": 2574710,
+   "history": [],
+   "name": "Tales of the Abyss Reprise",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2574710/e3c14fea128f3a508f3eca2fe7b251e7e22bb13c/header.jpg",
+   "slug": "tales-of-the-abyss-reprise"
+  },
+  {
+   "appid": 1637460,
+   "history": [],
+   "name": "TankRat",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637460/2c6d522ef6026113b561b60000c813d7e2df6a93/header.jpg",
+   "slug": "tankrat"
+  },
+  {
    "appid": 1566200,
    "history": [
     {
@@ -14854,6 +15046,14 @@
    "slug": "the-elder-scrolls-v-skyrim-special-edition"
   },
   {
+   "appid": 3225710,
+   "history": [],
+   "name": "The Fall of Sil Myrrha",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3225710/d9e541370e687c33160180a99a9cca03143a0402/header.jpg",
+   "slug": "the-fall-of-sil-myrrha"
+  },
+  {
    "appid": 242760,
    "history": [
     {
@@ -15096,6 +15296,14 @@
    "slug": "the-outer-worlds-2"
   },
   {
+   "appid": 4231510,
+   "history": [],
+   "name": "The Simpsons™: Hit & Run",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4231510/8bd3efe535e928bc8d5bd19bdc44cfe6df36142b/header.jpg",
+   "slug": "the-simpsonstm-hit-run"
+  },
+  {
    "appid": 1449690,
    "history": [
     {
@@ -15190,6 +15398,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/e8afc4252e3fee8ed2525ab2fd7675cca39aa38d/header_alt_assets_1.jpg",
    "slug": "the-witcher-3-wild-hunt-remastered"
+  },
+  {
+   "appid": 5660540,
+   "history": [],
+   "name": "The Witcher 4",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5660540/8b3a70611c7e0182d1fc3c561482c81911fa7a15/header_alt_assets_0.jpg",
+   "slug": "the-witcher-4"
   },
   {
    "appid": 250320,
@@ -15880,6 +16096,22 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/427290/header.jpg"
   },
   {
+   "appid": 5474400,
+   "history": [],
+   "name": "Veera",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5474400/17f919e20f5eaf3dfd02c9b10f1409e6906f9c2a/header.jpg",
+   "slug": "veera"
+  },
+  {
+   "appid": 2814860,
+   "history": [],
+   "name": "Vindictus: Defying Fate",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814860/bef4b3aac33c5c856053133e73e8f93612d4a265/header.jpg",
+   "slug": "vindictus-defying-fate"
+  },
+  {
    "appid": 2615540,
    "history": [
     {
@@ -16040,6 +16272,14 @@
    "slug": "warlock-dungeons-dragons"
   },
   {
+   "appid": 5669760,
+   "history": [],
+   "name": "Warrants: A Ready or Not Story",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5669760/7349c01428fb9f2c42ee174eae3d0736920a1f79/header.jpg",
+   "slug": "warrants-a-ready-or-not-story"
+  },
+  {
    "appid": 3699590,
    "history": [
     {
@@ -16166,6 +16406,14 @@
    "slug": "wild-heartstm"
   },
   {
+   "appid": 1911610,
+   "history": [],
+   "name": "Windblown",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1911610/ae70171c0e4537eef2a01ed8d79fe0aa8f3435d9/header.jpg",
+   "slug": "windblown"
+  },
+  {
    "appid": 5189950,
    "history": [
     {
@@ -16186,6 +16434,14 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5189950/a88e7eae1eaf0b47c56b4e0ede9b2a24f618ec1d/header.jpg",
    "slug": "winx-club-moonlight-quest"
+  },
+  {
+   "appid": 3156770,
+   "history": [],
+   "name": "Witchfire",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3156770/3e222a764e93b6f5c10d114a8a82d71f221a7cd9/header.jpg",
+   "slug": "witchfire"
   },
   {
    "appid": 4507990,
