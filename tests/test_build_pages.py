@@ -13,7 +13,7 @@ class GeneratedPageCspTests(unittest.TestCase):
     def test_public_catalog_pages_restrict_image_sources(self):
         expected = (
             "img-src 'self' data: https://shared.akamai.steamstatic.com "
-            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com"
+            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com https://steamcdn-a.akamaihd.net"
         )
         for relative in ("index.html", "lancamentos/index.html"):
             page = (build_pages.ROOT / relative).read_text(encoding="utf-8")
@@ -45,7 +45,7 @@ class GeneratedPageCspTests(unittest.TestCase):
         self.assertIn("object-src 'none'", policy)
         self.assertIn(
             "img-src 'self' data: https://shared.akamai.steamstatic.com "
-            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com",
+            "https://cdn.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com https://steamcdn-a.akamaihd.net",
             policy,
         )
         img_src = next(d for d in policy.split(";") if d.strip().startswith("img-src "))
@@ -56,6 +56,7 @@ class GeneratedPageCspTests(unittest.TestCase):
                 "https://shared.akamai.steamstatic.com",
                 "https://cdn.cloudflare.steamstatic.com",
                 "https://cdn.akamai.steamstatic.com",
+                "https://steamcdn-a.akamaihd.net",
             ],
         )
         self.assertIn(f"'sha256-{digest}'", policy)
