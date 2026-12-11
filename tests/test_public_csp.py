@@ -19,6 +19,21 @@ class PublicSectionCspTests(unittest.TestCase):
         self.assertIn('<script src="app.js"></script>', page)
         self.assertNotRegex(page, r'<script>(?!\s*</script>)')
 
+    def test_bulk_admin_page_has_restrictive_default_policy(self):
+        page = (ROOT / "admin" / "index.html").read_text(encoding="utf-8")
+        csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)"', page)
+        self.assertIsNotNone(csp)
+        policy = csp.group(1)
+        for directive in (
+            "default-src 'none'",
+            "object-src 'none'",
+            "base-uri 'none'",
+            "form-action 'none'",
+            "script-src 'self' https://static.cloudflareinsights.com",
+            "connect-src 'self' https://api.github.com https://cloudflareinsights.com",
+        ):
+            self.assertIn(directive, policy)
+
 
 if __name__ == "__main__":
     unittest.main()
