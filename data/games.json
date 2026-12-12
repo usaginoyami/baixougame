@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T13:51:32+00:00",
+ "updated": "2026-12-12T02:32:20+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -514,14 +514,20 @@
      "p": {
       "steam": 52.19
      }
+    },
+    {
+     "d": "2026-12-11",
+     "p": {
+      "steam": 57.99
+     }
     }
    ],
    "name": "Am I Nima",
    "stores": {
     "steam": {
-     "price": 52.19,
+     "price": 57.99,
      "regular": 57.99,
-     "cut": 10,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3224600/"
     }
    },
@@ -6548,14 +6554,20 @@
      "p": {
       "steam": 9.49
      }
+    },
+    {
+     "d": "2026-12-11",
+     "p": {
+      "steam": 18.99
+     }
     }
    ],
    "name": "GONE Fishing",
    "stores": {
     "steam": {
-     "price": 9.49,
+     "price": 18.99,
      "regular": 18.99,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/3645890/"
     }
    },
@@ -11865,14 +11877,20 @@
      "p": {
       "steam": 44.99
      }
+    },
+    {
+     "d": "2026-12-11",
+     "p": {
+      "steam": 40.49
+     }
     }
    ],
    "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
    "stores": {
     "steam": {
-     "price": 44.99,
+     "price": 40.49,
      "regular": 44.99,
-     "cut": 0,
+     "cut": 10,
      "url": "https://store.steampowered.com/app/4348910/"
     }
    },
@@ -14549,14 +14567,20 @@
      "p": {
       "steam": 89.0
      }
+    },
+    {
+     "d": "2026-12-11",
+     "p": {
+      "steam": 22.25
+     }
     }
    ],
    "name": "Tchia",
    "stores": {
     "steam": {
-     "price": 89.0,
+     "price": 22.25,
      "regular": 89.0,
-     "cut": 0,
+     "cut": 75,
      "url": "https://store.steampowered.com/app/1496590/"
     }
    },
