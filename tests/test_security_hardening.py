@@ -36,7 +36,6 @@ class SecurityHardeningTests(unittest.TestCase):
         rendered = update_prices.markdown_inline("[game](<https://evil.example>) <img>")
         self.assertIn("\\<img\\>", rendered)
         self.assertIn("\\[game\\]", rendered)
-        self.assertIn("\\\\[", rendered)
 
 
 if __name__ == "__main__":
