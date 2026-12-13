@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,14 +68,40 @@ def load_site():
     return site
 
 
+def safe_https_url(value):
+    try:
+        parsed = urllib.parse.urlsplit(str(value))
+        return (parsed.scheme == "https" and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None
+                and parsed.port in (None, 443))
+    except (TypeError, ValueError):
+        return False
+
+
 def analytics_tag(site):
     a = site.get("analytics") or {}
-    src = a.get("src") if isinstance(a, dict) else None
-    if not src or not str(src).startswith("https://"):
+    if not isinstance(a, dict):
         return ""
-    attrs = "".join(f' {esc(k)}="{esc(str(v))}"' for k, v in (a.get("attrs") or {}).items())
-    return f'<script defer src="{esc(src)}"{attrs}></script>'
-
+    src = a.get("src")
+    try:
+        parsed = urllib.parse.urlsplit(str(src or ""))
+        source_allowed = (parsed.scheme == "https" and parsed.hostname == "static.cloudflareinsights.com"
+                          and not parsed.username and not parsed.password and parsed.port in (None, 443))
+    except ValueError:
+        return ""
+    if not source_allowed:
+        return ""
+    attrs_data = a.get("attrs") or {}
+    if not isinstance(attrs_data, dict):
+        return ""
+    attrs = []
+    for key, value in attrs_data.items():
+        if not isinstance(key, str) or not re.fullmatch(r"(?:data-[a-z0-9_.:-]+|crossorigin|integrity|referrerpolicy|type)", key):
+            continue
+        if value is None or isinstance(value, (dict, list, bool)):
+            continue
+        attrs.append(f' {key}="{esc(str(value), quote=True)}"')
+    return f'<script defer src="{esc(str(src), quote=True)}"{"".join(attrs)}></script>'
 
 def csp_meta(ld_json):
     """CSP estrita para páginas de jogo; permite apenas o JSON-LD inline por hash."""
@@ -180,7 +207,7 @@ def page_html(game, data, site, today):
     for i, (key, info) in enumerate(stores):
         flag = '<span class="best-flag">menor preço</span>' if i == 0 and len(stores) > 1 else ""
         link = (f'<a href="{esc(info["url"])}" target="_blank" rel="noopener">Ir à loja</a>'
-                if info.get("url", "").startswith(("http://", "https://")) else "")
+                if safe_https_url(info.get("url", "")) else "")
         rows += (f'<tr class="{"best" if i == 0 and len(stores) > 1 else ""}"><td>{esc(names.get(key, key))}{flag}</td>'
                  f'<td class="num">{money(info["price"])}</td>'
                  f'<td class="num">{money(info["regular"]) if info["cut"] > 0 else "–"}</td>'
@@ -202,7 +229,7 @@ def page_html(game, data, site, today):
         first = dmy(history[0]["d"]) if history else "breve"
         hist = f'<p class="note">O histórico deste jogo começa em {first}. As variações de preço aparecem aqui conforme forem acontecendo.</p>'
 
-    link_items = [(k, u) for k, u in (game.get("links") or {}).items() if str(u).startswith(("http://", "https://"))]
+    link_items = [(k, u) for k, u in (game.get("links") or {}).items() if safe_https_url(u)]
     links = ""
     if link_items:
         btns = "".join(f'<a class="linkbtn" href="{esc(u)}" target="_blank" rel="sponsored noopener">Ver na {esc(link_names.get(k, k))}</a>' for k, u in link_items)

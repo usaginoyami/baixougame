@@ -108,7 +108,12 @@ function coverSrc(g) {
   const k = keyOf(g);
   if (S.newCovers.has(k)) return S.newCovers.get(k);
   if (!g.cover) return "";
-  return /^https:/.test(g.cover) ? g.cover : RAW + g.cover;
+  if (!g.cover.startsWith("https://")) return RAW + g.cover;
+  try {
+    const url = new URL(g.cover);
+    return url.protocol === "https:" && url.hostname === "raw.githubusercontent.com" &&
+      !url.username && !url.password && (!url.port || url.port === "443") ? url.href : "";
+  } catch { return ""; }
 }
 
 function render() {

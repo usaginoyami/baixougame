@@ -232,6 +232,21 @@ def save_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def safe_https_url(value):
+    """Aceita apenas URLs HTTPS sem credenciais ou portas não padrão."""
+    try:
+        parsed = urllib.parse.urlsplit(str(value))
+        return (parsed.scheme == "https" and bool(parsed.hostname)
+                and parsed.username is None and parsed.password is None
+                and parsed.port in (None, 443))
+    except (TypeError, ValueError):
+        return False
+
+def markdown_inline(value):
+    """Escapa texto externo para que nomes não virem Markdown/HTML no resumo."""
+    special = set("\\`*_{}[]()#+.!|<>")
+    return "".join("\\" + char if char in special else char for char in str(value))
+
 def write_summary(lines):
     """Escreve no resumo da execução do GitHub Actions, se estiver rodando lá."""
     target = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -293,7 +308,7 @@ def main():
                 summary.append(f"### Jogos novos ({len(new)})")
                 for g in new:
                     print(f"  + {g['name']} ({g['appid']})")
-                    summary.append(f"- {g['name']} (`{g['appid']}`)")
+                    summary.append(f"- {markdown_inline(g['name'])} (`{g['appid']}`)")
             else:
                 print("Nenhum jogo novo encontrado nas promoções.")
 
@@ -330,7 +345,7 @@ def main():
         game = previous.get(appid, {"appid": appid, "history": []})
         game["name"] = item["name"]
 
-        links = {k: v for k, v in (item.get("links") or {}).items() if k in LINK_STORES and str(v).startswith(("http://", "https://"))}
+        links = {k: v for k, v in (item.get("links") or {}).items() if k in LINK_STORES and safe_https_url(v)}
         if links:
             game["links"] = links
         else:

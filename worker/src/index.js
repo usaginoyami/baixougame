@@ -176,6 +176,9 @@ async function verifyAccess(request, env) {
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key,
     decodeB64url(parts[2]), encoder.encode(parts[0] + "." + parts[1]));
   if (!valid) throw new Error("Assinatura do Cloudflare Access inválida.");
+  if (!isAllowedAccessEmail(claims, env)) {
+    throw new Error("A conta autenticada não está autorizada a publicar.");
+  }
   return claims;
 }
 function cleanString(value, max, field, optional = true) {
@@ -191,10 +194,31 @@ function safeHttps(value) {
     return u.protocol === "https:" && !u.username && !u.password && (!u.port || u.port === "443");
   } catch { return false; }
 }
+function isAllowedAccessEmail(claims, env) {
+  const email = typeof claims?.email === "string" ? claims.email.trim().toLowerCase() : "";
+  const allowed = String(env.ACCESS_ALLOWED_EMAILS || "")
+    .split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+  return Boolean(email && allowed.length && allowed.includes(email));
+}
 function validRepo(repo) {
-  return /^ext\/[a-z0-9][a-z0-9-]{0,55}$/.test(repo) ||
-    /^gl:[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+){1,7}$/.test(repo) ||
-    /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo);
+  if (typeof repo !== "string" || repo.length > 180) return false;
+  if (repo.startsWith("ext/")) return /^ext\/[a-z0-9][a-z0-9-]{0,55}$/.test(repo);
+  const value = repo.startsWith("gl:") ? repo.slice(3) : repo;
+  const segments = value.split("/");
+  const expectedSegments = repo.startsWith("gl:")
+    ? segments.length >= 2 && segments.length <= 8
+    : segments.length === 2;
+  return expectedSegments && segments.every(segment =>
+    segment.length > 0 && segment.length <= 100 &&
+    segment !== "." && segment !== ".." &&
+    /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(segment)
+  );
+}
+function safeCoverUrl(value) {
+  try {
+    const url = new URL(value);
+    return safeHttps(value) && url.hostname === "raw.githubusercontent.com";
+  } catch { return false; }
 }
 function coverPath(repo) {
   return "covers/" + repo.toLowerCase().replace(/[^a-z0-9._-]/g, "_").slice(0, 70) + ".jpg";
@@ -238,8 +262,8 @@ function validateCatalog(input) {
       const value = cleanString(raw[field], max, field);
       if (field === "link" && value && !safeHttps(value)) throw new Error("Links de jogos devem usar HTTPS sem credenciais.");
       if (field === "homepage" && value && !safeHttps(value)) throw new Error("Homepage deve usar HTTPS.");
-      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(value)) && !safeHttps(value)) {
-        throw new Error("Caminho ou URL de capa inválido.");
+      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(value)) && !safeCoverUrl(value)) {
+        throw new Error("Caminho ou URL de capa inválido. URLs externas de capa devem usar raw.githubusercontent.com.");
       }
       if (value) game[field] = value;
     }
@@ -467,4 +491,4 @@ export default {
   }
 };
 
-export { readLimitedBody };
+export { readLimitedBody, validRepo, isAllowedAccessEmail, safeCoverUrl };

@@ -1,7 +1,7 @@
 name = "baixougame-publisher"
 main = "src/index.js"
 compatibility_date = "2026-12-06"
-workers_dev = true
+workers_dev = false
 
 [vars]
 GITHUB_APP_ID = "6080022"
@@ -11,4 +11,4 @@ TARGET_REPOSITORY = "usaginoyami/UsagiGameLauncher"
 ALLOWED_ORIGIN = "https://baixougame.com.br"
 
 [secrets]
-required = ["ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "GITHUB_PRIVATE_KEY"]
+required = ["ACCESS_TEAM_DOMAIN", "ACCESS_AUD", "ACCESS_ALLOWED_EMAILS", "GITHUB_PRIVATE_KEY"]
