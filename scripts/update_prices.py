@@ -244,8 +244,8 @@ def safe_https_url(value):
 
 def markdown_inline(value):
     """Escapa texto externo para que nomes não virem Markdown/HTML no resumo."""
-    special = set("\\\\`*_{}[]()#+.!|<>")
-    return "".join("\\\\" + char if char in special else char for char in str(value))
+    special = set("\\`*_{}[]()#+.!|<>")
+    return "".join("\\" + char if char in special else char for char in str(value))
 
 def write_summary(lines):
     """Escreve no resumo da execução do GitHub Actions, se estiver rodando lá."""
