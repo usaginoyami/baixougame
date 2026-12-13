@@ -12,6 +12,13 @@
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const plural = n => n + (n === 1 ? ' jogo' : ' jogos');
   const httpsOnly = u => (/^https:\/\//i.test(u || '') ? u : '');
+  const httpsOnly = u => {
+    try {
+      const url = new URL(u);
+      return url.protocol === 'https:' && url.hostname === 'raw.githubusercontent.com' &&
+        !url.username && !url.password && (!url.port || url.port === '443') ? url.href : '';
+    } catch { return ''; }
+  };
   const ts = s => { const t = Date.parse(s || ''); return isNaN(t) ? 0 : t; };
   const gh = g => /^[\w.-]+\/[\w.-]+$/.test(g.repo || '');
 
