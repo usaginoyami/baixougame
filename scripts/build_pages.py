@@ -85,10 +85,11 @@ def analytics_tag(site):
     src = a.get("src")
     try:
         parsed = urllib.parse.urlsplit(str(src or ""))
+        source_allowed = (parsed.scheme == "https" and parsed.hostname == "static.cloudflareinsights.com"
+                          and not parsed.username and not parsed.password and parsed.port in (None, 443))
     except ValueError:
         return ""
-    if (parsed.scheme != "https" or parsed.hostname != "static.cloudflareinsights.com"
-            or parsed.username or parsed.password or parsed.port not in (None, 443)):
+    if not source_allowed:
         return ""
     attrs_data = a.get("attrs") or {}
     if not isinstance(attrs_data, dict):
