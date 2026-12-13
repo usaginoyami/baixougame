@@ -24,6 +24,6 @@ jobs:
       - name: Validar sintaxe do Cloudflare Worker (ES modules)
         run: node --input-type=module --check < worker/src/index.js
       - name: Testar limite de corpo do Worker
-        run: node --test worker/tests/body-limit.test.mjs
+        run: node --test worker/tests/*.test.mjs
       - name: Executar testes Python
         run: python -m unittest discover -s tests -v
