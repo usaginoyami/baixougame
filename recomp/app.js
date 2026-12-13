@@ -11,7 +11,6 @@
   }
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const plural = n => n + (n === 1 ? ' jogo' : ' jogos');
-  const httpsOnly = u => (/^https:\/\//i.test(u || '') ? u : '');
   const httpsOnly = u => {
     try {
       const url = new URL(u);
