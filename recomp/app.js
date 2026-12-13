@@ -14,9 +14,15 @@
   const httpsOnly = u => {
     try {
       const url = new URL(u);
-      return url.protocol === 'https:' && url.hostname === 'raw.githubusercontent.com' &&
-        !url.username && !url.password && (!url.port || url.port === '443') ? url.href : '';
+      return url.protocol === 'https:' && !url.username && !url.password &&
+        (!url.port || url.port === '443') ? url.href : '';
     } catch { return ''; }
+  };
+  const rawCoverOnly = u => {
+    const safe = httpsOnly(u);
+    if (!safe) return '';
+    try { return new URL(safe).hostname === 'raw.githubusercontent.com' ? safe : ''; }
+    catch { return ''; }
   };
   const ts = s => { const t = Date.parse(s || ''); return isNaN(t) ? 0 : t; };
   const gh = g => /^[\w.-]+\/[\w.-]+$/.test(g.repo || '');
@@ -32,7 +38,7 @@
   }
   function coverUrl(g) {
     if (!g.cover) return '';
-    return /^covers\/[\w.-]+$/.test(g.cover) ? CFG.base + g.cover : httpsOnly(g.cover);
+    return /^covers\/[\w.-]+$/.test(g.cover) ? CFG.base + g.cover : rawCoverOnly(g.cover);
   }
   function repoLabel(g) { return /^gl:/.test(g.repo) ? g.repo.slice(3) : (gh(g) ? g.repo : ''); }
 
