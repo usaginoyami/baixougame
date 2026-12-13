@@ -176,6 +176,9 @@ async function verifyAccess(request, env) {
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key,
     decodeB64url(parts[2]), encoder.encode(parts[0] + "." + parts[1]));
   if (!valid) throw new Error("Assinatura do Cloudflare Access inválida.");
+  if (!isAllowedAccessEmail(claims, env)) {
+    throw new Error("A conta autenticada não está autorizada a publicar.");
+  }
   return claims;
 }
 function cleanString(value, max, field, optional = true) {
@@ -238,8 +241,8 @@ function validateCatalog(input) {
       const value = cleanString(raw[field], max, field);
       if (field === "link" && value && !safeHttps(value)) throw new Error("Links de jogos devem usar HTTPS sem credenciais.");
       if (field === "homepage" && value && !safeHttps(value)) throw new Error("Homepage deve usar HTTPS.");
-      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(value)) && !safeHttps(value)) {
-        throw new Error("Caminho ou URL de capa inválido.");
+      if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp)$/i.test(value)) && !safeCoverUrl(value)) {
+        throw new Error("Caminho ou URL de capa inválido. URLs externas de capa devem usar raw.githubusercontent.com.");
       }
       if (value) game[field] = value;
     }
@@ -467,4 +470,4 @@ export default {
   }
 };
 
-export { readLimitedBody };
+export { readLimitedBody, validRepo, isAllowedAccessEmail, safeCoverUrl };
