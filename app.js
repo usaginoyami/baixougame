@@ -5,6 +5,13 @@ const dmy = s => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
 const dm = s => { const [, m, d] = s.split('-'); return `${d}/${m}`; };
 const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password &&
+      (!url.port || url.port === '443') ? url.href : '';
+  } catch { return ''; }
+}
 
 const NS = 'http://www.w3.org/2000/svg';
 function build(make, attrs, kids) {
@@ -213,8 +220,8 @@ function renderDetail(game) {
           h('td', { class: 'num' }, money(info.price)),
           h('td', { class: 'num' }, info.cut > 0 ? money(info.regular) : '–'),
           h('td', { class: 'num' }, info.cut > 0 ? `−${info.cut}%` : '–'),
-          h('td', {}, info.url && info.url !== '#'
-            ? h('a', { href: info.url, target: '_blank', rel: 'noopener' }, 'Ir à loja')
+          h('td', {}, safeHttpsUrl(info.url)
+            ? h('a', { href: safeHttpsUrl(info.url), target: '_blank', rel: 'noopener noreferrer' }, 'Ir à loja')
             : null)))
       ))) : h('p', { class: 'note' }, 'Este jogo não tem preço em reais nas lojas acompanhadas.');
 
@@ -232,7 +239,7 @@ function renderDetail(game) {
   }
 
   const linkStoreName = key => (state.data.link_stores && state.data.link_stores[key]) || key;
-  const linkEntries = Object.entries(game.links || {}).filter(([, url]) => /^https?:\/\//i.test(url));
+  const linkEntries = Object.entries(game.links || {}).map(([key, url]) => [key, safeHttpsUrl(url)]).filter(([, url]) => url);
   const linksBlock = linkEntries.length ? h('div', {},
     h('h3', {}, 'Ver também em'),
     h('div', { class: 'links' }, ...linkEntries.map(([key, url]) =>
