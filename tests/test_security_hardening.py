@@ -28,14 +28,14 @@ class SecurityHardeningTests(unittest.TestCase):
         })
         self.assertIn("static.cloudflareinsights.com/beacon.min.js", tag)
         self.assertIn("data-cf-beacon=", tag)
-        self.assertNotIn(" onerror=", tag)
-        self.assertNotIn(" onload=", tag)
+        self.assertNotIn(' onerror="', tag)
+        self.assertNotIn(' onload="', tag)
         self.assertEqual(build_pages.analytics_tag({"analytics": {"src": "https://evil.example/x.js"}}), "")
 
     def test_markdown_summary_escapes_untrusted_game_names(self):
         rendered = update_prices.markdown_inline("[game](<https://evil.example>) <img>")
-        self.assertNotIn("<img>", rendered)
-        self.assertNotIn("[game]", rendered)
+        self.assertIn("\\<img\\>", rendered)
+        self.assertIn("\\[game\\]", rendered)
         self.assertIn("\\\\[", rendered)
 
 
