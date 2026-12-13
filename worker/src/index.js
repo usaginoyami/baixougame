@@ -194,10 +194,31 @@ function safeHttps(value) {
     return u.protocol === "https:" && !u.username && !u.password && (!u.port || u.port === "443");
   } catch { return false; }
 }
+function isAllowedAccessEmail(claims, env) {
+  const email = typeof claims?.email === "string" ? claims.email.trim().toLowerCase() : "";
+  const allowed = String(env.ACCESS_ALLOWED_EMAILS || "")
+    .split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+  return Boolean(email && allowed.length && allowed.includes(email));
+}
 function validRepo(repo) {
-  return /^ext\/[a-z0-9][a-z0-9-]{0,55}$/.test(repo) ||
-    /^gl:[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+){1,7}$/.test(repo) ||
-    /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo);
+  if (typeof repo !== "string" || repo.length > 180) return false;
+  if (repo.startsWith("ext/")) return /^ext\/[a-z0-9][a-z0-9-]{0,55}$/.test(repo);
+  const value = repo.startsWith("gl:") ? repo.slice(3) : repo;
+  const segments = value.split("/");
+  const expectedSegments = repo.startsWith("gl:")
+    ? segments.length >= 2 && segments.length <= 8
+    : segments.length === 2;
+  return expectedSegments && segments.every(segment =>
+    segment.length > 0 && segment.length <= 100 &&
+    segment !== "." && segment !== ".." &&
+    /^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(segment)
+  );
+}
+function safeCoverUrl(value) {
+  try {
+    const url = new URL(value);
+    return safeHttps(value) && url.hostname === "raw.githubusercontent.com";
+  } catch { return false; }
 }
 function coverPath(repo) {
   return "covers/" + repo.toLowerCase().replace(/[^a-z0-9._-]/g, "_").slice(0, 70) + ".jpg";
