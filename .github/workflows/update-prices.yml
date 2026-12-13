@@ -6,9 +6,7 @@ on:
   workflow_dispatch:        # permite rodar na mão pela aba Actions
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
 # Fila única com o workflow "Adicionar jogo", para não mexerem nos dados ao mesmo tempo.
 concurrency:
@@ -18,6 +16,10 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
