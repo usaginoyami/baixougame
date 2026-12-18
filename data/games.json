@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:17:41+00:00",
+ "updated": "2026-12-18T15:30:17+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -389,6 +389,14 @@
    "slug": "ace-combat-8-wings-of-theve"
   },
   {
+   "appid": 4929280,
+   "history": [],
+   "name": "Act Normal",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4929280/5a38c46e5de8414198f73b86836e8bf4b179b137/header.jpg",
+   "slug": "act-normal"
+  },
+  {
    "appid": 2887580,
    "history": [
     {
@@ -487,6 +495,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg",
    "slug": "age-of-empires-ii-definitive-edition"
+  },
+  {
+   "appid": 2932450,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 62.99
+     }
+    }
+   ],
+   "name": "Airsoft Online",
+   "stores": {
+    "steam": {
+     "price": 62.99,
+     "regular": 69.99,
+     "cut": 10,
+     "url": "https://store.steampowered.com/app/2932450/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2932450/5e7e44cef7ab29bb3186a2a2628f8cae387c8d55/header.jpg",
+   "slug": "airsoft-online"
   },
   {
    "appid": 19680,
@@ -1051,6 +1081,14 @@
    "slug": "armored-core-prisoners-vigil"
   },
   {
+   "appid": 1888160,
+   "history": [],
+   "name": "ARMORED CORE™ VI FIRES OF RUBICON™",
+   "stores": {},
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888160/header.jpg",
+   "slug": "armored-coretm-vi-fires-of-rubicontm"
+  },
+  {
    "appid": 3751950,
    "history": [
     {
@@ -1089,6 +1127,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751950/9b046115b1663a4be2b252712328e4f6c162da68/header.jpg",
    "slug": "assassins-creed-black-flag-resynced"
+  },
+  {
+   "appid": 3035570,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 62.99
+     }
+    }
+   ],
+   "name": "Assassin's Creed Mirage",
+   "stores": {
+    "steam": {
+     "price": 62.99,
+     "regular": 209.99,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/3035570/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/header.jpg",
+   "slug": "assassins-creed-mirage"
   },
   {
    "appid": 354380,
@@ -1845,6 +1905,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001760/d068139fe039e26a6a9d9f57ac5d89785b984d33/header.jpg",
    "slug": "beast-of-reincarnation"
+  },
+  {
+   "appid": 3045200,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 29.99
+     }
+    }
+   ],
+   "name": "Beatblock",
+   "stores": {
+    "steam": {
+     "price": 29.99,
+     "regular": 39.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/3045200/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3045200/9b009d43cca0f95cbbcdb77619fa2d47f9a2cee6/header.jpg",
+   "slug": "beatblock"
   },
   {
    "appid": 3352490,
@@ -5797,6 +5879,28 @@
    "slug": "exodus"
   },
   {
+   "appid": 4065740,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 25.49
+     }
+    }
+   ],
+   "name": "Express Rider Simulator",
+   "stores": {
+    "steam": {
+     "price": 25.49,
+     "regular": 33.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/4065740/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4065740/457e27523f8cef9801ec98b8bfb966c19b32007a/header.jpg",
+   "slug": "express-rider-simulator"
+  },
+  {
    "appid": 4039200,
    "history": [],
    "name": "Exterminauts",
@@ -8168,14 +8272,20 @@
      "p": {
       "steam": 249.99
      }
+    },
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 24.99
+     }
     }
    ],
    "name": "Hogwarts Legacy",
    "stores": {
     "steam": {
-     "price": 249.99,
+     "price": 24.99,
      "regular": 249.99,
-     "cut": 0,
+     "cut": 90,
      "url": "https://store.steampowered.com/app/990080/"
     }
    },
@@ -15240,6 +15350,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1338770/header.jpg",
    "slug": "sniper-ghost-warrior-contracts-2"
+  },
+  {
+   "appid": 1805110,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 59.99
+     }
+    }
+   ],
+   "name": "Solarpunk™",
+   "stores": {
+    "steam": {
+     "price": 59.99,
+     "regular": 59.99,
+     "cut": 0,
+     "url": "https://store.steampowered.com/app/1805110/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1805110/9512e707770080499c95c50976ff1b6f712a95ba/header.jpg",
+   "slug": "solarpunktm"
   },
   {
    "appid": 2975950,
