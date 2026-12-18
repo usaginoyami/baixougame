@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:30:17+00:00",
+ "updated": "2026-12-18T15:50:10+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -303,6 +303,28 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/278360/header.jpg"
   },
   {
+   "appid": 1222700,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 8.9
+     }
+    }
+   ],
+   "name": "A Way Out",
+   "stores": {
+    "steam": {
+     "price": 8.9,
+     "regular": 89.0,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/1222700/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222700/header.jpg",
+   "slug": "a-way-out"
+  },
+  {
    "appid": 2695430,
    "history": [
     {
@@ -495,6 +517,50 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg",
    "slug": "age-of-empires-ii-definitive-edition"
+  },
+  {
+   "appid": 1466860,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 34.99
+     }
+    }
+   ],
+   "name": "Age of Empires IV: Anniversary Edition",
+   "stores": {
+    "steam": {
+     "price": 34.99,
+     "regular": 99.99,
+     "cut": 65,
+     "url": "https://store.steampowered.com/app/1466860/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/header.jpg",
+   "slug": "age-of-empires-iv-anniversary-edition"
+  },
+  {
+   "appid": 1934680,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 49.99
+     }
+    }
+   ],
+   "name": "Age of Mythology: Retold",
+   "stores": {
+    "steam": {
+     "price": 49.99,
+     "regular": 99.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1934680/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934680/header.jpg",
+   "slug": "age-of-mythology-retold"
   },
   {
    "appid": 2932450,
@@ -831,6 +897,28 @@
    "slug": "an-eggstremely-hard-game"
   },
   {
+   "appid": 813230,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 52.49
+     }
+    }
+   ],
+   "name": "ANIMAL WELL",
+   "stores": {
+    "steam": {
+     "price": 52.49,
+     "regular": 74.99,
+     "cut": 30,
+     "url": "https://store.steampowered.com/app/813230/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813230/header.jpg",
+   "slug": "animal-well"
+  },
+  {
    "appid": 3274580,
    "history": [
     {
@@ -1151,6 +1239,28 @@
    "slug": "assassins-creed-mirage"
   },
   {
+   "appid": 3159330,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 139.99
+     }
+    }
+   ],
+   "name": "Assassin’s Creed Shadows",
+   "stores": {
+    "steam": {
+     "price": 139.99,
+     "regular": 349.99,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/3159330/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/header.jpg",
+   "slug": "assassins-creed-shadows"
+  },
+  {
    "appid": 354380,
    "history": [
     {
@@ -1375,6 +1485,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3123410/header.jpg",
    "slug": "atelier-yumia-the-alchemist-of-memories-the-envisioned-land"
+  },
+  {
+   "appid": 801800,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 26.99
+     }
+    }
+   ],
+   "name": "Atomfall",
+   "stores": {
+    "steam": {
+     "price": 26.99,
+     "regular": 134.99,
+     "cut": 80,
+     "url": "https://store.steampowered.com/app/801800/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/801800/header.jpg",
+   "slug": "atomfall"
   },
   {
    "appid": 668580,
@@ -1625,6 +1757,28 @@
    },
    "slug": "baldurs-gate-3",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg"
+  },
+  {
+   "appid": 2062430,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 23.49
+     }
+    }
+   ],
+   "name": "BALL x PIT",
+   "stores": {
+    "steam": {
+     "price": 23.49,
+     "regular": 46.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/2062430/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2062430/a157aa8de4bd9070194ddffb27c31636355dca05/header.jpg",
+   "slug": "ball-x-pit"
   },
   {
    "appid": 1238820,
@@ -2035,6 +2189,28 @@
    "slug": "black-myth-wukong"
   },
   {
+   "appid": 2114740,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 27.25
+     }
+    }
+   ],
+   "name": "Blasphemous 2",
+   "stores": {
+    "steam": {
+     "price": 27.25,
+     "regular": 109.0,
+     "cut": 75,
+     "url": "https://store.steampowered.com/app/2114740/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2114740/f159b10bb670fabbe0a4a1837b16547f9f9f6a78/header.jpg",
+   "slug": "blasphemous-2"
+  },
+  {
    "appid": 1209970,
    "history": [
     {
@@ -2055,6 +2231,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1209970/2a78b2ad9dbc443e4d8df15e49be792e64a01287/header.jpg",
    "slug": "blind-descent"
+  },
+  {
+   "appid": 1569580,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 44.49
+     }
+    }
+   ],
+   "name": "Blue Prince",
+   "stores": {
+    "steam": {
+     "price": 44.49,
+     "regular": 88.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1569580/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1569580/879ac248a3b548a6bbc32771b950756378e7e922/header.jpg",
+   "slug": "blue-prince"
   },
   {
    "appid": 2406770,
@@ -3165,6 +3363,13 @@
    "slug": "clive-barkers-hellraiser-revival"
   },
   {
+   "appid": 2439280,
+   "history": [],
+   "name": "Clockwork Revolution",
+   "stores": {},
+   "slug": "clockwork-revolution"
+  },
+  {
    "appid": 597170,
    "history": [
     {
@@ -3197,6 +3402,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/597170/header.jpg",
    "slug": "clone-drone-in-the-danger-zone"
+  },
+  {
+   "appid": 3314790,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 19.79
+     }
+    }
+   ],
+   "name": "CloverPit",
+   "stores": {
+    "steam": {
+     "price": 19.79,
+     "regular": 32.99,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/3314790/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3314790/8ba81356b84aa937573fa29fdd708dbd96b01537/header.jpg",
+   "slug": "cloverpit"
   },
   {
    "appid": 3061930,
@@ -3267,6 +3494,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3204330/ba8e20addca1be635f30f545236b1144b33d1a7d/header_alt_assets_3.jpg",
    "slug": "condado-da-fortuna"
+  },
+  {
+   "appid": 2881650,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 14.87
+     }
+    }
+   ],
+   "name": "Content Warning",
+   "stores": {
+    "steam": {
+     "price": 14.87,
+     "regular": 23.99,
+     "cut": 38,
+     "url": "https://store.steampowered.com/app/2881650/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2881650/header.jpg",
+   "slug": "content-warning"
   },
   {
    "appid": 224460,
@@ -3341,6 +3590,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3669870/1e0c76e4253d347bb1304c3f213570251d924edf/header.jpg",
    "slug": "control-resonant"
+  },
+  {
+   "appid": 870780,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 9.99
+     }
+    }
+   ],
+   "name": "CONTROL Ultimate Edition",
+   "stores": {
+    "steam": {
+     "price": 9.99,
+     "regular": 99.99,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/870780/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/ec621653454cdad232187af4eb79f23c05aceca5/header.jpg",
+   "slug": "control-ultimate-edition"
   },
   {
    "appid": 1368140,
@@ -3621,6 +3892,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1658920/header.jpg",
    "slug": "crown-wars-the-black-prince"
+  },
+  {
+   "appid": 1158310,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 56.69
+     }
+    }
+   ],
+   "name": "Crusader Kings III",
+   "stores": {
+    "steam": {
+     "price": 56.69,
+     "regular": 188.99,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/1158310/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/8a7e814d13f8e73c0d40471f585ece908f9be282/header.jpg",
+   "slug": "crusader-kings-iii"
   },
   {
    "appid": 981750,
@@ -3973,6 +4266,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2989180/header.jpg",
    "slug": "darwins-paradox"
+  },
+  {
+   "appid": 1868140,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 29.99
+     }
+    }
+   ],
+   "name": "DAVE THE DIVER",
+   "stores": {
+    "steam": {
+     "price": 29.99,
+     "regular": 59.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1868140/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/81bdb3bce15d27ca1b4554a642d91096e89be229/header.jpg",
+   "slug": "dave-the-diver"
   },
   {
    "appid": 5322830,
@@ -4453,6 +4768,28 @@
    "slug": "deep-dish-dungeon"
   },
   {
+   "appid": 548430,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 22.19
+     }
+    }
+   ],
+   "name": "Deep Rock Galactic",
+   "stores": {
+    "steam": {
+     "price": 22.19,
+     "regular": 73.99,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/548430/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/9de0aefcb4b03e71147d8b0b8c0085944fa4a27c/header_alt_assets_29.jpg",
+   "slug": "deep-rock-galactic"
+  },
+  {
    "appid": 1222140,
    "history": [
     {
@@ -4601,6 +4938,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3687090/af03fa8cadd860459554ac85a2e47c47190c9f90/header.jpg",
    "slug": "dice-hoarder"
+  },
+  {
+   "appid": 1984270,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 159.95
+     }
+    }
+   ],
+   "name": "Digimon Story Time Stranger",
+   "stores": {
+    "steam": {
+     "price": 159.95,
+     "regular": 319.9,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1984270/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1984270/723bccb3bf302c7c065201b578fbc7030b4e3c41/header.jpg",
+   "slug": "digimon-story-time-stranger"
   },
   {
    "appid": 5275590,
@@ -5087,6 +5446,27 @@
    "slug": "dragon-quest-monsters-the-withered-world"
   },
   {
+   "appid": 2499860,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 162.43
+     }
+    }
+   ],
+   "name": "DRAGON QUEST VII Reimagined",
+   "stores": {
+    "steam": {
+     "price": 162.43,
+     "regular": 249.9,
+     "cut": 35,
+     "url": "https://store.steampowered.com/app/2499860/"
+    }
+   },
+   "slug": "dragon-quest-vii-reimagined"
+  },
+  {
    "appid": 2054970,
    "history": [
     {
@@ -5471,6 +5851,28 @@
    "slug": "dynasty-warriors-origins"
   },
   {
+   "appid": 1366540,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 39.49
+     }
+    }
+   ],
+   "name": "Dyson Sphere Program",
+   "stores": {
+    "steam": {
+     "price": 39.49,
+     "regular": 49.37,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/1366540/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1366540/2521472f3f71b6f179515fdcfa33d27c212ba3ce/header.jpg",
+   "slug": "dyson-sphere-program"
+  },
+  {
    "appid": 4080220,
    "history": [
     {
@@ -5701,6 +6103,28 @@
    "slug": "enshrouded"
   },
   {
+   "appid": 3167020,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 51.8
+     }
+    }
+   ],
+   "name": "Escape from Duckov 逃离鸭科夫",
+   "stores": {
+    "steam": {
+     "price": 51.8,
+     "regular": 69.07,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/3167020/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3167020/header.jpg",
+   "slug": "escape-from-duckov"
+  },
+  {
    "appid": 2087540,
    "history": [
     {
@@ -5871,6 +6295,27 @@
    "slug": "euro-truck-simulator-2"
   },
   {
+   "appid": 3450310,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 184.79
+     }
+    }
+   ],
+   "name": "Europa Universalis V",
+   "stores": {
+    "steam": {
+     "price": 184.79,
+     "regular": 230.99,
+     "cut": 20,
+     "url": "https://store.steampowered.com/app/3450310/"
+    }
+   },
+   "slug": "europa-universalis-v"
+  },
+  {
    "appid": 3230960,
    "history": [],
    "name": "EXODUS",
@@ -5941,6 +6386,13 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3059520/76dc8ac45f1bd6dec26e04434ca1c8814e7bb330/header.jpg",
    "slug": "f1-25"
+  },
+  {
+   "appid": 2769570,
+   "history": [],
+   "name": "Fable",
+   "stores": {},
+   "slug": "fable"
   },
   {
    "appid": 427520,
@@ -6945,6 +7397,13 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/abcd2bf3c275092d637d7dd98e0061dbdd2fd2da/header.jpg"
   },
   {
+   "appid": 1601580,
+   "history": [],
+   "name": "Frostpunk 2",
+   "stores": {},
+   "slug": "frostpunk-2"
+  },
+  {
    "appid": 3010850,
    "history": [
     {
@@ -6983,6 +7442,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3010850/1abb0c5ef76c14f463dd6e3964adb64f984237d2/header.jpg",
    "slug": "gears-of-war-e-day"
+  },
+  {
+   "appid": 2523720,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 49.75
+     }
+    }
+   ],
+   "name": "Gears of War: Reloaded",
+   "stores": {
+    "steam": {
+     "price": 49.75,
+     "regular": 199.0,
+     "cut": 75,
+     "url": "https://store.steampowered.com/app/2523720/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2523720/2ba5d8203b18c38fb2d10b14e92a285a850f08ab/header.jpg",
+   "slug": "gears-of-war-reloaded"
   },
   {
    "appid": 940230,
@@ -7577,6 +8058,28 @@
    "slug": "grand-theft-auto-vice-city-the-definitive-edition"
   },
   {
+   "appid": 815370,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 4.74
+     }
+    }
+   ],
+   "name": "Green Hell",
+   "stores": {
+    "steam": {
+     "price": 4.74,
+     "regular": 47.49,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/815370/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/815370/header.jpg",
+   "slug": "green-hell"
+  },
+  {
    "appid": 1307710,
    "history": [
     {
@@ -7757,6 +8260,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5306540/64674a7e52a9ea471b11731fb65425370550c032/header.jpg",
    "slug": "groundwork-simulator"
+  },
+  {
+   "appid": 1384160,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 86.99
+     }
+    }
+   ],
+   "name": "GUILTY GEAR -STRIVE-",
+   "stores": {
+    "steam": {
+     "price": 86.99,
+     "regular": 173.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1384160/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1384160/23a7b8f8c96b47ab7ef5f22f33b572a63aaf9fab/header.jpg",
+   "slug": "guilty-gear-strive"
   },
   {
    "appid": 3734220,
@@ -7959,6 +8484,28 @@
    "slug": "halo-campaign-evolved"
   },
   {
+   "appid": 976730,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 49.75
+     }
+    }
+   ],
+   "name": "Halo: The Master Chief Collection",
+   "stores": {
+    "steam": {
+     "price": 49.75,
+     "regular": 199.0,
+     "cut": 75,
+     "url": "https://store.steampowered.com/app/976730/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/976730/header.jpg",
+   "slug": "halo-the-master-chief-collection"
+  },
+  {
    "appid": 4661070,
    "history": [
     {
@@ -7993,6 +8540,28 @@
    "slug": "hands-over"
   },
   {
+   "appid": 394360,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 56.69
+     }
+    }
+   ],
+   "name": "Hearts of Iron IV",
+   "stores": {
+    "steam": {
+     "price": 56.69,
+     "regular": 188.99,
+     "cut": 70,
+     "url": "https://store.steampowered.com/app/394360/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/67bbd0057627fc2244793bcdd09260c2539499cf/header.jpg",
+   "slug": "hearts-of-iron-iv"
+  },
+  {
    "appid": 3161310,
    "history": [
     {
@@ -8013,6 +8582,27 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3161310/868b1938e4540924707c8db978d494322757e28d/header.jpg",
    "slug": "hela-of-mice-magic"
+  },
+  {
+   "appid": 1620730,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 35.99
+     }
+    }
+   ],
+   "name": "Hell is Us",
+   "stores": {
+    "steam": {
+     "price": 35.99,
+     "regular": 179.99,
+     "cut": 80,
+     "url": "https://store.steampowered.com/app/1620730/"
+    }
+   },
+   "slug": "hell-is-us"
   },
   {
    "appid": 686810,
@@ -8137,6 +8727,27 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2495100/33b3efa148506359eb8d6e973f59a38cb95cc794/header.jpg",
    "slug": "hello-kitty-island-adventure"
+  },
+  {
+   "appid": 2069250,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 93.74
+     }
+    }
+   ],
+   "name": "High On Life 2",
+   "stores": {
+    "steam": {
+     "price": 93.74,
+     "regular": 124.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/2069250/"
+    }
+   },
+   "slug": "high-on-life-2"
   },
   {
    "appid": 4303940,
@@ -8553,6 +9164,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1752080/header.jpg",
    "slug": "hunger"
+  },
+  {
+   "appid": 594650,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 35.19
+     }
+    }
+   ],
+   "name": "Hunt: Showdown 1896",
+   "stores": {
+    "steam": {
+     "price": 35.19,
+     "regular": 87.99,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/594650/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594650/1e6f264ef2f81aa8c323cb9deba1cc4764a52488/header_alt_assets_30.jpg",
+   "slug": "hunt-showdown-1896"
   },
   {
    "appid": 2482760,
@@ -9159,6 +9792,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1415140/header.jpg",
    "slug": "kandidatos-kart"
+  },
+  {
+   "appid": 233860,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 23.19
+     }
+    }
+   ],
+   "name": "Kenshi",
+   "stores": {
+    "steam": {
+     "price": 23.19,
+     "regular": 57.99,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/233860/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233860/fa72ac8a032fd876780cd5b554e4c03b4976ef74/header.jpg",
+   "slug": "kenshi"
   },
   {
    "appid": 1250,
@@ -9787,6 +10442,28 @@
    "slug": "like-a-dragon-infinite-wealth"
   },
   {
+   "appid": 3061810,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 49.98
+     }
+    }
+   ],
+   "name": "Like a Dragon: Pirate Yakuza in Hawaii",
+   "stores": {
+    "steam": {
+     "price": 49.98,
+     "regular": 249.9,
+     "cut": 80,
+     "url": "https://store.steampowered.com/app/3061810/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3061810/header.jpg",
+   "slug": "like-a-dragon-pirate-yakuza-in-hawaii"
+  },
+  {
    "appid": 335670,
    "history": [
     {
@@ -9865,6 +10542,13 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/424840/facf9a7a675c6d7f210d96d6b111caffe0386cd5/header.jpg",
    "slug": "little-nightmares"
+  },
+  {
+   "appid": 1392860,
+   "history": [],
+   "name": "Little Nightmares III",
+   "stores": {},
+   "slug": "little-nightmares-iii"
   },
   {
    "appid": 710470,
@@ -10169,6 +10853,70 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/12130/header.jpg",
    "slug": "manhunt"
+  },
+  {
+   "appid": 1363080,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 51.99
+     }
+    }
+   ],
+   "name": "Manor Lords",
+   "stores": {
+    "steam": {
+     "price": 51.99,
+     "regular": 79.99,
+     "cut": 35,
+     "url": "https://store.steampowered.com/app/1363080/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1363080/header.jpg",
+   "slug": "manor-lords"
+  },
+  {
+   "appid": 3065800,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 82.45
+     }
+    }
+   ],
+   "name": "Marathon",
+   "stores": {
+    "steam": {
+     "price": 82.45,
+     "regular": 164.9,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/3065800/"
+    }
+   },
+   "slug": "marathon"
+  },
+  {
+   "appid": 2753970,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 63.42
+     }
+    }
+   ],
+   "name": "MARVEL Cosmic Invasion",
+   "stores": {
+    "steam": {
+     "price": 63.42,
+     "regular": 105.7,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/2753970/"
+    }
+   },
+   "slug": "marvel-cosmic-invasion"
   },
   {
    "appid": 3787240,
@@ -10477,6 +11225,28 @@
    "stores": {},
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4704690/163e2a742e5fb8e1f5d1e3a890da98f04ab809d4/header.jpg",
    "slug": "meccha-chameleon"
+  },
+  {
+   "appid": 3405340,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 18.14
+     }
+    }
+   ],
+   "name": "Megabonk",
+   "stores": {
+    "steam": {
+     "price": 18.14,
+     "regular": 32.99,
+     "cut": 45,
+     "url": "https://store.steampowered.com/app/3405340/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405340/d06cb39a82a703e42541085fc61b42d80904b3f8/header.jpg",
+   "slug": "megabonk"
   },
   {
    "appid": 2492670,
@@ -11053,6 +11823,27 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4194840/05ca91596e77d9db9325b8371ab0f776ee83c408/header.jpg",
    "slug": "mombo-combo-legacy"
+  },
+  {
+   "appid": 2852190,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 164.45
+     }
+    }
+   ],
+   "name": "Monster Hunter Stories 3: Twisted Reflection",
+   "stores": {
+    "steam": {
+     "price": 164.45,
+     "regular": 299.0,
+     "cut": 45,
+     "url": "https://store.steampowered.com/app/2852190/"
+    }
+   },
+   "slug": "monster-hunter-stories-3-twisted-reflection"
   },
   {
    "appid": 2246340,
@@ -11821,6 +12612,28 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/481510/header.jpg"
   },
   {
+   "appid": 1809540,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 44.49
+     }
+    }
+   ],
+   "name": "Nine Sols",
+   "stores": {
+    "steam": {
+     "price": 44.49,
+     "regular": 88.99,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/1809540/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1809540/header.jpg",
+   "slug": "nine-sols"
+  },
+  {
    "appid": 3287520,
    "history": [
     {
@@ -12121,6 +12934,27 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2223980/433d5727162af686f0e7d56de539f8476fb0cf0e/header.jpg",
    "slug": "nomad-drive"
+  },
+  {
+   "appid": 3014320,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 109.95
+     }
+    }
+   ],
+   "name": "OCTOPATH TRAVELER 0",
+   "stores": {
+    "steam": {
+     "price": 109.95,
+     "regular": 219.9,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/3014320/"
+    }
+   },
+   "slug": "octopath-traveler-0"
   },
   {
    "appid": 5258340,
@@ -12614,6 +13448,28 @@
    "slug": "pc-store-together"
   },
   {
+   "appid": 3527290,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 14.87
+     }
+    }
+   ],
+   "name": "PEAK",
+   "stores": {
+    "steam": {
+     "price": 14.87,
+     "regular": 23.99,
+     "cut": 38,
+     "url": "https://store.steampowered.com/app/3527290/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg",
+   "slug": "peak"
+  },
+  {
    "appid": 2161700,
    "history": [
     {
@@ -12920,6 +13776,27 @@
    "slug": "plants-vs-zombies-goty-edition"
   },
   {
+   "appid": 3654560,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 44.5
+     }
+    }
+   ],
+   "name": "Plants vs. Zombies™: Replanted",
+   "stores": {
+    "steam": {
+     "price": 44.5,
+     "regular": 89.0,
+     "cut": 50,
+     "url": "https://store.steampowered.com/app/3654560/"
+    }
+   },
+   "slug": "plants-vs-zombiestm-replanted"
+  },
+  {
    "appid": 2132890,
    "history": [
     {
@@ -13128,6 +14005,13 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/480490/9ed715575a2205350e937e5e6d25b3e8a494605e/header.jpg",
    "slug": "prey"
+  },
+  {
+   "appid": 2751000,
+   "history": [],
+   "name": "Prince of Persia The Lost Crown",
+   "stores": {},
+   "slug": "prince-of-persia-the-lost-crown"
   },
   {
    "appid": 33320,
@@ -13590,6 +14474,13 @@
    "slug": "r-e-p-o"
   },
   {
+   "appid": 648800,
+   "history": [],
+   "name": "Raft",
+   "stores": {},
+   "slug": "raft"
+  },
+  {
    "appid": 548570,
    "history": [
     {
@@ -13728,6 +14619,13 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207490/53963cf9fcd0e164ef5049f9c63457a7febf46f7/header.jpg",
    "slug": "rayman-origins"
+  },
+  {
+   "appid": 1144200,
+   "history": [],
+   "name": "Ready or Not",
+   "stores": {},
+   "slug": "ready-or-not"
   },
   {
    "appid": 2129530,
@@ -14386,6 +15284,28 @@
    "slug": "rising-storm-2-vietnam"
   },
   {
+   "appid": 632360,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 19.79
+     }
+    }
+   ],
+   "name": "Risk of Rain 2",
+   "stores": {
+    "steam": {
+     "price": 19.79,
+     "regular": 59.99,
+     "cut": 67,
+     "url": "https://store.steampowered.com/app/632360/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/632360/header.jpg",
+   "slug": "risk-of-rain-2"
+  },
+  {
    "appid": 2448570,
    "history": [
     {
@@ -14440,6 +15360,27 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4697880/f877bbbcf9f2a65170626d39dce5740814cc3053/header.jpg",
    "slug": "rock-band-simulator"
+  },
+  {
+   "appid": 3050900,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 87.74
+     }
+    }
+   ],
+   "name": "ROMEO IS A DEAD MAN",
+   "stores": {
+    "steam": {
+     "price": 87.74,
+     "regular": 134.99,
+     "cut": 35,
+     "url": "https://store.steampowered.com/app/3050900/"
+    }
+   },
+   "slug": "romeo-is-a-dead-man"
   },
   {
    "appid": 1206610,
@@ -14576,6 +15517,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
    "slug": "rust"
+  },
+  {
+   "appid": 3949040,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 15.89
+     }
+    }
+   ],
+   "name": "RV There Yet?",
+   "stores": {
+    "steam": {
+     "price": 15.89,
+     "regular": 26.49,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/3949040/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3949040/cae24b4ed7f4531be51f0d63f785b7d253f92dc3/header.jpg",
+   "slug": "rv-there-yet"
   },
   {
    "appid": 1643320,
@@ -14758,6 +15721,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4954910/128effac3212fc1b92b4f6cd8891995df0d4b199/header.jpg",
    "slug": "scam-with-your-friends"
+  },
+  {
+   "appid": 3164500,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 35.99
+     }
+    }
+   ],
+   "name": "Schedule I",
+   "stores": {
+    "steam": {
+     "price": 35.99,
+     "regular": 59.99,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/3164500/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg",
+   "slug": "schedule-i"
   },
   {
    "appid": 513710,
@@ -15208,6 +16193,27 @@
    "slug": "silver-pines"
   },
   {
+   "appid": 1263240,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 26.94
+     }
+    }
+   ],
+   "name": "Skate Story",
+   "stores": {
+    "steam": {
+     "price": 26.94,
+     "regular": 44.9,
+     "cut": 40,
+     "url": "https://store.steampowered.com/app/1263240/"
+    }
+   },
+   "slug": "skate-story"
+  },
+  {
    "appid": 2868840,
    "history": [],
    "name": "Slay the Spire 2",
@@ -15592,6 +16598,28 @@
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2475460/05f15fe8ed14ea520693dcafc47c18cbeeb6c426/header.jpg"
   },
   {
+   "appid": 1934570,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 83.3
+     }
+    }
+   ],
+   "name": "South of Midnight",
+   "stores": {
+    "steam": {
+     "price": 83.3,
+     "regular": 119.0,
+     "cut": 30,
+     "url": "https://store.steampowered.com/app/1934570/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1934570/56f64e713504dd2558077d038eb7470c8689a559/header.jpg",
+   "slug": "south-of-midnight"
+  },
+  {
    "appid": 207140,
    "history": [
     {
@@ -15682,6 +16710,13 @@
    "stores": {},
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4245560/d2cee0772014e74c490a964cb2f22c1012adf9a2/header.jpg",
    "slug": "spyrotm-a-realm-beyond"
+  },
+  {
+   "appid": 393380,
+   "history": [],
+   "name": "Squad",
+   "stores": {},
+   "slug": "squad"
   },
   {
    "appid": 4045720,
@@ -15920,6 +16955,13 @@
    "slug": "starfield"
   },
   {
+   "appid": 1340720,
+   "history": [],
+   "name": "State of Decay 3",
+   "stores": {},
+   "slug": "state-of-decay-3"
+  },
+  {
    "appid": 3489700,
    "history": [
     {
@@ -15952,6 +16994,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3489700/header.jpg",
    "slug": "stellar-bladetm"
+  },
+  {
+   "appid": 281990,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 18.89
+     }
+    }
+   ],
+   "name": "Stellaris",
+   "stores": {
+    "steam": {
+     "price": 18.89,
+     "regular": 188.99,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/281990/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/header.jpg",
+   "slug": "stellaris"
   },
   {
    "appid": 1332010,
@@ -17422,6 +18486,28 @@
    "slug": "tomb-raider-legacy-of-atlantis"
   },
   {
+   "appid": 1142710,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 24.99
+     }
+    }
+   ],
+   "name": "Total War: WARHAMMER III",
+   "stores": {
+    "steam": {
+     "price": 24.99,
+     "regular": 249.9,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/1142710/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg",
+   "slug": "total-war-warhammer-iii"
+  },
+  {
    "appid": 5185750,
    "history": [
     {
@@ -17732,6 +18818,28 @@
    "slug": "unrecord"
   },
   {
+   "appid": 1604030,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 40.79
+     }
+    }
+   ],
+   "name": "V Rising",
+   "stores": {
+    "steam": {
+     "price": 40.79,
+     "regular": 101.99,
+     "cut": 60,
+     "url": "https://store.steampowered.com/app/1604030/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1604030/be49834ab147ad22ba17005fb847c93917d18b97/header.jpg",
+   "slug": "v-rising"
+  },
+  {
    "appid": 892970,
    "history": [
     {
@@ -17780,6 +18888,28 @@
    },
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2828710/e729c7f909db5c52ea780923d9b258517162866a/header.jpg",
    "slug": "valor-mortis"
+  },
+  {
+   "appid": 1794680,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 9.74
+     }
+    }
+   ],
+   "name": "Vampire Survivors",
+   "stores": {
+    "steam": {
+     "price": 9.74,
+     "regular": 12.99,
+     "cut": 25,
+     "url": "https://store.steampowered.com/app/1794680/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/2ca07b690dde645771125ed9d9206c4c5fde4dd4/header.jpg",
+   "slug": "vampire-survivors"
   },
   {
    "appid": 1167950,
@@ -17956,6 +19086,28 @@
    "slug": "warhammer-40-000-boltgun-2"
   },
   {
+   "appid": 1361210,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 37.48
+     }
+    }
+   ],
+   "name": "Warhammer 40,000: Darktide",
+   "stores": {
+    "steam": {
+     "price": 37.48,
+     "regular": 149.95,
+     "cut": 75,
+     "url": "https://store.steampowered.com/app/1361210/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1361210/ac845891f8918f8e8aade533c5f26cd5d2e3cdf9/header_alt_assets_22.jpg",
+   "slug": "warhammer-40-000-darktide"
+  },
+  {
    "appid": 2272360,
    "history": [
     {
@@ -18028,6 +19180,28 @@
    },
    "slug": "warhammer-40-000-space-marine-2",
    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/c0da5cad512f85a006abb9181cb3f45107fb0223/header_alt_assets_14.jpg"
+  },
+  {
+   "appid": 552500,
+   "history": [
+    {
+     "d": "2026-12-18",
+     "p": {
+      "steam": 8.89
+     }
+    }
+   ],
+   "name": "Warhammer: Vermintide 2",
+   "stores": {
+    "steam": {
+     "price": 8.89,
+     "regular": 88.99,
+     "cut": 90,
+     "url": "https://store.steampowered.com/app/552500/"
+    }
+   },
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552500/d82d41d91f84794b7bf44ef4e35df13640a1ef55/header.jpg",
+   "slug": "warhammer-vermintide-2"
   },
   {
    "appid": 3714800,
