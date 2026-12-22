@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:50:10+00:00",
+ "updated": "2026-12-22T16:52:49+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -3367,7 +3367,8 @@
    "history": [],
    "name": "Clockwork Revolution",
    "stores": {},
-   "slug": "clockwork-revolution"
+   "slug": "clockwork-revolution",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2439280/19eb8ba017772920c7c6bf4287c0403b9675425d/header.jpg"
   },
   {
    "appid": 597170,
@@ -5464,7 +5465,8 @@
      "url": "https://store.steampowered.com/app/2499860/"
     }
    },
-   "slug": "dragon-quest-vii-reimagined"
+   "slug": "dragon-quest-vii-reimagined",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2499860/ea0c655407c078a8994b7e91256c79d90169133a/header.jpg"
   },
   {
    "appid": 2054970,
@@ -6313,7 +6315,8 @@
      "url": "https://store.steampowered.com/app/3450310/"
     }
    },
-   "slug": "europa-universalis-v"
+   "slug": "europa-universalis-v",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3450310/630cd9d27ae27c9dfbdb7ec036ee30ea37fc57f5/header.jpg"
   },
   {
    "appid": 3230960,
@@ -6392,7 +6395,8 @@
    "history": [],
    "name": "Fable",
    "stores": {},
-   "slug": "fable"
+   "slug": "fable",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg"
   },
   {
    "appid": 427520,
@@ -7401,7 +7405,8 @@
    "history": [],
    "name": "Frostpunk 2",
    "stores": {},
-   "slug": "frostpunk-2"
+   "slug": "frostpunk-2",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1601580/4af7adceec264de3ad884dd352400631d45bb101/header_alt_assets_8.jpg"
   },
   {
    "appid": 3010850,
@@ -8602,7 +8607,8 @@
      "url": "https://store.steampowered.com/app/1620730/"
     }
    },
-   "slug": "hell-is-us"
+   "slug": "hell-is-us",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1620730/7d40fd2849a6b259ee4de2b77dd643e9306104aa/header.jpg"
   },
   {
    "appid": 686810,
@@ -8747,7 +8753,8 @@
      "url": "https://store.steampowered.com/app/2069250/"
     }
    },
-   "slug": "high-on-life-2"
+   "slug": "high-on-life-2",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2069250/14a0a45da992ca33d59eb318b5cb9598c070e1c1/header.jpg"
   },
   {
    "appid": 4303940,
@@ -10548,7 +10555,8 @@
    "history": [],
    "name": "Little Nightmares III",
    "stores": {},
-   "slug": "little-nightmares-iii"
+   "slug": "little-nightmares-iii",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1392860/7aba96b32736990ec8a131bfdf395d2dc35b282b/header.jpg"
   },
   {
    "appid": 710470,
@@ -10895,7 +10903,8 @@
      "url": "https://store.steampowered.com/app/3065800/"
     }
    },
-   "slug": "marathon"
+   "slug": "marathon",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/7d0276cce495f4f3b661c2d61eab2aecd7c5626f/header.jpg"
   },
   {
    "appid": 2753970,
@@ -10916,7 +10925,8 @@
      "url": "https://store.steampowered.com/app/2753970/"
     }
    },
-   "slug": "marvel-cosmic-invasion"
+   "slug": "marvel-cosmic-invasion",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753970/84079d361d6ca4d1298066a5f5d2355de4be5d68/header_alt_assets_2.jpg"
   },
   {
    "appid": 3787240,
@@ -11843,7 +11853,8 @@
      "url": "https://store.steampowered.com/app/2852190/"
     }
    },
-   "slug": "monster-hunter-stories-3-twisted-reflection"
+   "slug": "monster-hunter-stories-3-twisted-reflection",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2852190/de3717096a093d7bf9ab504563621bc17e37ccf4/header.jpg"
   },
   {
    "appid": 2246340,
@@ -12954,7 +12965,8 @@
      "url": "https://store.steampowered.com/app/3014320/"
     }
    },
-   "slug": "octopath-traveler-0"
+   "slug": "octopath-traveler-0",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3014320/64e57769c968124451e35898eae64217f99bd9c4/header.jpg"
   },
   {
    "appid": 5258340,
@@ -13794,7 +13806,8 @@
      "url": "https://store.steampowered.com/app/3654560/"
     }
    },
-   "slug": "plants-vs-zombiestm-replanted"
+   "slug": "plants-vs-zombiestm-replanted",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3654560/2a3015b525e5d4da6d2c1a517d0a8c1504b1eee8/header.jpg"
   },
   {
    "appid": 2132890,
@@ -14011,7 +14024,8 @@
    "history": [],
    "name": "Prince of Persia The Lost Crown",
    "stores": {},
-   "slug": "prince-of-persia-the-lost-crown"
+   "slug": "prince-of-persia-the-lost-crown",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2751000/header.jpg"
   },
   {
    "appid": 33320,
@@ -14478,7 +14492,8 @@
    "history": [],
    "name": "Raft",
    "stores": {},
-   "slug": "raft"
+   "slug": "raft",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/header.jpg"
   },
   {
    "appid": 548570,
@@ -14625,7 +14640,8 @@
    "history": [],
    "name": "Ready or Not",
    "stores": {},
-   "slug": "ready-or-not"
+   "slug": "ready-or-not",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg"
   },
   {
    "appid": 2129530,
@@ -15380,7 +15396,8 @@
      "url": "https://store.steampowered.com/app/3050900/"
     }
    },
-   "slug": "romeo-is-a-dead-man"
+   "slug": "romeo-is-a-dead-man",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3050900/26b831926e8b988fbe89c3744978d43d636cdec1/header.jpg"
   },
   {
    "appid": 1206610,
@@ -16211,7 +16228,8 @@
      "url": "https://store.steampowered.com/app/1263240/"
     }
    },
-   "slug": "skate-story"
+   "slug": "skate-story",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1263240/fcd83e0b0fdddef3f4db4718fcd3a84f184dafe3/header.jpg"
   },
   {
    "appid": 2868840,
@@ -16716,7 +16734,8 @@
    "history": [],
    "name": "Squad",
    "stores": {},
-   "slug": "squad"
+   "slug": "squad",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/393380/3445a0c71551c7c56827e5c5cb5f9ddb20513933/header_alt_assets_10.jpg"
   },
   {
    "appid": 4045720,
@@ -16959,7 +16978,8 @@
    "history": [],
    "name": "State of Decay 3",
    "stores": {},
-   "slug": "state-of-decay-3"
+   "slug": "state-of-decay-3",
+   "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1340720/45dc128cbf1d0498c8ca15663d60aafbf33690e6/header.jpg"
   },
   {
    "appid": 3489700,
