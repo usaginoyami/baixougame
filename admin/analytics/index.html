@@ -1,68 +1,29 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'">
-  <title>Analytics | baixougame</title>
-  <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="analytics.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'">
+<title>Analytics | baixougame</title><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="analytics.css">
 </head>
 <body>
-  <header class="bar">
-    <div class="gutter">
-      <a class="logo" href="../../" aria-label="baixougame, página inicial">baixou<span>game</span></a>
-      <nav class="analytics-nav" aria-label="Administração">
-        <a href="../">Administração</a>
-        <span aria-current="page">Analytics</span>
-      </nav>
-    </div>
-  </header>
-  <main class="gutter analytics-main">
-    <section class="analytics-heading">
-      <div>
-        <p class="analytics-kicker">PAINEL PRIVADO</p>
-        <h1>Visão geral do site</h1>
-        <p class="analytics-subtitle">Tráfego e comportamento agregado de visitantes do baixougame.</p>
-      </div>
-      <div class="analytics-controls">
-        <label for="range">Período</label>
-        <select id="range">
-          <option value="7d">Últimos 7 dias</option>
-          <option value="30d" selected>Últimos 30 dias</option>
-          <option value="90d">Últimos 90 dias</option>
-        </select>
-        <button id="refresh" class="linkbtn primary" type="button">Atualizar</button>
-      </div>
-    </section>
-    <p id="status" class="analytics-status" role="status" aria-live="polite">Carregando dados…</p>
-    <section id="summary" class="analytics-summary" aria-label="Resumo do tráfego"></section>
-    <section class="analytics-panel">
-      <div class="analytics-panel-head">
-        <div><h2>Visitantes por dia</h2><p>Estimativa de endereços IP únicos registrados pela Cloudflare.</p></div>
-        <span id="chart-total" class="analytics-total"></span>
-      </div>
-      <div id="chart" class="analytics-chart" aria-label="Gráfico diário de IPs únicos"></div>
-      <div class="analytics-legend"><span><i></i> IPs únicos por dia</span><span>Datas em UTC</span></div>
-    </section>
-    <section class="analytics-columns">
-      <article class="analytics-panel">
-        <div class="analytics-panel-head"><div><h2>URLs mais requisitadas</h2><p>Inclui arquivos estáticos e acessos automatizados.</p></div></div>
-        <ol id="pages" class="analytics-ranking"></ol>
-      </article>
-      <article class="analytics-panel">
-        <div class="analytics-panel-head"><div><h2>Países</h2><p>Requisições por país de origem.</p></div></div>
-        <ol id="countries" class="analytics-ranking"></ol>
-      </article>
-      <article class="analytics-panel">
-        <div class="analytics-panel-head"><div><h2>Navegadores</h2><p>Distribuição de requisições identificadas.</p></div></div>
-        <ol id="browsers" class="analytics-ranking"></ol>
-      </article>
-    </section>
-    <p class="analytics-footnote">Os números são métricas agregadas da Cloudflare. “IPs únicos” é uma estimativa técnica, não uma contagem exata de pessoas; um mesmo visitante pode usar mais de um IP, e bots podem aparecer nos dados. O dia atual ainda está em andamento. O painel não armazena endereços IP nem identifica visitantes individualmente.</p>
-    <p id="updated" class="analytics-updated"></p>
-  </main>
-  <script src="analytics.js" defer></script>
-</body>
-</html>
+<header class="bar"><div class="gutter"><a class="logo" href="../../" aria-label="baixougame, página inicial">baixou<span>game</span></a><nav class="analytics-nav" aria-label="Administração"><a href="../">Administração</a><span aria-current="page">Analytics</span></nav></div></header>
+<main class="gutter analytics-main">
+<section class="analytics-heading"><div><p class="analytics-kicker">PAINEL PRIVADO</p><h1>Visão geral do site</h1><p class="analytics-subtitle">Tráfego, jogos populares e evolução do BaixouGame.</p></div><div class="analytics-controls"><label for="range">Período</label><select id="range"><option value="7d">Últimos 7 dias</option><option value="30d" selected>Últimos 30 dias</option><option value="90d">Últimos 90 dias</option></select><button id="refresh" class="linkbtn primary" type="button">Atualizar</button></div></section>
+<p id="status" class="analytics-status" role="status" aria-live="polite">Carregando dados…</p>
+<section id="summary" class="analytics-summary" aria-label="Resumo do tráfego"></section>
+<section class="analytics-panel"><div class="analytics-panel-head"><div><h2>Visitantes por dia</h2><p>Estimativa de IPs únicos registrados pela Cloudflare.</p></div><span id="chart-total" class="analytics-total"></span></div><div id="chart" class="analytics-chart" aria-label="Gráfico diário de IPs únicos"></div><div class="analytics-legend"><span><i></i> IPs únicos por dia</span><span>Datas em UTC</span></div></section>
+<section class="analytics-panel"><div class="analytics-panel-head"><div><h2>Comparação com o período anterior</h2><p id="comparison-period">Comparando períodos equivalentes.</p></div></div><div id="comparison" class="analytics-comparison"></div></section>
+<section class="analytics-columns">
+<article class="analytics-panel"><div class="analytics-panel-head"><div><h2>Jogos mais acessados</h2><p>Requisições às páginas /jogos/; não representam pessoas únicas.</p></div></div><ol id="games" class="analytics-ranking"></ol></article>
+<article class="analytics-panel"><div class="analytics-panel-head"><div><h2>Tráfego automatizado</h2><p>Robôs reconhecidos pelo nome do agente (User-Agent).</p></div></div><div id="bot-summary" class="analytics-bot-summary"></div><ol id="bots" class="analytics-ranking"></ol></article>
+<article class="analytics-panel"><div class="analytics-panel-head"><div><h2>Países</h2><p>Requisições por país de origem.</p></div></div><ol id="countries" class="analytics-ranking"></ol></article>
+</section>
+<section class="analytics-columns analytics-columns-two">
+<article class="analytics-panel"><div class="analytics-panel-head"><div><h2>Navegadores comuns</h2><p>Agentes que não foram reconhecidos como crawlers conhecidos.</p></div></div><ol id="browsers" class="analytics-ranking"></ol></article>
+<article class="analytics-panel"><div class="analytics-panel-head"><div><h2>Páginas mais acessadas</h2><p>URLs com maior volume de requisições.</p></div></div><ol id="pages" class="analytics-ranking"></ol></article>
+</section>
+<p class="analytics-footnote">A separação de bots é baseada em nomes de User-Agent conhecidos, não em uma identificação infalível: robôs que se identificam como navegadores podem aparecer entre os demais, e agentes podem ser falsificados. “IPs únicos” é uma estimativa diária, não pessoas únicas. Os dados usam UTC e o dia atual pode estar incompleto. Requisições incluem arquivos estáticos e tráfego automatizado.</p>
+<p id="updated" class="analytics-updated"></p>
+</main><script src="analytics.js" defer></script>
+</body></html>
