@@ -1,156 +1,22 @@
 "use strict";
 (() => {
-  const $ = (id) => document.getElementById(id);
-  const number = new Intl.NumberFormat("pt-BR");
-  const bytes = (value) => {
-    if (!Number.isFinite(value) || value <= 0) return "0 B";
-    const units = ["B", "KB", "MB", "GB", "TB"];
-    const index = Math.min(Math.floor(Math.log(value) / Math.log(1024)), units.length - 1);
-    return (value / Math.pow(1024, index)).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " " + units[index];
-  };
-  const shortDate = (value) => {
-    const parts = String(value || "").split("-");
-    return parts.length === 3 ? parts[2] + "/" + parts[1] : value;
-  };
-  const countryName = (code) => ({
-    BR: "Brasil", US: "Estados Unidos", GB: "Reino Unido", NL: "Países Baixos",
-    BE: "Bélgica", DE: "Alemanha", FR: "França", IT: "Itália", ES: "Espanha",
-    PT: "Portugal", CA: "Canadá", JP: "Japão", CN: "China", SG: "Singapura",
-    PL: "Polônia", IN: "Índia", AU: "Austrália", RU: "Rússia"
-  })[code] || code || "Não identificado";
-  const browserName = (name) => ({
-    Unknown: "Não identificado", ChromeMobile: "Chrome Mobile",
-    ChromeDerivative: "Navegador baseado em Chromium", AppleBot: "AppleBot"
-  })[name] || name || "Não identificado";
-
-  function setStatus(message, error) {
-    $("status").textContent = message;
-    $("status").classList.toggle("error", !!error);
-  }
-  function card(label, value, note) {
-    const el = document.createElement("article");
-    el.className = "analytics-card";
-    const title = document.createElement("span");
-    title.className = "analytics-card-label";
-    title.textContent = label;
-    const numberEl = document.createElement("strong");
-    numberEl.className = "analytics-card-value";
-    numberEl.textContent = value;
-    const noteEl = document.createElement("span");
-    noteEl.className = "analytics-card-note";
-    noteEl.textContent = note;
-    el.append(title, numberEl, noteEl);
-    return el;
-  }
-  function renderSummary(daily) {
-    const today = daily[daily.length - 1] || {};
-    const totals = daily.reduce((acc, row) => {
-      acc.pageViews += Number(row.pageViews) || 0;
-      acc.requests += Number(row.requests) || 0;
-      acc.bytes += Number(row.bytes) || 0;
-      return acc;
-    }, { pageViews: 0, requests: 0, bytes: 0 });
-    const average = daily.length
-      ? Math.round(daily.reduce((sum, row) => sum + (Number(row.visitors) || 0), 0) / daily.length)
-      : 0;
-    $("summary").replaceChildren(
-      card("IPs únicos hoje", number.format(Number(today.visitors) || 0), "Estimativa diária da Cloudflare"),
-      card("Visualizações de página", number.format(totals.pageViews), "No período selecionado"),
-      card("Requisições", number.format(totals.requests), "Inclui páginas, imagens e arquivos"),
-      card("Dados transferidos", bytes(totals.bytes), "Tráfego entregue pela Cloudflare")
-    );
-    $("chart-total").textContent = number.format(average) + " IPs únicos/dia em média";
-  }
-  function renderChart(daily) {
-    const host = $("chart");
-    host.replaceChildren();
-    const max = Math.max(1, ...daily.map((row) => Number(row.visitors) || 0));
-    for (const row of daily) {
-      const value = Number(row.visitors) || 0;
-      const day = document.createElement("div");
-      day.className = "analytics-day";
-      day.title = row.date + ": " + number.format(value) + " IPs únicos; " +
-        number.format(Number(row.pageViews) || 0) + " visualizações";
-      const wrap = document.createElement("div");
-      wrap.className = "analytics-bar-wrap";
-      const bar = document.createElement("div");
-      bar.className = "analytics-bar";
-      bar.style.height = Math.max(2, value / max * 140) + "px";
-      bar.setAttribute("aria-label", number.format(value) + " IPs únicos");
-      wrap.append(bar);
-      const label = document.createElement("span");
-      label.className = "analytics-day-label";
-      label.textContent = shortDate(row.date);
-      day.append(wrap, label);
-      host.append(day);
-    }
-    if (!daily.length) {
-      const empty = document.createElement("p");
-      empty.className = "analytics-empty";
-      empty.textContent = "Sem dados para o período.";
-      host.append(empty);
-    }
-  }
-  function renderRanking(id, rows, nameOf) {
-    const host = $(id);
-    host.replaceChildren();
-    const max = Math.max(1, ...rows.map((row) => Number(row.count) || 0));
-    for (const row of rows) {
-      const item = document.createElement("li");
-      const name = document.createElement("span");
-      name.className = "rank-name";
-      name.textContent = nameOf(row);
-      const value = document.createElement("span");
-      value.className = "rank-value";
-      value.textContent = number.format(Number(row.count) || 0);
-      const track = document.createElement("span");
-      track.className = "rank-track";
-      const fill = document.createElement("span");
-      fill.className = "rank-fill";
-      fill.style.setProperty("--rank-width", Math.max(1, (Number(row.count) || 0) / max * 100) + "%");
-      track.append(fill);
-      item.append(name, value, track);
-      host.append(item);
-    }
-    if (!rows.length) {
-      const empty = document.createElement("li");
-      empty.className = "analytics-empty";
-      empty.textContent = "Sem dados para o período.";
-      host.append(empty);
-    }
-  }
-  async function load() {
-    const range = $("range").value;
-    $("refresh").disabled = true;
-    setStatus("Consultando estatísticas da Cloudflare…");
-    try {
-      const response = await fetch("/admin/analytics-api?range=" + encodeURIComponent(range), {
-        method: "GET", credentials: "same-origin", cache: "no-store",
-        headers: { "Accept": "application/json" }
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (response.status === 401 || response.status === 403) {
-          throw new Error("Acesso não autorizado. Entre novamente pelo Cloudflare Access.");
-        }
-        throw new Error(data.error || "Não foi possível carregar as estatísticas (HTTP " + response.status + ").");
-      }
-      if (!Array.isArray(data.daily)) throw new Error("A resposta de analytics está incompleta.");
-      renderSummary(data.daily);
-      renderChart(data.daily);
-      renderRanking("pages", data.pages || [], (row) => row.name || "/");
-      renderRanking("countries", data.countries || [], (row) => countryName(row.name));
-      renderRanking("browsers", data.browsers || [], (row) => browserName(row.name));
-      $("updated").textContent = "Atualizado em " + new Date(data.generatedAt).toLocaleString("pt-BR") +
-        " · Fuso dos dados: UTC";
-      setStatus("Dados carregados.");
-    } catch (error) {
-      setStatus(error && error.message ? error.message : "Falha ao carregar os dados.", true);
-    } finally {
-      $("refresh").disabled = false;
-    }
-  }
-  $("refresh").addEventListener("click", load);
-  $("range").addEventListener("change", load);
-  load();
+ const $=id=>document.getElementById(id),number=new Intl.NumberFormat("pt-BR");
+ const bytes=value=>{if(!Number.isFinite(value)||value<=0)return "0 B";const units=["B","KB","MB","GB","TB"],i=Math.min(Math.floor(Math.log(value)/Math.log(1024)),4);return (value/Math.pow(1024,i)).toLocaleString("pt-BR",{maximumFractionDigits:1})+" "+units[i];};
+ const shortDate=value=>{const p=String(value||"").split("-");return p.length===3?p[2]+"/"+p[1]:value;};
+ const countryName=code=>({BR:"Brasil",US:"Estados Unidos",GB:"Reino Unido",NL:"Países Baixos",BE:"Bélgica",DE:"Alemanha",FR:"França",IT:"Itália",ES:"Espanha",PT:"Portugal",CA:"Canadá",JP:"Japão",CN:"China",SG:"Singapura",PL:"Polônia",IN:"Índia",AU:"Austrália",RU:"Rússia"})[code]||code||"Não identificado";
+ const botPattern=/(bot|crawler|spider|slurp|archiver|fetcher|scraper|monitor|preview|facebookexternalhit|headless|uptime|validator|feedfetcher|curl|wget)/i;
+ const isBot=name=>botPattern.test(String(name||""))||/^(AppleBot|GoogleBot|BingBot|DuckDuckBot|YandexBot|GPTBot|Bytespider|PetalBot|AhrefsBot|SemrushBot|CCBot|MJ12bot)$/i.test(String(name||""));
+ function status(message,error){$("status").textContent=message;$("status").classList.toggle("error",!!error);}
+ function card(label,value,note){const el=document.createElement("article");el.className="analytics-card";for(const [tag,cls,txt] of [["span","analytics-card-label",label],["strong","analytics-card-value",value],["span","analytics-card-note",note]]){const node=document.createElement(tag);node.className=cls;node.textContent=txt;el.append(node);}return el;}
+ function totals(rows){return (rows||[]).reduce((a,r)=>{for(const k of ["pageViews","requests","bytes","visitors"])a[k]+=Number(r[k])||0;return a;},{pageViews:0,requests:0,bytes:0,visitors:0});}
+ function renderSummary(daily){const t=totals(daily),today=daily[daily.length-1]||{},avg=daily.length?Math.round(t.visitors/daily.length):0;$("summary").replaceChildren(card("IPs únicos hoje",number.format(Number(today.visitors)||0),"Estimativa diária da Cloudflare"),card("Visualizações de página",number.format(t.pageViews),"No período selecionado"),card("Requisições",number.format(t.requests),"Páginas, imagens e arquivos"),card("Dados transferidos",bytes(t.bytes),"Tráfego entregue pela Cloudflare"));$("chart-total").textContent=number.format(avg)+" IPs únicos/dia em média";}
+ function renderChart(daily){const host=$("chart");host.replaceChildren();const max=Math.max(1,...daily.map(r=>Number(r.visitors)||0));for(const row of daily){const value=Number(row.visitors)||0,day=document.createElement("div");day.className="analytics-day";day.title=row.date+": "+number.format(value)+" IPs únicos";const wrap=document.createElement("div");wrap.className="analytics-bar-wrap";const bar=document.createElement("div");bar.className="analytics-bar";bar.style.height=Math.max(2,value/max*140)+"px";wrap.append(bar);const label=document.createElement("span");label.className="analytics-day-label";label.textContent=shortDate(row.date);day.append(wrap,label);host.append(day);}if(!daily.length){const e=document.createElement("p");e.className="analytics-empty";e.textContent="Sem dados para o período.";host.append(e);}}
+ function renderRanking(id,rows,nameOf){const host=$(id);host.replaceChildren();const max=Math.max(1,...rows.map(r=>Number(r.count)||0));for(const row of rows){const item=document.createElement("li"),name=document.createElement("span");name.className="rank-name";if(row.href){const a=document.createElement("a");a.href=row.href;a.textContent=nameOf(row);name.append(a);}else name.textContent=nameOf(row);const value=document.createElement("span");value.className="rank-value";value.textContent=number.format(Number(row.count)||0);const track=document.createElement("span");track.className="rank-track";const fill=document.createElement("span");fill.className="rank-fill";fill.style.setProperty("--rank-width",Math.max(1,(Number(row.count)||0)/max*100)+"%");track.append(fill);item.append(name,value,track);host.append(item);}if(!rows.length){const e=document.createElement("li");e.className="analytics-empty";e.textContent="Sem dados para o período.";host.append(e);}}
+ function percent(current,previous){if(previous===0)return current>0?"Novo volume":"Sem variação";const delta=(current-previous)/previous*100;return (delta>0?"+":"")+delta.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";}
+ function renderComparison(current,previous,period){const a=totals(current),b=totals(previous),items=[["Visualizações de página",a.pageViews,b.pageViews],["Requisições",a.requests,b.requests],["Média diária de IPs únicos",current.length?Math.round(a.visitors/current.length):0,previous.length?Math.round(b.visitors/previous.length):0]];$("comparison-period").textContent=period?"Atual: "+shortDate(period.from)+" a "+shortDate(period.to)+" · Anterior: "+shortDate(period.previousFrom)+" a "+shortDate(period.previousTo):"Comparando períodos equivalentes.";const host=$("comparison");host.replaceChildren();for(const [label,now,before] of items){const box=document.createElement("div");box.className="analytics-compare-card";const l=document.createElement("span");l.className="analytics-compare-label";l.textContent=label;const v=document.createElement("strong");v.className="analytics-compare-value";v.textContent=number.format(now);const n=document.createElement("span");n.className="analytics-compare-note";n.textContent=percent(now,before)+" em relação ao período anterior ("+number.format(before)+")";box.append(l,v,n);host.append(box);}}
+ async function gameNames(){try{const r=await fetch("/data/games.json",{credentials:"same-origin",cache:"no-cache"});if(!r.ok)throw new Error();const d=await r.json();return new Map((d.games||[]).filter(g=>g.slug).map(g=>[g.slug,g.name||g.slug]));}catch{return new Map();}}
+ function topGames(pages,names){const counts=new Map();for(const row of pages||[]){const match=String(row.name||"").match(/^\/jogos\/([^/?#]+)\/?$/);if(match)counts.set(match[1],(counts.get(match[1])||0)+(Number(row.count)||0));}return [...counts].map(([slug,count])=>({name:names.get(slug)||slug,count,href:"/jogos/"+encodeURIComponent(slug)+"/"})).sort((a,b)=>b.count-a.count).slice(0,10);}
+ function renderAgents(rows){const bots=(rows||[]).filter(r=>isBot(r.name)).sort((a,b)=>b.count-a.count),others=(rows||[]).filter(r=>!isBot(r.name));const botCount=bots.reduce((s,r)=>s+(Number(r.count)||0),0),otherCount=others.reduce((s,r)=>s+(Number(r.count)||0),0),host=$("bot-summary");host.replaceChildren();for(const [value,label] of [[botCount,"Requisições de bots reconhecidos"],[otherCount,"Agentes restantes / não classificados"]]){const box=document.createElement("div");box.className="analytics-bot-stat";const strong=document.createElement("strong");strong.textContent=number.format(value);const span=document.createElement("span");span.textContent=label;box.append(strong,span);host.append(box);}renderRanking("bots",bots,r=>r.name||"Bot não identificado");renderRanking("browsers",others,r=>r.name||"Não identificado");}
+ async function load(){ $("refresh").disabled=true;status("Consultando estatísticas da Cloudflare…");try{const range=$("range").value,response=await fetch("/admin/analytics-api?range="+encodeURIComponent(range),{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}}),data=await response.json().catch(()=>({}));if(!response.ok){if(response.status===401||response.status===403)throw new Error("Acesso não autorizado. Entre novamente pelo Cloudflare Access.");throw new Error(data.error||"Falha ao carregar estatísticas (HTTP "+response.status+").");}if(!Array.isArray(data.daily))throw new Error("A resposta de analytics está incompleta.");renderSummary(data.daily);renderChart(data.daily);renderComparison(data.daily,data.previousDaily||[],data.period);const names=await gameNames();renderRanking("games",topGames(data.pages,names),r=>r.name);renderAgents(data.browsers||[]);renderRanking("countries",data.countries||[],r=>countryName(r.name));renderRanking("pages",(data.pages||[]).slice(0,10),r=>r.name||"/");$("updated").textContent="Atualizado em "+new Date(data.generatedAt).toLocaleString("pt-BR")+" · Fuso dos dados: UTC";status("Dados carregados.");}catch(error){status(error&&error.message?error.message:"Falha ao carregar os dados.",true);}finally{$("refresh").disabled=false;}}
+ $("refresh").addEventListener("click",load);$("range").addEventListener("change",load);load();
 })();
