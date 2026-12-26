@@ -1,0 +1,52 @@
+ .analytics-main { gap: 18px; }
+.analytics-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.analytics-heading h1 { margin: 0; font: 700 30px/1.12 var(--font-display); letter-spacing: -0.02em; }
+.analytics-kicker { margin: 0 0 7px; color: var(--accent); font: 500 11px var(--font-data); letter-spacing: .12em; }
+.analytics-subtitle { margin: 7px 0 0; color: var(--muted); }
+.analytics-nav { display: flex; gap: 16px; margin-left: auto; font-size: 13px; }
+.analytics-nav a { color: var(--muted); text-decoration: none; }
+.analytics-nav [aria-current="page"] { color: var(--bar-fg); }
+.analytics-controls { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+.analytics-controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.analytics-controls .linkbtn { padding: 8px 13px; }
+.analytics-status { margin: 0; min-height: 1.4em; color: var(--muted); font-size: 13px; }
+.analytics-status.error { color: var(--accent); }
+.analytics-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.analytics-card { min-width: 0; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.analytics-card-label { display: block; color: var(--muted); font-size: 12px; }
+.analytics-card-value { display: block; margin-top: 8px; font: 500 clamp(21px, 3vw, 28px)/1.1 var(--font-data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.analytics-card-note { display: block; margin-top: 7px; color: var(--muted); font-size: 11.5px; }
+.analytics-panel { min-width: 0; padding: 17px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.analytics-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.analytics-panel-head h2 { margin: 0; font: 600 16px var(--font-body); }
+.analytics-panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+.analytics-total { color: var(--muted); font: 500 12px var(--font-data); white-space: nowrap; }
+.analytics-chart { display: grid; grid-template-columns: repeat(auto-fit, minmax(24px, 1fr)); align-items: end; gap: 7px; min-height: 180px; padding: 8px 0 0; }
+.analytics-day { display: flex; min-width: 0; height: 170px; flex-direction: column; justify-content: end; align-items: center; gap: 7px; }
+.analytics-bar-wrap { display: flex; width: 100%; height: 140px; align-items: end; justify-content: center; }
+.analytics-bar { width: min(100%, 26px); min-height: 2px; background: var(--accent); border-radius: 4px 4px 1px 1px; opacity: .88; }
+.analytics-day-label { color: var(--muted); font: 10px var(--font-data); white-space: nowrap; }
+.analytics-legend { display: flex; justify-content: space-between; gap: 10px; margin-top: 9px; color: var(--muted); font-size: 11.5px; }
+.analytics-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--accent); }
+.analytics-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.analytics-ranking { list-style: none; display: grid; gap: 12px; margin: 0; padding: 0; }
+.analytics-ranking li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 13px; }
+.analytics-ranking .rank-name { min-width: 0; overflow-wrap: anywhere; }
+.analytics-ranking .rank-value { color: var(--muted); font: 11px var(--font-data); }
+.analytics-ranking .rank-track { grid-column: 1 / -1; height: 4px; overflow: hidden; background: var(--surface-2); border-radius: 99px; }
+.analytics-ranking .rank-fill { height: 100%; width: var(--rank-width); background: var(--s2); border-radius: inherit; }
+.analytics-empty { color: var(--muted); font-size: 13px; }
+.analytics-footnote, .analytics-updated { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.analytics-updated { font: 11px var(--font-data); }
+@media (max-width: 800px) {
+  .analytics-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .analytics-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .analytics-heading h1 { font-size: 25px; }
+  .analytics-controls { width: 100%; flex-wrap: wrap; }
+  .analytics-controls select { flex: 1; }
+  .analytics-panel { padding: 13px; }
+  .analytics-chart { gap: 3px; }
+  .analytics-day-label { font-size: 9px; }
+}
