@@ -78,12 +78,12 @@ async function analytics(env, range) {
   const untilTime = untilDate + "T00:00:00Z";
   const query =
     "query {" +
-    " viewer { zones(filter: {zoneTag: \"" + ZONE_ID + "\"}) {" +
-    " daily: httpRequests1dGroups(limit: 100, filter: {date_gt: \"" + beforeDate + "\", date_lt: \"" + untilDate + "\"}, orderBy: [date_ASC]) {" +
+    " viewer { zones(filter: {zoneTag: " + JSON.stringify(ZONE_ID) + "}) {" +
+    " daily: httpRequests1dGroups(limit: 100, filter: {date_gt: " + JSON.stringify(beforeDate) + ", date_lt: " + JSON.stringify(untilDate) + "}, orderBy: [date_ASC]) {" +
     " dimensions { date } sum { requests pageViews bytes } uniq { uniques } }" +
-    " pages: httpRequestsAdaptiveGroups(limit: 10, filter: {datetime_geq: \"" + fromTime + "\", datetime_lt: \"" + untilTime + "\"}, orderBy: [count_DESC]) { dimensions { clientRequestPath } count }" +
-    " countries: httpRequestsAdaptiveGroups(limit: 10, filter: {datetime_geq: \"" + fromTime + "\", datetime_lt: \"" + untilTime + "\"}, orderBy: [count_DESC]) { dimensions { clientCountryName } count }" +
-    " browsers: httpRequestsAdaptiveGroups(limit: 8, filter: {datetime_geq: \"" + fromTime + "\", datetime_lt: \"" + untilTime + "\"}, orderBy: [count_DESC]) { dimensions { userAgentBrowser } count }" +
+    " pages: httpRequestsAdaptiveGroups(limit: 10, filter: {datetime_geq: " + JSON.stringify(fromTime) + ", datetime_lt: " + JSON.stringify(untilTime) + "}, orderBy: [count_DESC]) { dimensions { clientRequestPath } count }" +
+    " countries: httpRequestsAdaptiveGroups(limit: 10, filter: {datetime_geq: " + JSON.stringify(fromTime) + ", datetime_lt: " + JSON.stringify(untilTime) + "}, orderBy: [count_DESC]) { dimensions { clientCountryName } count }" +
+    " browsers: httpRequestsAdaptiveGroups(limit: 8, filter: {datetime_geq: " + JSON.stringify(fromTime) + ", datetime_lt: " + JSON.stringify(untilTime) + "}, orderBy: [count_DESC]) { dimensions { userAgentBrowser } count }" +
     " } } }";
   const response = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
