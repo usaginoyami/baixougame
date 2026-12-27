@@ -2,6 +2,13 @@
   const CFG = window.LANCAMENTOS_CONFIG || {};
   const linkPreco = CFG.linkPreco || (t => '../?q=' + encodeURIComponent(t));
   const PLATS = { 'Todas': null, 'PC': ['PC'], 'PlayStation': ['PS5'], 'Xbox': ['Xbox'], 'Nintendo': ['Switch', 'Switch 2'] };
+  // Mesmos hosts de imagem liberados no CSP da página; capa fora da lista vira iniciais.
+  const IMG_HOSTS = new Set([
+    'shared.akamai.steamstatic.com',
+    'cdn.cloudflare.steamstatic.com',
+    'cdn.akamai.steamstatic.com',
+    'steamcdn-a.akamaihd.net'
+  ]);
 
   function h(tag, attrs, ...kids) {
     const e = document.createElement(tag);
@@ -51,11 +58,29 @@
     cp.replaceChildren(...Object.keys(PLATS).map(nome => chip(nome, state.plat === nome, () => { state.plat = nome; render(); })));
   }
 
+  function capa(j) {
+    const src = typeof j.imagem === 'string' ? j.imagem.trim() : '';
+    let ok = /^capas\/[\w.-]+$/.test(src);
+    if (!ok && src) {
+      try {
+        const u = new URL(src);
+        ok = u.protocol === 'https:' && IMG_HOSTS.has(u.hostname);
+      } catch { ok = false; }
+    }
+    if (!ok) {
+      const iniciais = j.titulo.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+      return h('div', { class: 'lc-cover lc-cover--ph', 'aria-hidden': 'true' }, iniciais || '?');
+    }
+    return h('span', { class: 'lc-cover' },
+      h('img', { src, alt: 'Capa de ' + j.titulo, loading: 'lazy', decoding: 'async', width: '460', height: '215' }));
+  }
+
   function linha(j) {
     const dow = j._d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
     const mes = j._d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
     return h('li', { class: 'lc-row' },
       h('div', { class: 'lc-date' }, h('b', {}, String(j._d.getDate()).padStart(2, '0')), h('small', {}, dow + ' · ' + mes)),
+      capa(j),
       h('div', { class: 'lc-info' },
         h('div', { class: 'lc-title' }, h('h3', {}, j.titulo), h('span', { class: j.incerto ? 'lc-tag maybe' : 'lc-tag' }, j.tag || '')),
         h('div', { class: 'lc-plats' }, j.plataformas.map(p => h('span', { class: 'lc-plat' }, p)))),
