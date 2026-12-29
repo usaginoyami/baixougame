@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:52:49+00:00",
+ "updated": "2026-12-29T17:19:59+00:00",
  "currency": "BRL",
  "sample": false,
  "stores": {
@@ -570,14 +570,20 @@
      "p": {
       "steam": 62.99
      }
+    },
+    {
+     "d": "2026-12-29",
+     "p": {
+      "steam": 69.99
+     }
     }
    ],
    "name": "Airsoft Online",
    "stores": {
     "steam": {
-     "price": 62.99,
+     "price": 69.99,
      "regular": 69.99,
-     "cut": 10,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/2932450/"
     }
    },
@@ -1016,14 +1022,20 @@
      "p": {
       "steam": 63.99
      }
+    },
+    {
+     "d": "2026-12-29",
+     "p": {
+      "steam": 51.19
+     }
     }
    ],
    "name": "Arctic Drive",
    "stores": {
     "steam": {
-     "price": 63.99,
+     "price": 51.19,
      "regular": 63.99,
-     "cut": 0,
+     "cut": 20,
      "url": "https://store.steampowered.com/app/4009490/"
     }
    },
@@ -6334,14 +6346,20 @@
      "p": {
       "steam": 25.49
      }
+    },
+    {
+     "d": "2026-12-29",
+     "p": {
+      "steam": 33.99
+     }
     }
    ],
    "name": "Express Rider Simulator",
    "stores": {
     "steam": {
-     "price": 25.49,
+     "price": 33.99,
      "regular": 33.99,
-     "cut": 25,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/4065740/"
     }
    },
@@ -8274,14 +8292,20 @@
      "p": {
       "steam": 86.99
      }
+    },
+    {
+     "d": "2026-12-29",
+     "p": {
+      "steam": 173.99
+     }
     }
    ],
    "name": "GUILTY GEAR -STRIVE-",
    "stores": {
     "steam": {
-     "price": 86.99,
+     "price": 173.99,
      "regular": 173.99,
-     "cut": 50,
+     "cut": 0,
      "url": "https://store.steampowered.com/app/1384160/"
     }
    },
