@@ -91,7 +91,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--bar);
   border-bottom: 1px solid var(--bar-line);
 }
-.bar .gutter { display: flex; align-items: center; gap: 14px 20px; padding-block: 12px; }
+.bar .gutter { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding-block: 12px; }
 .logo {
   font: 700 25px/1 var(--font-display);
   letter-spacing: -0.02em;
@@ -368,7 +368,7 @@ td a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .more-btn:hover { background: var(--accent); color: var(--on-accent); }
 
 /* navegação do topo e calendário de lançamentos */
-.nav { display: flex; gap: 4px 18px; font-size: 14px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
 .nav a { color: color-mix(in srgb, var(--bar-fg) 72%, transparent); text-decoration: none; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--bar-fg); }
 .lc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
