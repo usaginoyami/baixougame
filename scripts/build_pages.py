@@ -271,7 +271,7 @@ def page_html(game, data, site, today):
 <header class="bar">
   <div class="gutter">
     <a class="logo" href="../../" aria-label="baixougame, página inicial">baixou<span>game</span></a>
-    <span class="cur" title="Preços em reais">R$<small>BRL</small></span>
+    <nav class="nav" aria-label="Redes sociais"><a href="https://www.youtube.com/@baixougame" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/baixougamebr" target="_blank" rel="noopener">Instagram</a></nav><span class="cur" title="Preços em reais">R$<small>BRL</small></span>
   </div>
 </header>
 
