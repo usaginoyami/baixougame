@@ -103,7 +103,7 @@ def _steam_entry_price(appid, entry):
     overview = data.get("price_overview")
     if overview is None:
         return None  # grátis ou ainda sem preço
-    return parse_price_overview(appid, overview)
+    return parse_price_overview(overview, appid)
 
 
 def _fetch_steam_payload(appids):
