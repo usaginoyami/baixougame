@@ -261,11 +261,11 @@ function validateCatalog(input) {
       if (field === "cover" && raw[field] == null) continue;
       const value = cleanString(raw[field], max, field);
       if (field === "link" && value && !safeHttps(value)) throw new Error("Links de jogos devem usar HTTPS sem credenciais.");
-      if (field === "homepage" && value && !safeHttps(value)) throw new Error("Homepage deve usar HTTPS.");
+      if (field === "homepage" && value) { const homepage = /^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : `https://${value}`; if (!safeHttps(homepage) && !/^http:\/\//i.test(homepage)) throw new Error(`Homepage inválida para ${name} (${repo}): ${value}. Deve ser uma URL http(s) válida.`); game[field] = homepage; }
       if (field === "cover" && value && !(value.startsWith("covers/") && /^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp|gif)$/i.test(value)) && !safeCoverUrl(value)) {
         throw new Error(`Caminho ou URL de capa inválido para ${name} (${repo}): ${value}. URLs externas de capa devem usar raw.githubusercontent.com.`);
       }
-      if (value) game[field] = value;
+      if (value && field !== "homepage") game[field] = value;
     }
     if (raw.adult != null && typeof raw.adult !== "boolean") throw new Error("Campo adult inválido.");
     game.adult = raw.adult === true;
