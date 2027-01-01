@@ -85,39 +85,91 @@ def parse_price_overview(price_overview, appid):
     }
 
 
-def fetch_steam(appids):
-    """Devolve {appid: {price, regular, cut, url}} para os jogos que têm preço."""
-    if not isinstance(appids, (list, tuple)) or any(
-        not isinstance(a, int) or isinstance(a, bool) or a <= 0 for a in appids
-    ):
-        raise ValueError("Lista de appids inválida para consulta à Steam.")
-    qs = urllib.parse.urlencode({
-        "appids": ",".join(str(a) for a in appids),
+def _steam_entry_price(appid, entry):
+    """Preço de uma entrada da Steam; None se ela não tem preço.
+
+    Levanta ValueError se a entrada é inválida (success=false, data vazio
+    ou price_overview fora do esperado), para o chamador isolar o appid.
+    """
+    if not isinstance(entry, dict):
+        raise ValueError(f"resposta inválida para o appid {appid}")
+    if entry.get("success") is not True:
+        raise ValueError(f"success=false para o appid {appid}")
+    data = entry.get("data")
+    if isinstance(data, list) and not data:
+        raise ValueError(f"data vazio para o appid {appid}")
+    if not isinstance(data, dict):
+        raise ValueError(f"dados inválidos para o appid {appid}")
+    overview = data.get("price_overview")
+    if overview is None:
+        return None  # grátis ou ainda sem preço
+    return parse_price_overview(appid, overview)
+
+
+def _fetch_steam_payload(appids):
+    query = urllib.parse.urlencode({
+        "appids": ",".join(str(appid) for appid in appids),
         "cc": "br",
         "filters": "price_overview",
     })
-    raw = fetch_json(f"https://store.steampowered.com/api/appdetails?{qs}")
-    if not isinstance(raw, dict):
-        raise ValueError("Resposta inválida da Steam: esperado um objeto JSON.")
+    payload = fetch_json(f"https://store.steampowered.com/api/appdetails?{query}")
+    if not isinstance(payload, dict):
+        raise ValueError("resposta de preços da Steam não é um objeto JSON")
+    return payload
 
+
+def fetch_steam(appids):
+    """Preços da Steam Brasil para os appids pedidos.
+
+    Retorna (found, failed): found é {appid: {"price": centavos,
+    "regular": centavos, "cut": %}} e failed é o conjunto de appids que
+    não puderam ser precificados (ausentes, inválidos ou erro de rede),
+    mesmo após re-tentar um a um. Um appid inválido não derruba o lote:
+    os demais jogos do lote recebem o preço novo normalmente, e só quem
+    falhou mantém o preço anterior. Jogos grátis ou não lançados
+    simplesmente não aparecem em nenhum dos dois.
+    """
+    if (not isinstance(appids, (list, tuple)) or not appids or
+            any(type(appid) is not int or appid <= 0 for appid in appids)):
+        raise ValueError("Lista de appids inválida para a Steam.")
     found = {}
-    for appid in appids:
-        entry = raw.get(str(appid))
-        if entry is None:
-            # Resposta parcial não pode ser confundida com jogo sem preço:
-            # main() poderia apagar o último preço válido desse appid.
-            raise ValueError(f"Resposta incompleta da Steam: appid {appid} ausente.")
-        if not isinstance(entry, dict):
-            raise ValueError(f"Entrada inválida da Steam para o appid {appid}.")
-        if entry.get("success") is not True:
-            continue
-        data = entry.get("data")
-        if not isinstance(data, dict):
-            raise ValueError(f"Dados inválidos da Steam para o appid {appid}.")
-        if "price_overview" not in data:
-            continue  # jogo gratuito ou sem preço na região
-        found[appid] = parse_price_overview(data["price_overview"], appid)
-    return found
+    failed = set()
+    retry = []
+    try:
+        payload = _fetch_steam_payload(appids)
+    except Exception as exc:  # rede fora, limite de requisições etc.
+        print(f"Lote Steam falhou ({exc}); re-tentando appid a appid.",
+              file=sys.stderr)
+        retry = list(appids)
+    else:
+        for appid in appids:
+            if str(appid) not in payload:
+                retry.append(appid)
+                continue
+            try:
+                price = _steam_entry_price(appid, payload[str(appid)])
+            except ValueError:
+                retry.append(appid)
+                continue
+            if price is not None:
+                found[appid] = price
+    for appid in retry:
+        try:
+            payload = _fetch_steam_payload([appid])
+            if str(appid) not in payload:
+                raise ValueError(f"appid {appid} ausente na resposta individual")
+            price = _steam_entry_price(appid, payload[str(appid)])
+        except Exception as exc:
+            failed.add(appid)
+            print(f"Sem preço para o appid {appid}: {exc}", file=sys.stderr)
+        else:
+            if price is not None:
+                found[appid] = price
+            else:
+                failed.add(appid)
+                print(f"Sem preço para o appid {appid}: sem price_overview "
+                      "na resposta individual", file=sys.stderr)
+    return found, failed
 
 
 def fetch_cover(appid):
@@ -323,20 +375,21 @@ def main():
 
     appids = [item["appid"] for item in items]
     steam = {}
-    failed_batches = 0
+    failed_appids = set()
     batches = [appids[i:i + BATCH] for i in range(0, len(appids), BATCH)]
 
     for n, batch in enumerate(batches):
-        try:
-            steam.update(fetch_steam(batch))
-        except Exception as exc:  # rede fora, limite de requisições etc.
-            failed_batches += 1
-            print(f"Falha no lote {n + 1}/{len(batches)}: {exc}", file=sys.stderr)
+        found, failed = fetch_steam(batch)
+        steam.update(found)
+        failed_appids.update(failed)
+        if failed:
+            print(f"Lote {n + 1}/{len(batches)}: {len(failed)} appid(s) sem "
+                  f"preço novo: {sorted(failed)}", file=sys.stderr)
         if n < len(batches) - 1:
             time.sleep(PAUSE)
 
-    if batches and failed_batches == len(batches):
-        print("Nenhum lote funcionou; arquivo mantido como estava.", file=sys.stderr)
+    if appids and not steam and len(failed_appids) == len(appids):
+        print("Nenhum preço obtido; arquivo mantido como estava.", file=sys.stderr)
         sys.exit(1)
 
     games = []
@@ -354,8 +407,8 @@ def main():
         stores = {}
         if appid in steam:
             stores["steam"] = steam[appid]
-        elif appid in previous and failed_batches:
-            stores = game.get("stores", {})  # lote falhou: mantém o último preço
+        elif appid in previous and appid in failed_appids:
+            stores = game.get("stores", {})  # coleta falhou só para este jogo: mantém o último preço
         game["stores"] = stores
 
         snapshot = {key: info["price"] for key, info in stores.items()}
