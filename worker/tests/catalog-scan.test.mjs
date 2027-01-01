@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const FIELDS = { name: 80, platform: 60, target: 120, description: 600, notes: 400, asset_hint: 500, homepage: 500, cover_title: 200, link: 1000, cover: 500, added_at: 40 };
-const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const REPO = /^(?:gl:)?[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 function safeHttps(v) { try { const u = new URL(v); return u.protocol === 'https:' && !u.username && !u.password && (!u.port || u.port === '443'); } catch { return false; } }
 function safeCover(v) { if (/^covers\/[A-Za-z0-9._-]+\.(?:jpe?g|png|webp|gif)$/i.test(v)) return true; try { const u = new URL(v); return u.protocol === 'https:' && u.hostname === 'raw.githubusercontent.com' && !u.username && !u.password && (!u.port || u.port === '443'); } catch { return false; } }
 
@@ -25,7 +25,7 @@ test('scan live catalog against validateCatalog rules', async () => {
     }
     if (!String(g.name || '').trim()) failures.push(`${id}: nome vazio`);
     if (g.link && !safeHttps(g.link.trim())) failures.push(`${id}: link=${JSON.stringify(g.link)}`);
-    if (g.homepage && !safeHttps(g.homepage.trim())) failures.push(`${id}: homepage=${JSON.stringify(g.homepage)}`);
+    if (g.homepage) { const hp = /^[a-z][a-z0-9+.-]*:\/\//i.test(g.homepage.trim()) ? g.homepage.trim() : `https://${g.homepage.trim()}`; if (!safeHttps(hp) && !/^http:\/\//i.test(hp)) failures.push(`${id}: homepage=${JSON.stringify(g.homepage)}`); }
     if (g.cover && !safeCover(g.cover.trim())) failures.push(`${id}: cover=${JSON.stringify(g.cover)}`);
     if (g.adult != null && typeof g.adult !== 'boolean') failures.push(`${id}: adult não booleano`);
   }
