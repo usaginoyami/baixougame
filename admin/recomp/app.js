@@ -222,7 +222,7 @@ function openEditor(g, isNew = false) {
     try { newCover = await resizeToJpeg(file.files[0]); cover = newCover; removeCover = false; paint(); }
     catch (e) { toast(e.message); }
   });
-  const save = () => {
+  const coverSearch = coverSearchUI(g, f, data => { newCover = data; cover = data; removeCover = false; paint(); });  const save = () => {
     const name = f.name.value.trim();
     if (!name) { toast("Dê um nome ao jogo."); return; }
     if (f.link.value.trim() && !/^https:\/\//i.test(f.link.value.trim())) { toast("O link precisa começar com https://"); return; }
@@ -253,9 +253,9 @@ function openEditor(g, isNew = false) {
     el("div", { class: "field" }, el("label", {}, "Capa / print"),
       el("div", { class: "cover-edit" }, thumb, el("div", {},
         el("button", { onclick: () => file.click() }, "Escolher imagem"), " ",
-        el("button", { onclick: () => { cover = ""; newCover = null; removeCover = true; paint(); } }, "Sem capa"),
-        el("p", { class: "hint" }, "Tire um print ou escolha da galeria. A imagem é reduzida antes de enviar."))), file),
-    isNew ? null : el("button", { class: "danger", onclick: remove }, "Remover do catálogo"));
+        el("button", { onclick: () => { cover = ""; newCover = null; removeCover = true; paint(); } }, "Sem capa"), " ", coverSearch.btn,
+        el("p", { class: "hint" }, "Tire um print ou escolha da galeria ou busque automaticamente. A imagem é reduzida antes de enviar."))), file),
+    coverSearch.status, coverSearch.opts, isNew ? null : el("button", { class: "danger", onclick: remove }, "Remover do catálogo"));
 }
 
 // ------------------------------------------------------------------ adicionar
@@ -481,3 +481,162 @@ function openDiscover() {
 
 const btnDiscover = $("#btnDiscover");
 if (btnDiscover) btnDiscover.addEventListener("click", openDiscover);
+
+// Busca automática de capa: imagens do repositório do jogo (README via raw,
+// sem gastar a API do GitHub), capa oficial da Steam e imagens da Wikipédia.
+// A escolhida é baixada e reduzida igual ao upload manual, então entra no
+// rascunho como covers/<id>.jpg, formato que o publicador já aceita.
+const COVER_IMG_RE = /\.(?:jpe?g|png|webp)(?:[?#].*)?$/i;
+const COVER_BAD_RE = /badge|shield|favicon|workflow|status|build|sponsor|discord|twitter|youtube|button|arrow/i;
+function coverScore(label) {
+  const s = String(label).toLowerCase();
+  let n = 0;
+  if (/cover|box|key.?art|capa/.test(s)) n += 60;
+  if (/banner|header|hero|title|artwork|poster/.test(s)) n += 45;
+  if (/screenshot|screen|gameplay|print/.test(s)) n += 30;
+  if (/logo/.test(s)) n += 15;
+  if (/icon/.test(s)) n -= 40;
+  if (COVER_BAD_RE.test(s)) n -= 80;
+  return n;
+}
+async function coverFromRepo(repo) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo || "")) return [];
+  const base = `https://raw.githubusercontent.com/${repo}/HEAD/`;
+  const out = [], seen = new Set();
+  const add = (url, label, bonus = 0) => {
+    if (!url || seen.has(url) || !COVER_IMG_RE.test(url)) return;
+    seen.add(url);
+    out.push({ url, label, source: "repositório do jogo", score: coverScore(label) + bonus });
+  };
+  for (const name of ["README.md", "readme.md", ".github/README.md"]) {
+    try {
+      const r = await fetch(base + name);
+      if (!r.ok) continue;
+      const text = await r.text();
+      for (const m of text.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)|<img[^>]+src=["']([^"']+)["']/gi)) {
+        let u = m[1] || m[2];
+        if (!u) continue;
+        if (/^(?:https?:)?\/\//.test(u)) {
+          if (u.startsWith("https://raw.githubusercontent.com/")) add(u, u.split("/").pop(), 25);
+          continue;
+        }
+        u = u.replace(/^\.\//, "").split(/[?#]/)[0];
+        add(base + u.split("/").map(encodeURIComponent).join("/"), u, 25);
+      }
+      break;
+    } catch { /* sem README acessível: tenta os caminhos comuns abaixo */ }
+  }
+  for (const p of ["cover.jpg", "cover.png", "banner.jpg", "banner.png", "logo.png",
+    "screenshot.jpg", "screenshot.png", "docs/cover.jpg", "docs/banner.png",
+    "docs/screenshot.png", "assets/cover.jpg", "assets/banner.png", "assets/logo.png",
+    "images/cover.jpg", "images/banner.png", ".github/banner.png", ".github/logo.png"])
+    add(base + p, p, 10);
+  return out;
+}
+async function coverFromSteam(name) {
+  try {
+    const r = await fetch(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(name)}&l=portuguese&cc=BR`);
+    if (!r.ok) return [];
+    const d = await r.json();
+    return (d.items || []).slice(0, 3).map(i => ({
+      url: `https://cdn.cloudflare.steamstatic.com/steam/apps/${i.id}/header.jpg`,
+      label: i.name, source: "Steam",
+      score: 40 + (i.name.toLowerCase() === name.toLowerCase() ? 20 : 0),
+    }));
+  } catch { return []; }
+}
+async function coverFromWikipedia(name) {
+  const out = [];
+  for (const lang of ["en", "pt"]) {
+    try {
+      const api = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*`;
+      const s = await (await fetch(`${api}&list=search&srsearch=${encodeURIComponent(name)}&srlimit=3`)).json();
+      const titles = (s.query?.search || []).map(x => x.title);
+      for (const title of titles.slice(0, 2)) {
+        const d = await (await fetch(`${api}&prop=images&imlimit=50&titles=${encodeURIComponent(title)}`)).json();
+        const page = Object.values(d.query?.pages || {})[0];
+        const files = (page?.images || []).map(i => i.title)
+          .filter(t => COVER_IMG_RE.test(t) && !COVER_BAD_RE.test(t)).slice(0, 12);
+        if (!files.length) continue;
+        const info = await (await fetch(`${api}&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=640&titles=${encodeURIComponent(files.join("|"))}`)).json();
+        for (const p of Object.values(info.query?.pages || {})) {
+          const ii = p.imageinfo?.[0];
+          if (!ii) continue;
+          out.push({
+            url: ii.thumburl || ii.url,
+            label: p.title.replace(/^File:/, ""),
+            source: `Wikipédia (${title})`,
+            score: coverScore(p.title) + (title.toLowerCase() === name.toLowerCase() ? 20 : 0),
+          });
+        }
+        if (out.length) return out;
+      }
+    } catch { /* tenta o próximo idioma */ }
+  }
+  return out;
+}
+function probeCover(c) {
+  return new Promise(res => {
+    const img = new Image();
+    const t = setTimeout(() => res(null), 8000);
+    img.onload = () => { clearTimeout(t); res(img.naturalWidth >= 200 && img.naturalHeight >= 100 ? c : null); };
+    img.onerror = () => { clearTimeout(t); res(null); };
+    img.src = c.url;
+  });
+}
+async function findCoverCandidates(repo, name) {
+  const groups = await Promise.all([coverFromRepo(repo), coverFromSteam(name), coverFromWikipedia(name)]);
+  const seen = new Set(), all = [];
+  for (const c of groups.flat()) {
+    if (seen.has(c.url)) continue;
+    seen.add(c.url); all.push(c);
+  }
+  all.sort((a, b) => b.score - a.score);
+  const ok = await Promise.all(all.slice(0, 14).map(probeCover));
+  return ok.filter(Boolean).slice(0, 6);
+}
+function coverSearchUI(g, f, apply) {
+  const opts = el("div", { class: "cover-opts" });
+  const status = el("p", { class: "hint" });
+  const btn = el("button", { type: "button" }, "🔎 Buscar capa");
+  btn.addEventListener("click", async () => {
+    const name = (g.cover_title || f.name.value || "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    if (!name) { toast("Dê um nome ao jogo para buscar a capa."); return; }
+    btn.disabled = true;
+    btn.textContent = "Buscando…";
+    opts.replaceChildren();
+    status.textContent = "Procurando no repositório do jogo, na Steam e na Wikipédia…";
+    try {
+      const found = await findCoverCandidates(isExt(g) ? "" : g.repo, name);
+      if (!found.length) {
+        status.textContent = "Nenhuma capa encontrada automaticamente. A capa atual foi mantida; você ainda pode escolher uma imagem.";
+        return;
+      }
+      status.textContent = "Toque numa opção para usar como capa. Confira na prévia antes de salvar:";
+      for (const c of found) {
+        const opt = el("button", { type: "button", class: "cover-opt", title: `${c.label} — ${c.source}` },
+          el("img", { src: c.url, alt: c.label, loading: "lazy" }),
+          el("span", {}, c.source));
+        opt.addEventListener("click", async () => {
+          opt.disabled = true;
+          try {
+            const r = await fetch(c.url);
+            if (!r.ok) throw new Error(`Não consegui baixar essa imagem (${r.status}).`);
+            const blob = await r.blob();
+            apply(await resizeToJpeg(new File([blob], "capa", { type: blob.type })));
+            opts.querySelectorAll(".cover-opt").forEach(b => b.classList.toggle("sel", b === opt));
+            status.textContent = `Capa de ${c.source} aplicada na prévia. Salve para entrar no rascunho.`;
+          } catch (e) { toast(e.message || "Não consegui usar essa imagem."); }
+          opt.disabled = false;
+        });
+        opts.append(opt);
+      }
+    } catch {
+      status.textContent = "A busca falhou (rede ou limite de requisições). A capa atual foi mantida; tente de novo em instantes.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔎 Buscar capa";
+    }
+  });
+  return { btn, opts, status };
+}
