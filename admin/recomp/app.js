@@ -255,7 +255,7 @@ function openEditor(g, isNew = false) {
         el("button", { onclick: () => file.click() }, "Escolher imagem"), " ",
         el("button", { onclick: () => { cover = ""; newCover = null; removeCover = true; paint(); } }, "Sem capa"), " ", coverSearch.btn,
         el("p", { class: "hint" }, "Tire um print ou escolha da galeria ou busque automaticamente. A imagem é reduzida antes de enviar."))), file),
-    coverSearch.status, coverSearch.opts, isNew ? null : el("button", { class: "danger", onclick: remove }, "Remover do catálogo"));
+    coverSearch.status, coverSearch.opts, isNew ? el("span", { hidden: true }) : el("button", { class: "danger", onclick: remove }, "Remover do catálogo"));
 }
 
 // ------------------------------------------------------------------ adicionar
