@@ -340,3 +340,144 @@ $("#btnSync").addEventListener("click", () => {
 window.addEventListener("beforeunload", e => { if (S.dirty.size) { e.preventDefault(); e.returnValue = ""; } });
 load();
 setTimeout(() => toast("Entre pelo Cloudflare Access para editar e criar uma Pull Request.", 6000), 800);
+// ---- Descobrir recomps novos no GitHub ----
+// Busca pública (sem token, respeita o limite da API) por repositórios com os
+// tópicos de recompilação estática, mais recentes primeiro. Quem já está no
+// catálogo ou no rascunho fica de fora. "Adicionar" só abre o editor
+// preenchido: nada entra no rascunho até salvar, e nada é publicado sem o
+// fluxo normal de "Criar Pull Request".
+const DISCOVER_TOPICS = ["static-recompilation", "recompilation"];
+const discover = { page: 0, results: [], seen: new Set(), loading: false, hasMore: false, loaded: false, message: "", ui: null };
+
+function knownRepos() {
+  const known = new Set();
+  const add = repo => { if (repo) known.add(String(repo).replace(/^gl:/i, "").toLowerCase()); };
+  for (const g of S.games || []) add(g && g.repo);
+  if (S.dirty) for (const repo of S.dirty.keys()) add(repo);
+  return known;
+}
+
+async function fetchDiscoverPage(page) {
+  const pages = await Promise.all(DISCOVER_TOPICS.map(async topic => {
+    const q = encodeURIComponent(`topic:${topic} fork:false archived:false`);
+    const r = await fetch(`${API}/search/repositories?q=${q}&sort=updated&order=desc&per_page=50&page=${page}`,
+      { headers: { Accept: "application/vnd.github+json" } });
+    if (r.status === 403 || r.status === 429) {
+      const reset = Number(r.headers.get("x-ratelimit-reset"));
+      const when = reset ? new Date(reset * 1000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+      throw new Error(`Limite de buscas do GitHub atingido (a busca é sem token). Tente de novo ${when ? "depois das " + when : "em alguns minutos"}.`);
+    }
+    if (!r.ok) throw new Error(`O GitHub respondeu ${r.status} na busca. Tente de novo.`);
+    const data = await r.json();
+    return Array.isArray(data.items) ? data.items : [];
+  }));
+  discover.hasMore = pages.some(items => items.length >= 50);
+  const known = knownRepos();
+  const fresh = [];
+  for (const repo of pages.flat()) {
+    const key = String(repo.full_name || "").toLowerCase();
+    if (!key || discover.seen.has(key)) continue;
+    discover.seen.add(key);
+    if (!known.has(key)) fresh.push(repo);
+  }
+  fresh.sort((a, b) => String(b.pushed_at || "").localeCompare(String(a.pushed_at || "")));
+  return fresh;
+}
+
+function discoverRow(repo) {
+  const row = document.createElement("div"); row.className = "discover-item";
+  const main = document.createElement("div"); main.className = "discover-main";
+  const title = document.createElement("a"); title.className = "discover-title";
+  title.textContent = repo.full_name;
+  title.href = /^https:\/\/github\.com\//.test(repo.html_url || "") ? repo.html_url : "#";
+  title.target = "_blank"; title.rel = "noopener";
+  main.append(title);
+  if (repo.description) {
+    const desc = document.createElement("p"); desc.className = "discover-desc";
+    desc.textContent = repo.description; main.append(desc);
+  }
+  const meta = document.createElement("p"); meta.className = "discover-meta";
+  const updated = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString("pt-BR") : "";
+  meta.textContent = [`★ ${(repo.stargazers_count || 0).toLocaleString("pt-BR")}`,
+    updated && `atualizado em ${updated}`, repo.language].filter(Boolean).join(" · ");
+  main.append(meta);
+  const add = document.createElement("button"); add.className = "primary discover-add";
+  add.type = "button"; add.textContent = "Adicionar";
+  add.addEventListener("click", () => addDiscover(repo));
+  row.append(main, add);
+  return row;
+}
+
+function renderDiscover() {
+  const ui = discover.ui; if (!ui) return;
+  const known = knownRepos();
+  const items = discover.results.filter(r => !known.has(String(r.full_name).toLowerCase()));
+  ui.status.textContent = discover.message ||
+    (items.length ? `${items.length} recomp(s) fora do catálogo, mais recentes primeiro.` : "");
+  ui.list.replaceChildren(...items.map(discoverRow));
+  if (!items.length && !discover.loading && !discover.message) {
+    const empty = document.createElement("p"); empty.className = "hint";
+    empty.textContent = "Nenhum recomp novo nesta página. Use \"Carregar mais\" para ver os próximos.";
+    ui.list.append(empty);
+  }
+  ui.more.hidden = discover.loading || (!discover.hasMore && !discover.message);
+  ui.more.textContent = discover.message && !discover.loaded ? "Tentar de novo" : "Carregar mais";
+}
+
+async function loadDiscover(page) {
+  if (discover.loading) return;
+  discover.loading = true; discover.message = "Buscando recomps no GitHub…";
+  renderDiscover();
+  try {
+    const fresh = await fetchDiscoverPage(page);
+    discover.results.push(...fresh);
+    discover.page = page; discover.loaded = true; discover.message = "";
+  } catch (e) {
+    discover.message = e && e.message ? e.message : "Não deu para buscar no GitHub. Verifique a conexão e tente de novo.";
+  } finally {
+    discover.loading = false; renderDiscover();
+  }
+}
+
+function addDiscover(repo) {
+  if (discover.ui) discover.ui.overlay.hidden = true;
+  openEditor({
+    repo: repo.full_name,
+    name: pretty(repo.name),
+    platform: guessPlatform(`${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")}`),
+    target: "", description: repo.description || "", notes: "", cover: "",
+    link: repo.homepage && /^https:\/\//i.test(repo.homepage) ? repo.homepage : "",
+    adult: false,
+  }, true);
+}
+
+function openDiscover() {
+  if (!discover.ui) {
+    const overlay = document.createElement("div"); overlay.className = "discover-overlay";
+    const card = document.createElement("div"); card.className = "discover-card";
+    const title = document.createElement("h2"); title.textContent = "Recomps novos no GitHub";
+    const hint = document.createElement("p"); hint.className = "hint";
+    hint.textContent = "Busca pública por tópicos de recompilação estática, sem forks nem arquivados. Quem já está no catálogo (ou no rascunho) não aparece. Adicionar abre o editor preenchido; só entra no rascunho ao salvar.";
+    const status = document.createElement("div"); status.className = "discover-status"; status.setAttribute("role", "status");
+    const list = document.createElement("div"); list.className = "discover-list";
+    const actions = document.createElement("div"); actions.className = "discover-actions";
+    const more = document.createElement("button"); more.className = "ghost discover-more"; more.type = "button";
+    more.textContent = "Carregar mais";
+    more.addEventListener("click", () => loadDiscover(discover.loaded ? discover.page + 1 : 1));
+    const close = document.createElement("button"); close.className = "ghost"; close.type = "button";
+    close.textContent = "Fechar";
+    close.addEventListener("click", () => { overlay.hidden = true; });
+    overlay.addEventListener("click", e => { if (e.target === overlay) overlay.hidden = true; });
+    actions.append(more, close);
+    card.append(title, hint, status, list, actions);
+    overlay.append(card);
+    document.body.append(overlay);
+    discover.ui = { overlay, status, list, more };
+  }
+  discover.ui.overlay.hidden = false;
+  renderDiscover();
+  if (!discover.loaded && !discover.loading) loadDiscover(1);
+}
+
+const btnDiscover = $("#btnDiscover");
+if (btnDiscover) btnDiscover.addEventListener("click", openDiscover);
